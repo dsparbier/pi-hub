@@ -134,3 +134,5 @@ stable architecture/conventions primer see `.claude/CLAUDE.md` (imports this fil
 ## Test scope at commit (fleet rule)
 
 Commits run the PyTest gate in **selective** mode: only tests affected by the pending change. Full suite only on first run, testmon-untrusted changes (config, data, requirements, conftest, `_vendor/`), or `--full`. `--clean` is for releases only. Full rule: `~/projects/CLAUDE.md` ("Test scope per commit"). Do not add a commit step that runs the whole suite.
+
+- Decisions: the project's decision dashboard is kept in place (link in `.claude/decision-dashboard.json`). Fleet rule: `~/projects/CLAUDE.md`, "Decision log (fleet-wide)".
