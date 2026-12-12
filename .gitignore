@@ -25,3 +25,5 @@ htmlcov/
 __pycache__/
 .testmondata
 .testmondata*
+# Per-project secrets copy: fleet secrets live only in ~/projects/.claude/.secrets
+.claude/.secrets
