@@ -25,7 +25,7 @@ The most serious finding in this batch. The console ships literal default agent 
 
 | Ref | DEV-Hub item | Type | Standard | Action |
 |---|---|---|---|---|
-| A1 | [928] Pi-Hub console ships default agent keys in the browser bundle | Bug | §9.2, §2 | Keys server-side only. Rotate the defaults. |
+| A1 | [928] Pi-Hub console ships default agent keys in the browser bundle | Bug | §9.2, §2 | Done: keys server-side only (UI 1.8.3, api 0.3.4, commit bd5244b). Rotation of the defaults deferred (D7). |
 | A2 | [607] Pi-Hub console removes browser key overrides (fleet.console.keys) | Enhancement | §9.2 | Remove browser overrides. |
 | A3 | [510] Pi-Hub agent client API key management | Feature | §1, §2, §4 | Managed client keys replace the fixed pair. |
 | A4 | [504] Console connection panel in Settings > Access (Mode A / Mode B) | Feature | §9.4 | Console connection panel. Shared fleet item. |

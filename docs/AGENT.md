@@ -94,10 +94,7 @@ falls back to `0`, not a crash, if it ever does).
    that had it (may still hold pre-migration `metrics.db*` files) but nothing reads or
    writes it anymore — safe to delete whenever convenient.
 
-3. **Browser keys** — on the admin box, set
-   `localStorage['fleet.console.keys']` to include
-   `{"pi-hub-agent":"<read>","pi-hub-agent-admin":"<admin>"}`. The console reads these
-   and sends `X-API-Key` itself; nginx injects nothing.
+3. **Console keys** — set `AGENT_READ_KEY` and `AGENT_ADMIN_KEY` in `.env`. The console's nginx adds `X-API-Key` server-side: the read key on `/agent/`, and the admin key only on the admin path allowlist. The browser sends no key (bug-928, Mode A).
 
 Then:
 
@@ -140,9 +137,7 @@ Base path through the console nginx: `/agent/…` (container-internal `/…`).
 | WS | `/api/containers/{id}/stats/stream` | read | `{type:"stats",…}` ~every 2 s. |
 | GET | `/api/audit?limit=&before=&action=` | read | audit rows (populated by Plan 2; table + endpoint exist now). |
 
-**WebSocket auth:** browsers can't set headers on a `WebSocket`, and a `?key=` query
-param would leak into nginx logs — so the first frame after connect must be
-`{"type":"auth","key":"…"}` within 2 s, or the server closes with code **4401**.
+**WebSocket auth:** browsers can't set headers on a `WebSocket`, so the console's nginx sets `X-API-Key` on the upgrade request, and the agent checks it at connect (no first frame). Direct callers send the first frame: `{"type":"auth","key":"…"}` within 2 s. A `?key=` query param would leak into nginx logs, so it is not accepted. Otherwise the server closes with code **4401**.
 
 ---
 
