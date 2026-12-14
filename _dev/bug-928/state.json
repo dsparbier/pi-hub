@@ -10,9 +10,15 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "document",
-  "status": "running",
-  "waiting_on": null,
+  "stage": "deploy",
+  "status": "blocked",
+  "waiting_on": {
+    "type": "external",
+    "question_ids": [],
+    "gate": null,
+    "reason": "Pi-Hub .env needs SVC_* keys; fin-hub and invest-hub have no central key",
+    "since": "2026-12-14T18:39:27Z"
+  },
   "gates": {
     "plan_approval": {
       "status": "approved",
@@ -151,6 +157,14 @@
       "outputs": [
         "document-v1.md"
       ]
+    },
+    {
+      "stage": "deploy",
+      "run": 1,
+      "started_at": "2026-12-14T18:39:27Z",
+      "finished_at": "2026-12-14T18:39:27Z",
+      "result": "paused",
+      "device": "ubuntu-wsl"
     }
   ],
   "devhub": {
@@ -308,7 +322,20 @@
       "event": "gate-decided",
       "note": "deploy_approval: approved (User: build and deploy both.)",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-14T18:39:27Z",
+      "event": "stage-started",
+      "stage": "deploy",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-14T18:39:27Z",
+      "event": "paused",
+      "stage": "deploy",
+      "note": "Pi-Hub .env needs SVC_* keys; fin-hub and invest-hub have no central key",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-14T18:38:38Z"
+  "updated_at": "2026-12-14T18:39:27Z"
 }
