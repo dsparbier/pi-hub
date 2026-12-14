@@ -20,8 +20,12 @@ questions:
   - key: c
     label: Two tiers, and remove the env admin key once a managed admin exists
     impact: Cleaner, but a lost admin key can lock everyone out. Not recommended.
-  status: open
-  answer: null
+  status: answered
+  answer:
+    option: a
+    comment: Two tiers (read, admin). Environment admin key stays as break-glass. Dashboard answer a (recommended).
+    answered: '2026-12-14T18:14:47Z'
+    via: dashboard
   artefact: scope-v1.md#questions
 - id: Q2
   stage: scope
@@ -41,8 +45,12 @@ questions:
   - key: c
     label: Store counters in SQL-Hub
     impact: Survives restarts. Adds a database write per request, which the agent avoids today.
-  status: open
-  answer: null
+  status: answered
+  answer:
+    option: a
+    comment: Per-key in-process token bucket in the agent. Dashboard answer a (recommended).
+    answered: '2026-12-14T18:14:47Z'
+    via: dashboard
   artefact: scope-v1.md#questions
 - id: Q3
   stage: scope
@@ -60,8 +68,12 @@ questions:
   - key: b
     label: 'Yes: optional expiry in days, checked on each request'
     impact: Adds a field, a check on each request and a status that changes by date.
-  status: open
-  answer: null
+  status: answered
+  answer:
+    option: a
+    comment: 'Not now: revoke and rotate only. Dashboard answer a (recommended).'
+    answered: '2026-12-14T18:14:48Z'
+    via: dashboard
   artefact: scope-v1.md#questions
 - id: Q4
   stage: scope
@@ -79,6 +91,10 @@ questions:
   - key: b
     label: API plus a minimal key list in the console now
     impact: Usable from the console sooner. Adds a UI with the standard section 7 tests to this item.
-  status: open
-  answer: null
+  status: answered
+  answer:
+    option: a
+    comment: API only here; the key list UI is part of [504]. Dashboard answer a (recommended).
+    answered: '2026-12-14T18:14:48Z'
+    via: dashboard
   artefact: scope-v1.md#questions
