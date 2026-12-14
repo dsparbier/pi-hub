@@ -82,12 +82,12 @@
     }
   ],
   "devhub": {
-    "lifecycle_stage": "planned",
-    "status": "planned",
+    "lifecycle_stage": "developing",
+    "status": "in-progress",
     "release_id": null,
     "deployment_ids": [],
     "filed_items": [],
-    "last_synced": "2026-12-14T18:15:27Z"
+    "last_synced": "2026-12-14T18:30:10Z"
   },
   "code": {
     "branch": "main"
@@ -170,7 +170,14 @@
       "event": "gate-decided",
       "note": "plan_approval: approved (User: build and deploy both. Approves plan v1 as written; for feature-510 the narrower audit scope (unknown-key 401s logged without audit row) is included.)",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-14T18:30:10Z",
+      "event": "devhub-moved",
+      "stage": "plan",
+      "note": "lifecycle -> developing",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-14T18:29:58Z"
+  "updated_at": "2026-12-14T18:30:10Z"
 }

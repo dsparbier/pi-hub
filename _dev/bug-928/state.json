@@ -10,7 +10,7 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "package",
+  "stage": "document",
   "status": "running",
   "waiting_on": null,
   "gates": {
@@ -135,6 +135,17 @@
       "device": "ubuntu-wsl",
       "outputs": [
         "package-v1.md"
+      ]
+    },
+    {
+      "stage": "document",
+      "run": 1,
+      "started_at": "2026-12-14T18:38:29Z",
+      "finished_at": "2026-12-14T18:38:29Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "document-v1.md"
       ]
     }
   ],
@@ -274,7 +285,20 @@
       "stage": "package",
       "note": "pass",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-14T18:38:29Z",
+      "event": "stage-started",
+      "stage": "document",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-14T18:38:29Z",
+      "event": "stage-finished",
+      "stage": "document",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-14T18:38:22Z"
+  "updated_at": "2026-12-14T18:38:29Z"
 }
