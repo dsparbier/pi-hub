@@ -1,0 +1,74 @@
+{
+  "$schema": "https://fleet.local/schemas/dev-cycle/state.schema.json",
+  "schema_version": "1.0",
+  "item": {
+    "kind": "bug",
+    "id": 928,
+    "ref": "[928] Pi-Hub console ships default agent keys in the browser bundle",
+    "project": "pi-hub",
+    "devhub_project_id": 24
+  },
+  "mode": "cycle",
+  "path": "full",
+  "stage": "scope",
+  "status": "running",
+  "waiting_on": null,
+  "gates": {
+    "plan_approval": {
+      "status": "not-reached"
+    },
+    "deploy_approval": {
+      "status": "not-reached"
+    }
+  },
+  "artefacts": {
+    "scope": {
+      "file": "scope-v1.md",
+      "version": 1,
+      "status": "draft",
+      "based_on": []
+    }
+  },
+  "stages": [
+    {
+      "stage": "scope",
+      "run": 1,
+      "started_at": "2026-12-14T17:55:08Z",
+      "finished_at": null,
+      "result": "running",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "devhub": {
+    "lifecycle_stage": "intake",
+    "status": "open",
+    "release_id": null,
+    "deployment_ids": [],
+    "filed_items": [],
+    "last_synced": "2026-12-14T17:55:01Z"
+  },
+  "code": {
+    "branch": "main"
+  },
+  "lock": {
+    "device": "ubuntu-wsl",
+    "agent": "claude-code",
+    "since": "2026-12-14T17:55:01Z",
+    "expires": "2026-12-14T21:55:01Z"
+  },
+  "history": [
+    {
+      "at": "2026-12-14T17:55:01Z",
+      "event": "initialised",
+      "note": "full path, cycle",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-14T17:55:08Z",
+      "event": "stage-started",
+      "stage": "scope",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "updated_at": "2026-12-14T17:55:22Z"
+}

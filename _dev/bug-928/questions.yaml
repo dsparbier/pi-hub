@@ -1,0 +1,45 @@
+item: bug-928
+ref: '[928] Pi-Hub console ships default agent keys in the browser bundle'
+questions:
+- id: Q1
+  stage: scope
+  asked: '2026-12-14T17:55:37Z'
+  question: How does the browser get authorised against pi-hub-agent once the keys leave the bundle?
+  why: The console calls /agent with keys it currently holds in the bundle. Options differ in who gets admin rights
+    on the LAN.
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: nginx injects both keys server-side for every console request
+    impact: No key in the browser. Any browser that can reach the console gets admin, including container exec.
+      Largest blast radius.
+  - key: b
+    label: nginx injects the read key; admin actions ask for the admin key once per browser session
+    impact: No key in the bundle. Read access needs no key. Admin needs an operator to enter the key; it is held
+      in sessionStorage only, not in the bundle.
+  - key: c
+    label: Browser holds no key; console is read-only until managed client keys ([510]) land
+    impact: Smallest exposure. Admin actions (start, stop, exec) are unavailable until [510] is built.
+  status: open
+  answer: null
+  artefact: scope-v1.md#questions
+- id: Q2
+  stage: scope
+  asked: '2026-12-14T17:55:38Z'
+  question: Should the seven other service keys in src/config/fleet.js be removed in this fix too?
+  why: The bundle ships literal keys for sql-hub, dev-hub, fin-hub, invest-hub, knowledge-hub, tool-hub and ai-hub,
+    with the same exposure as the agent keys. [928] names only the agent keys.
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: Agent keys only, as the bug is written
+    impact: Smaller change. The other literal keys stay in the bundle.
+  - key: b
+    label: Agent keys and the seven service keys
+    impact: Same defect, same bundle. Each service key then needs a server-side source too, which widens the change.
+    recommended: true
+  status: open
+  answer: null
+  artefact: scope-v1.md#questions
