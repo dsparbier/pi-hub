@@ -27,7 +27,11 @@
       ]
     },
     "deploy_approval": {
-      "status": "not-reached"
+      "status": "approved",
+      "decided_at": "2026-12-14T18:38:38Z",
+      "via": "chat",
+      "comment": "User: build and deploy both.",
+      "artefacts": []
     }
   },
   "artefacts": {
@@ -298,7 +302,13 @@
       "stage": "document",
       "note": "pass",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-14T18:38:38Z",
+      "event": "gate-decided",
+      "note": "deploy_approval: approved (User: build and deploy both.)",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-14T18:38:29Z"
+  "updated_at": "2026-12-14T18:38:38Z"
 }
