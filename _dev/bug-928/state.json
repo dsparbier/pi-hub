@@ -11,8 +11,17 @@
   "mode": "cycle",
   "path": "full",
   "stage": "scope",
-  "status": "running",
-  "waiting_on": null,
+  "status": "waiting-on-user",
+  "waiting_on": {
+    "type": "answers",
+    "question_ids": [
+      "Q1",
+      "Q2"
+    ],
+    "gate": null,
+    "reason": "scope questions",
+    "since": "2026-12-14T17:55:57Z"
+  },
   "gates": {
     "plan_approval": {
       "status": "not-reached"
@@ -34,8 +43,8 @@
       "stage": "scope",
       "run": 1,
       "started_at": "2026-12-14T17:55:08Z",
-      "finished_at": null,
-      "result": "running",
+      "finished_at": "2026-12-14T17:55:57Z",
+      "result": "paused",
       "device": "ubuntu-wsl"
     }
   ],
@@ -68,7 +77,14 @@
       "event": "stage-started",
       "stage": "scope",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-14T17:55:57Z",
+      "event": "paused",
+      "stage": "scope",
+      "note": "scope questions",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-14T17:55:22Z"
+  "updated_at": "2026-12-14T17:55:57Z"
 }
