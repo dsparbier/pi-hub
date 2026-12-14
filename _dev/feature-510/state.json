@@ -11,22 +11,16 @@
   "mode": "cycle-deploy",
   "path": "full",
   "stage": "plan",
-  "status": "waiting-on-user",
-  "waiting_on": {
-    "type": "approval",
-    "question_ids": [],
-    "gate": "plan_approval",
-    "reason": "plan approval requested",
-    "since": "2026-12-14T18:15:56Z"
-  },
+  "status": "running",
+  "waiting_on": null,
   "gates": {
     "plan_approval": {
-      "status": "pending",
+      "status": "approved",
       "requested_at": "2026-12-14T18:15:56Z",
-      "decided_at": null,
-      "via": "dashboard",
+      "decided_at": "2026-12-14T18:29:58Z",
+      "via": "chat",
       "decision_fp": null,
-      "comment": null,
+      "comment": "User: build and deploy both. Approves plan v1 as written; for feature-510 the narrower audit scope (unknown-key 401s logged without audit row) is included.",
       "artefacts": [
         "scope-v2.md",
         "plan-v1.md"
@@ -40,13 +34,13 @@
     "scope": {
       "file": "scope-v2.md",
       "version": 2,
-      "status": "awaiting-approval",
+      "status": "approved",
       "based_on": []
     },
     "plan": {
       "file": "plan-v1.md",
       "version": 1,
-      "status": "awaiting-approval",
+      "status": "approved",
       "based_on": [
         "scope-v2.md"
       ]
@@ -98,7 +92,12 @@
   "code": {
     "branch": "main"
   },
-  "lock": null,
+  "lock": {
+    "device": "ubuntu-wsl",
+    "agent": "claude-code",
+    "since": "2026-12-14T18:29:58Z",
+    "expires": "2026-12-14T22:29:58Z"
+  },
   "history": [
     {
       "at": "2026-12-14T18:04:58Z",
@@ -165,7 +164,13 @@
       "stage": "plan",
       "note": "plan approval requested",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-14T18:29:58Z",
+      "event": "gate-decided",
+      "note": "plan_approval: approved (User: build and deploy both. Approves plan v1 as written; for feature-510 the narrower audit scope (unknown-key 401s logged without audit row) is included.)",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-14T18:16:05Z"
+  "updated_at": "2026-12-14T18:29:58Z"
 }
