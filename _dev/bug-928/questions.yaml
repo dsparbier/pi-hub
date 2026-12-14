@@ -21,8 +21,15 @@ questions:
   - key: c
     label: Browser holds no key; console is read-only until managed client keys ([510]) land
     impact: Smallest exposure. Admin actions (start, stop, exec) are unavailable until [510] is built.
-  status: open
-  answer: null
+  status: answered
+  answer:
+    option: a
+    comment: 'Mode A for every console and agent (FLEET-ACCESS-STANDARD 9.2): the UI server holds a console key
+      and forwards /api and /agent; no key in the bundle. Most versatile across apps. Admin scope stays tiered (feature-510
+      tiers). Open risk: any browser that reaches the console inherits the server''s key, so the console must stay
+      LAN-only.'
+    answered: '2026-12-14T18:08:20Z'
+    via: dashboard
   artefact: scope-v1.md#questions
 - id: Q2
   stage: scope
@@ -40,6 +47,10 @@ questions:
     label: Agent keys and the seven service keys
     impact: Same defect, same bundle. Each service key then needs a server-side source too, which widens the change.
     recommended: true
-  status: open
-  answer: null
+  status: answered
+  answer:
+    option: b
+    comment: 'Yes: also remove the seven other literal service keys in src/config/fleet.js.'
+    answered: '2026-12-14T18:08:21Z'
+    via: dashboard
   artefact: scope-v1.md#questions
