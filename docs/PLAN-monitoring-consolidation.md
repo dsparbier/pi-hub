@@ -286,8 +286,8 @@ items: `{id:'console',label:'Fleet Console',icon:'activity'}`,
 ```js
 export const AGENT = {
   id: 'pi-hub-agent', base: '/agent', healthUrl: '/agent/health',
-  readKey:  K('pi-hub-agent', 'pi-hub-agent-read-key'),
-  adminKey: keyOverrides['pi-hub-agent-admin'] || 'pi-hub-agent-admin-key',
+  readKey:  '<redacted: key moved server-side, bug-928>',
+  adminKey: '<redacted: key moved server-side, bug-928>',
 }
 ```
 

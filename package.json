@@ -1,11 +1,13 @@
 {
   "name": "pi-hub",
-  "version": "1.8.2",
+  "version": "1.8.3",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "test": "node --test tests/*.test.mjs",
+    "check:keys": "node scripts/check-no-key.mjs dist src",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -1,12 +1,20 @@
 # Pi-Hub Project Tracker
 
 ## Current Version
-UI (`package.json`): 1.8.2 (`ui-v1.8.2`). Agent (`agent/__init__.py`): 0.3.3 (`api-v0.3.3`).
+UI (`package.json`): 1.8.3 (`ui-v1.8.3`). Agent (`agent/__init__.py`): 0.3.4 (`api-v0.3.4`).
 
 ## Overview
 Pi-Hub is a self-hosted front-end portal for a Raspberry Pi device (React 18 + Vite 5, CSS Modules, no UI library), served via a Docker multi-stage build (Nginx). As of 1.6.0 the compose project also runs a small FastAPI sidecar, `pi-hub-agent` (`agent/`), for native host metrics + a read-only container view — see [AGENT.md](./AGENT.md). See [UI_MANIFEST.md](./UI_MANIFEST.md) for the full design spec.
 
 ## Session Log
+
+### 2026-12-14 — [928] Console holds the keys server-side (Mode A): UI 1.8.3 / agent 0.3.4
+- Bug [928] Pi-Hub console ships default agent keys in the browser bundle, scope v2 / plan v1 / build v1 / verify v1 in `_dev/bug-928/`.
+- The console's nginx now holds the agent read and admin keys and the seven service keys (`/svc/<id>/api/admin/health|config`). It adds them to forwarded calls. The admin key is sent only on an allowlisted admin path (`agent/tests/test_nginx_admin_allowlist.py` keeps it in step with the routes).
+- Start-up check `nginx/10-require-keys.sh` refuses to start on a missing key or upstream. It names the variable only.
+- Agent WebSocket accepts the key from the `X-API-Key` header set by the console's nginx, and keeps the first-frame path. Tests: `agent/tests/test_ws_auth.py`. Agent suite 49 passed.
+- Scanner `scripts/check-no-key.mjs` runs in the image build. Two `docs/` lines that quoted the old values were redacted. Git history still holds them; rotation is deferred (D7).
+- Version lines: UI 1.8.2 → 1.8.3, agent 0.3.3 → 0.3.4.
 
 ### 2026-10-27 — Release UI 1.8.2 / agent 0.3.3: DNS to Pi eth0, lock aligned
 - UI patch bump 1.8.1 → 1.8.2; `package-lock.json` root aligned (was 1.6.0).

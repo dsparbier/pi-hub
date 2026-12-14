@@ -1,4 +1,4 @@
-/* Polls every fleet service. For a migrated backend (has `adminBase` + `apiKey`)
+/* Polls every fleet service. For a migrated backend (has `adminBase`)
    it reads /api/admin/health — active target, db_reachable, fleet_settings_loaded.
    For everything else it does a plain /health (or a no-cors ping). */
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -52,9 +52,7 @@ async function probeService(svc) {
   }
 
   if (svc.adminBase) {
-    const a = await fetchJSON(`${svc.adminBase}/api/admin/health`, {
-      headers: svc.apiKey ? { 'X-API-Key': svc.apiKey } : undefined,
-    })
+    const a = await fetchJSON(`${svc.adminBase}/api/admin/health`)
     if (a.body) {
       out.admin = {
         mode: a.body.mode || null,

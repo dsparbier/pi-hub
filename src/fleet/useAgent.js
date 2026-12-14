@@ -49,7 +49,7 @@ export function useAgentClient() {
 
   const agentFetch = useCallback(async (path, opts = {}) => {
     const { method = 'GET', body, admin = false, signal } = opts
-    const headers = { 'X-API-Key': admin ? AGENT.adminKey : AGENT.readKey }
+    const headers = {}
     if (body !== undefined) headers['Content-Type'] = 'application/json'
     let res
     try {
@@ -92,9 +92,6 @@ export function useAgentClient() {
       }
       ws.onopen = () => {
         attempt = 0
-        try {
-          ws.send(JSON.stringify({ type: 'auth', key: admin ? AGENT.adminKey : AGENT.readKey }))
-        } catch { /* socket already gone */ }
         setStatus('open')
       }
       ws.onmessage = (ev) => {
@@ -106,7 +103,7 @@ export function useAgentClient() {
       ws.onclose = (ev) => {
         if (closed) { setStatus('closed'); return }
         if (ev.code === 4401) {
-          log().error(SVC, `ws auth rejected ${path}`, 'check fleet.console.keys')
+          log().error(SVC, `ws auth rejected ${path}`, 'check the console key settings in .env')
           setStatus('unauthorized')
           return // don't hammer on a bad key
         }

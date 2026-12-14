@@ -48,3 +48,21 @@ def test_ws_accepts_valid_key_and_streams(ws_client):
         first = ws.receive_json()
         assert first["type"] == "log"
         assert "line one" in first["text"]
+
+
+def test_ws_header_key_accepted_without_first_frame(ws_client):
+    """The console's nginx sets X-API-Key on the upgrade (bug-928); no auth frame is sent."""
+    with ws_client.websocket_connect(
+        "/api/containers/abc123/logs/stream", headers={"X-API-Key": READ_KEY}
+    ) as ws:
+        first = ws.receive_json()
+        assert first["type"] == "log"
+
+
+def test_ws_header_bad_key_closes_4401(ws_client):
+    with ws_client.websocket_connect(
+        "/api/containers/abc123/logs/stream", headers={"X-API-Key": "bogus"}
+    ) as ws:
+        with pytest.raises(WebSocketDisconnect) as ei:
+            ws.receive_json()
+    assert ei.value.code == WS_CLOSE_AUTH

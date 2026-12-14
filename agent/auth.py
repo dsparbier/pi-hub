@@ -8,10 +8,14 @@ Tiers:
   * ``require_read``  — the read key *or* the admin key is accepted.
   * ``require_admin`` — only the admin key is accepted (used by Plan 2 writes).
 
-WebSocket auth: browsers cannot set headers on a ``WebSocket`` and a ``?key=`` query
-param would leak into nginx access logs, so the first frame after connect must be
-``{"type":"auth","key":"…"}`` within ``cfg.ws_auth_timeout_s`` seconds. On failure the
-server closes with code 4401.
+WebSocket auth has two paths:
+  * ``X-API-Key`` on the upgrade request. Only the console's nginx sets it (bug-928,
+    Mode A): the browser cannot set WebSocket headers, and the agent publishes no port.
+    The key is checked at connect, with no first frame.
+  * A first frame ``{"type":"auth","key":"…"}`` within ``cfg.ws_auth_timeout_s`` seconds,
+    for direct callers. A ``?key=`` query param would leak into nginx access logs, so it
+    is not accepted.
+On failure the server closes with code 4401.
 """
 from __future__ import annotations
 
@@ -60,12 +64,31 @@ async def require_admin(api_key: str | None = Depends(_api_key_header)) -> str:
     return verify_key(api_key, admin=True)
 
 
-async def ws_authenticate(ws: WebSocket, *, admin: bool = False) -> str:
-    """Accept the socket, then require a first auth frame. Returns the tier name.
+def _tier_for(key: str, *, admin: bool) -> str | None:
+    """Tier name for a presented key, or None. ``admin=True`` accepts the admin key only."""
+    if _matches(key, cfg.admin_key):
+        return "admin"
+    if not admin and _matches(key, cfg.read_key):
+        return "read"
+    return None
 
-    Closes the socket (code 4401) and raises ``ConnectionError`` on any failure so the
-    caller can simply ``return``.
+
+async def ws_authenticate(ws: WebSocket, *, admin: bool = False) -> str:
+    """Accept the socket and authenticate it. Returns the tier name.
+
+    A valid ``X-API-Key`` header is checked first and needs no further frame. Otherwise
+    the first frame must carry the key. Closes the socket (code 4401) and raises
+    ``ConnectionError`` on any failure so the caller can simply ``return``.
     """
+    header_key = ws.headers.get("x-api-key")
+    if header_key:
+        await ws.accept()
+        tier = _tier_for(header_key, admin=admin)
+        if tier is None:
+            await ws.close(code=WS_CLOSE_AUTH, reason="invalid key")
+            raise ConnectionError("ws auth: invalid key header")
+        return tier
+
     await ws.accept()
     try:
         raw = await asyncio.wait_for(ws.receive_json(), timeout=cfg.ws_auth_timeout_s)
@@ -77,10 +100,8 @@ async def ws_authenticate(ws: WebSocket, *, admin: bool = False) -> str:
         await ws.close(code=WS_CLOSE_AUTH, reason="expected {type:auth,key:…}")
         raise ConnectionError("ws auth: bad frame shape")
 
-    key = str(raw["key"])
-    if _matches(key, cfg.admin_key):
-        return "admin"
-    if not admin and _matches(key, cfg.read_key):
-        return "read"
-    await ws.close(code=WS_CLOSE_AUTH, reason="invalid key")
-    raise ConnectionError("ws auth: invalid key")
+    tier = _tier_for(str(raw["key"]), admin=admin)
+    if tier is None:
+        await ws.close(code=WS_CLOSE_AUTH, reason="invalid key")
+        raise ConnectionError("ws auth: invalid key")
+    return tier

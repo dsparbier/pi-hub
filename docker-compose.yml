@@ -5,6 +5,28 @@ services:
     restart: unless-stopped
     ports:
       - "0.0.0.0:31106:80"
+    # bug-928 (Mode A): the console's nginx holds every key and adds it server-side.
+    # Keys come from .env (central secrets file at deploy). Required names fail `up`
+    # here, and the container's 10-require-keys.sh refuses to start if one is empty.
+    environment:
+      - AGENT_READ_KEY=${AGENT_READ_KEY:?set in .env}
+      - AGENT_ADMIN_KEY=${AGENT_ADMIN_KEY:?set in .env}
+      - SVC_SQL_HUB_KEY=${SVC_SQL_HUB_KEY:?set in .env}
+      - SVC_SQL_HUB_UPSTREAM=${SVC_SQL_HUB_UPSTREAM:-host.docker.internal:1234}
+      - SVC_DEV_HUB_KEY=${SVC_DEV_HUB_KEY:?set in .env}
+      - SVC_DEV_HUB_UPSTREAM=${SVC_DEV_HUB_UPSTREAM:-host.docker.internal:38103}
+      - SVC_AI_HUB_KEY=${SVC_AI_HUB_KEY:-}
+      - SVC_AI_HUB_UPSTREAM=${SVC_AI_HUB_UPSTREAM:-host.docker.internal:8282}
+      - SVC_FIN_HUB_KEY=${SVC_FIN_HUB_KEY:?set in .env}
+      - SVC_FIN_HUB_UPSTREAM=${SVC_FIN_HUB_UPSTREAM:-host.docker.internal:38100}
+      - SVC_INVEST_HUB_KEY=${SVC_INVEST_HUB_KEY:?set in .env}
+      - SVC_INVEST_HUB_UPSTREAM=${SVC_INVEST_HUB_UPSTREAM:-host.docker.internal:38101}
+      - SVC_KNOWLEDGE_HUB_KEY=${SVC_KNOWLEDGE_HUB_KEY:?set in .env}
+      - SVC_KNOWLEDGE_HUB_UPSTREAM=${SVC_KNOWLEDGE_HUB_UPSTREAM:-host.docker.internal:38105}
+      - SVC_TOOL_HUB_KEY=${SVC_TOOL_HUB_KEY:?set in .env}
+      - SVC_TOOL_HUB_UPSTREAM=${SVC_TOOL_HUB_UPSTREAM:-host.docker.internal:8002}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     dns:
       - 192.168.68.75   # Pi-Hub eth0 — same device, wired fallback
       - 1.1.1.1         # public fallback

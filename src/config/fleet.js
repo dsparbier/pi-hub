@@ -1,32 +1,21 @@
 /* The Pi-Hub application fleet, as the console monitors it.
  *
- * migrated backends (fleet_config): `adminBase` + `apiKey` → the console reads
- *   /api/admin/health for active target / db_reachable / fleet_settings_loaded,
- *   and links to /api/admin/config.
+ * No key is held here. The console's own nginx (nginx/templates/default.conf.template)
+ * holds every key and adds it server-side (bug-928, FLEET-ACCESS-STANDARD 9.2, Mode A).
+ * The browser calls same-origin paths only:
+ *   migrated backends (`adminBase`): /svc/<id>/api/admin/health and /api/admin/config
+ *   pi-hub-agent (`base`): /agent/…
  * everything else: `healthUrl` (JSON /health) or `pingUrl` (no-cors HEAD).
- *
- * API keys here are the fleet's shared dev placeholders and this console is a
- * LAN-only admin tool. Override per-browser via localStorage['fleet.console.keys']
- * = {"<id>":"<key>"} if you rotate them.
  */
 const HOST = 'http://pi-hub.local'
 
-let keyOverrides = {}
-try { keyOverrides = JSON.parse(localStorage.getItem('fleet.console.keys') || '{}') } catch {}
-const K = (id, def) => keyOverrides[id] || def
-
 /* pi-hub-agent — the FastAPI sidecar in this same compose project. It has no
  * published port; the browser reaches it through the console's own nginx at
- * `/agent/…` (single origin, no CORS). Two-tier key: `read` for metrics + the
- * read-only container view (Plan 1), `admin` for container control (Plan 2).
- * Override per-browser via localStorage['fleet.console.keys'] with keys
- * "pi-hub-agent" (read) and "pi-hub-agent-admin" (admin). */
+ * `/agent/…` (single origin, no CORS). nginx picks the read or admin key by path. */
 export const AGENT = {
   id: 'pi-hub-agent',
   base: '/agent',
   healthUrl: '/agent/health',
-  readKey:  K('pi-hub-agent', 'pi-hub-agent-read-key'),
-  adminKey: keyOverrides['pi-hub-agent-admin'] || 'pi-hub-agent-admin-key',
 }
 
 export const FLEET_GROUPS = [
@@ -42,49 +31,49 @@ const services = [
     id: 'sql-hub', label: 'SQL-Hub', icon: 'database', group: 'backends',
     blurb: 'SQLite REST API — the fleet data layer', port: 1234,
     healthUrl: `${HOST}:1234/health`,
-    adminBase: `${HOST}:1234`, apiKey: K('sql-hub', 'super-secret-key'),
+    adminBase: '/svc/sql-hub',
     open: `${HOST}:1234/admin`,
   },
   {
     id: 'dev-hub', label: 'DEV-Hub', icon: 'activity', group: 'backends',
     blurb: 'Bug / feature / enhancement tracker', port: 38103,
     healthUrl: `${HOST}:38103/health`,
-    adminBase: `${HOST}:38103`, apiKey: K('dev-hub', 'test-devhub-key'),
+    adminBase: '/svc/dev-hub',
     open: 'http://dev-hub.pi-hub.local',
   },
   {
     id: 'ai-hub', label: 'AI-Hub', icon: 'activity', group: 'backends',
     blurb: 'Agent / LLM orchestration', port: 8282,
     healthUrl: `${HOST}:8282/health`,
-    adminBase: `${HOST}:8282`, apiKey: K('ai-hub', ''),
+    adminBase: '/svc/ai-hub',
     open: `${HOST}:8282/docs`,
   },
   {
     id: 'fin-hub', label: 'Fin-Hub', icon: 'activity', group: 'backends',
     blurb: 'Personal finance', port: 38100,
     healthUrl: `${HOST}:38100/health`,
-    adminBase: `${HOST}:38100`, apiKey: K('fin-hub', 'super-secret-key'),
+    adminBase: '/svc/fin-hub',
     open: 'http://fin-hub.pi-hub.local',
   },
   {
     id: 'invest-hub', label: 'Invest-Hub', icon: 'activity', group: 'backends',
     blurb: 'Portfolio & investments', port: 38101,
     healthUrl: `${HOST}:38101/health`,
-    adminBase: `${HOST}:38101`, apiKey: K('invest-hub', 'super-secret-key'),
+    adminBase: '/svc/invest-hub',
     open: 'http://invest-hub.pi-hub.local',
   },
   {
     id: 'knowledge-hub', label: 'Knowledge-Hub', icon: 'search', group: 'backends',
     blurb: 'Document store (relational, on SQL-Hub)', port: 38105,
     healthUrl: `${HOST}:38105/health`,
-    adminBase: `${HOST}:38105`, apiKey: K('knowledge-hub', 'super-secret-key'),
+    adminBase: '/svc/knowledge-hub',
     open: 'http://knowledge-hub.pi-hub.local',
   },
   {
     id: 'tool-hub', label: 'Tool-Hub', icon: 'settings', group: 'backends',
     blurb: 'Python function / applet gateway', port: 8002,
     healthUrl: `${HOST}:8002/health`,
-    adminBase: `${HOST}:8002`, apiKey: K('tool-hub', 'admin-super-secret-key'),
+    adminBase: '/svc/tool-hub',
     open: `${HOST}:8002/docs`,
   },
 

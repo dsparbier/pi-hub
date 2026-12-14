@@ -91,8 +91,9 @@ export default function Containers() {
             {loading && !containers.length && <div className={styles.chartEmpty}>loading…</div>}
             {error && !containers.length && (
               <div className={styles.chartEmpty}>
-                could not reach the agent (HTTP {error.status || '—'}) — check
-                <code> fleet.console.keys</code> and that <code>pi-hub-agent</code> is up.
+                {error.status === 401 || error.status === 403
+                  ? <>Key rejected by pi-hub-agent (HTTP {error.status}). Check the agent keys in <code>.env</code>.</>
+                  : <>could not reach the agent (HTTP {error.status || '—'}) — check that <code>pi-hub-agent</code> is up.</>}
               </div>
             )}
             {!!containers.length && (

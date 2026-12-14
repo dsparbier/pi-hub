@@ -1,0 +1,153 @@
+# Rendered at container start by the nginx image's envsubst step (Dockerfile copies
+# this to /etc/nginx/templates/). Keys come from the container environment; nginx adds
+# them on the server side, so no key reaches the browser (bug-928, FLEET-ACCESS-STANDARD
+# section 9.2, Mode A). The console is LAN-only.
+map $http_upgrade $connection_upgrade { default upgrade; '' close; }
+
+server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Docker embedded DNS — re-resolve the pi-hub-agent container IP after a restart
+    resolver 127.0.0.11 valid=10s;
+
+    # SPA routing — send all 404s back to index.html
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Cache static assets
+    location ~* \.(js|css|png|svg|ico|woff2?)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # pi-hub-agent ADMIN paths: container control, image pull/prune, exec, the
+    # admin-tier task socket and the DEV-Hub stream settings. These get the admin key.
+    # The list mirrors the agent's require_admin routes and its admin WebSocket
+    # routes; agent/tests/test_nginx_admin_allowlist.py keeps the two in step.
+    location ~ ^/agent/(api/containers/[^/]+/(start|stop|restart|kill|remove|recreate|exec)$|api/containers/prune$|api/images/(pull|prune)$|api/tasks/[^/]+$|dev-hub-stream/settings$) {
+        set $agent_upstream pi-hub-agent:8080;
+        rewrite ^/agent/(.*)$ /$1 break;
+        proxy_pass http://$agent_upstream;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-API-Key "${AGENT_ADMIN_KEY}";
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+        proxy_buffering off;
+    }
+
+    # pi-hub-agent READ paths: metrics, read-only container view, logs and stats streams.
+    # These get the read key. Everything not matched above is read-tier.
+    # The agent has no published port; this location is its only ingress.
+    location /agent/ {
+        # variable upstream + rewrite so nginx re-resolves via the resolver at
+        # request time (not once at boot). With a variable in proxy_pass the URI
+        # is NOT auto-stripped, so strip the /agent/ prefix explicitly.
+        # `set` MUST precede `rewrite … break` — the break flag halts further
+        # rewrite-phase directives, so a `set` after it would never run.
+        set $agent_upstream pi-hub-agent:8080;
+        rewrite ^/agent/(.*)$ /$1 break;
+        proxy_pass http://$agent_upstream;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-API-Key "${AGENT_READ_KEY}";
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+        proxy_buffering off;
+    }
+
+    # Migrated fleet backends: the console reads /api/admin/health and links to
+    # /api/admin/config. Nothing else is proxied. Upstreams are host ports
+    # (host.docker.internal via extra_hosts in docker-compose.yml).
+    location = /svc/sql-hub/api/admin/health {
+        proxy_pass http://${SVC_SQL_HUB_UPSTREAM}/api/admin/health;
+        proxy_set_header Host $host;
+        proxy_set_header X-API-Key "${SVC_SQL_HUB_KEY}";
+    }
+    location = /svc/sql-hub/api/admin/config {
+        proxy_pass http://${SVC_SQL_HUB_UPSTREAM}/api/admin/config;
+        proxy_set_header Host $host;
+        proxy_set_header X-API-Key "${SVC_SQL_HUB_KEY}";
+    }
+
+    location = /svc/dev-hub/api/admin/health {
+        proxy_pass http://${SVC_DEV_HUB_UPSTREAM}/api/admin/health;
+        proxy_set_header Host $host;
+        proxy_set_header X-API-Key "${SVC_DEV_HUB_KEY}";
+    }
+    location = /svc/dev-hub/api/admin/config {
+        proxy_pass http://${SVC_DEV_HUB_UPSTREAM}/api/admin/config;
+        proxy_set_header Host $host;
+        proxy_set_header X-API-Key "${SVC_DEV_HUB_KEY}";
+    }
+
+    location = /svc/ai-hub/api/admin/health {
+        proxy_pass http://${SVC_AI_HUB_UPSTREAM}/api/admin/health;
+        proxy_set_header Host $host;
+        proxy_set_header X-API-Key "${SVC_AI_HUB_KEY}";
+    }
+    location = /svc/ai-hub/api/admin/config {
+        proxy_pass http://${SVC_AI_HUB_UPSTREAM}/api/admin/config;
+        proxy_set_header Host $host;
+        proxy_set_header X-API-Key "${SVC_AI_HUB_KEY}";
+    }
+
+    location = /svc/fin-hub/api/admin/health {
+        proxy_pass http://${SVC_FIN_HUB_UPSTREAM}/api/admin/health;
+        proxy_set_header Host $host;
+        proxy_set_header X-API-Key "${SVC_FIN_HUB_KEY}";
+    }
+    location = /svc/fin-hub/api/admin/config {
+        proxy_pass http://${SVC_FIN_HUB_UPSTREAM}/api/admin/config;
+        proxy_set_header Host $host;
+        proxy_set_header X-API-Key "${SVC_FIN_HUB_KEY}";
+    }
+
+    location = /svc/invest-hub/api/admin/health {
+        proxy_pass http://${SVC_INVEST_HUB_UPSTREAM}/api/admin/health;
+        proxy_set_header Host $host;
+        proxy_set_header X-API-Key "${SVC_INVEST_HUB_KEY}";
+    }
+    location = /svc/invest-hub/api/admin/config {
+        proxy_pass http://${SVC_INVEST_HUB_UPSTREAM}/api/admin/config;
+        proxy_set_header Host $host;
+        proxy_set_header X-API-Key "${SVC_INVEST_HUB_KEY}";
+    }
+
+    location = /svc/knowledge-hub/api/admin/health {
+        proxy_pass http://${SVC_KNOWLEDGE_HUB_UPSTREAM}/api/admin/health;
+        proxy_set_header Host $host;
+        proxy_set_header X-API-Key "${SVC_KNOWLEDGE_HUB_KEY}";
+    }
+    location = /svc/knowledge-hub/api/admin/config {
+        proxy_pass http://${SVC_KNOWLEDGE_HUB_UPSTREAM}/api/admin/config;
+        proxy_set_header Host $host;
+        proxy_set_header X-API-Key "${SVC_KNOWLEDGE_HUB_KEY}";
+    }
+
+    location = /svc/tool-hub/api/admin/health {
+        proxy_pass http://${SVC_TOOL_HUB_UPSTREAM}/api/admin/health;
+        proxy_set_header Host $host;
+        proxy_set_header X-API-Key "${SVC_TOOL_HUB_KEY}";
+    }
+    location = /svc/tool-hub/api/admin/config {
+        proxy_pass http://${SVC_TOOL_HUB_UPSTREAM}/api/admin/config;
+        proxy_set_header Host $host;
+        proxy_set_header X-API-Key "${SVC_TOOL_HUB_KEY}";
+    }
+
+    gzip on;
+    gzip_types text/plain text/css application/javascript application/json image/svg+xml;
+}

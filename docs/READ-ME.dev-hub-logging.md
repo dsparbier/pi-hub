@@ -21,7 +21,7 @@ similar. It assumes DEV-Hub is already reachable and that the target app already
 Confirm these — they're the per-app customization points:
 
 - [ ] **DEV-Hub reachable at** what URL/port from the target app? (this repo's DEV-Hub defaults
-      to `http://localhost:38103` with header `X-API-Key: test-devhub-key` — a different host may
+      to `http://localhost:38103` with header `X-API-Key: <dev key, see the central secrets file>` — a different host may
       need a different URL/key; make both configurable via the target app's own env vars, don't
       hardcode DEV-Hub's dev key into a different project.)
 - [ ] **What DEV-Hub project should bugs be filed against?** Two options — **default to the
