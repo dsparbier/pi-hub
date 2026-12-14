@@ -1,0 +1,92 @@
+{
+  "$schema": "https://fleet.local/schemas/dev-cycle/state.schema.json",
+  "schema_version": "1.0",
+  "item": {
+    "kind": "feature",
+    "id": 510,
+    "ref": "[510] Pi-Hub agent client API key management",
+    "project": "pi-hub",
+    "devhub_project_id": 24
+  },
+  "mode": "cycle-deploy",
+  "path": "full",
+  "stage": "scope",
+  "status": "waiting-on-user",
+  "waiting_on": {
+    "type": "answers",
+    "question_ids": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+    ],
+    "gate": null,
+    "reason": "scope questions",
+    "since": "2026-12-14T18:05:53Z"
+  },
+  "gates": {
+    "plan_approval": {
+      "status": "not-reached"
+    },
+    "deploy_approval": {
+      "status": "not-reached"
+    }
+  },
+  "artefacts": {
+    "scope": {
+      "file": "scope-v1.md",
+      "version": 1,
+      "status": "draft",
+      "based_on": []
+    }
+  },
+  "stages": [
+    {
+      "stage": "scope",
+      "run": 1,
+      "started_at": "2026-12-14T18:05:08Z",
+      "finished_at": "2026-12-14T18:05:53Z",
+      "result": "paused",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "devhub": {
+    "lifecycle_stage": "intake",
+    "status": "planned",
+    "release_id": null,
+    "deployment_ids": [],
+    "filed_items": [],
+    "last_synced": "2026-12-14T18:04:58Z"
+  },
+  "code": {
+    "branch": "main"
+  },
+  "lock": {
+    "device": "ubuntu-wsl",
+    "agent": "claude-code",
+    "since": "2026-12-14T18:04:58Z",
+    "expires": "2026-12-14T22:04:58Z"
+  },
+  "history": [
+    {
+      "at": "2026-12-14T18:04:58Z",
+      "event": "initialised",
+      "note": "full path, cycle-deploy",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-14T18:05:08Z",
+      "event": "stage-started",
+      "stage": "scope",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-14T18:05:53Z",
+      "event": "paused",
+      "stage": "scope",
+      "note": "scope questions",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "updated_at": "2026-12-14T18:05:53Z"
+}

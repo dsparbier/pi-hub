@@ -1,0 +1,84 @@
+item: feature-510
+ref: '[510] Pi-Hub agent client API key management'
+questions:
+- id: Q1
+  stage: scope
+  asked: '2026-12-14T18:05:52Z'
+  question: Which tiers do managed keys carry, and does the environment admin key stay as a break-glass key?
+  why: Today there are two tiers, read and admin, and the admin key comes only from the environment. The standard
+    asks for scope or tier per key. Exec and container control are admin-only.
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: Two tiers (read, admin); env admin key stays as break-glass
+    impact: Smallest change. Managed keys map to the existing tiers.
+    recommended: true
+  - key: b
+    label: 'Three tiers: read, operate (start, stop, restart; no exec), admin (exec, recreate, images)'
+    impact: Finer control over container actions. More routes to classify and test. Env admin key still break-glass.
+  - key: c
+    label: Two tiers, and remove the env admin key once a managed admin exists
+    impact: Cleaner, but a lost admin key can lock everyone out. Not recommended.
+  status: open
+  answer: null
+  artefact: scope-v1.md#questions
+- id: Q2
+  stage: scope
+  asked: '2026-12-14T18:05:52Z'
+  question: Where is the requests-per-minute limit enforced?
+  why: The agent has no rate limiter today. The standard sets a limit per key.
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: In the agent, a per-key in-process token bucket
+    impact: Enforces each key's own limit. Counters reset on restart and are per container.
+    recommended: true
+  - key: b
+    label: In nginx, per client address
+    impact: Simple, but limits by IP, not by key, so it does not meet the standard.
+  - key: c
+    label: Store counters in SQL-Hub
+    impact: Survives restarts. Adds a database write per request, which the agent avoids today.
+  status: open
+  answer: null
+  artefact: scope-v1.md#questions
+- id: Q3
+  stage: scope
+  asked: '2026-12-14T18:05:52Z'
+  question: Should managed keys support an expiry date now?
+  why: The standard describes keys that expire, shown as Expiring before the date. It is optional where the app
+    does not need it.
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: 'Not now: revoke and rotate only'
+    impact: Smaller change. Expiry can be added later without changing the key format.
+    recommended: true
+  - key: b
+    label: 'Yes: optional expiry in days, checked on each request'
+    impact: Adds a field, a check on each request and a status that changes by date.
+  status: open
+  answer: null
+  artefact: scope-v1.md#questions
+- id: Q4
+  stage: scope
+  asked: '2026-12-14T18:05:53Z'
+  question: Is this item API only, or does it include an admin key list in the console?
+  why: The standard puts keys in Settings > Access. The console has no Settings > Access yet; that is [504] Console
+    connection panel in Settings > Access (Mode A / Mode B).
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: API only here; the key list UI is part of [504]
+    impact: Keeps this item to the agent. Keys are managed through the API until [504] lands.
+    recommended: true
+  - key: b
+    label: API plus a minimal key list in the console now
+    impact: Usable from the console sooner. Adds a UI with the standard section 7 tests to this item.
+  status: open
+  answer: null
+  artefact: scope-v1.md#questions
