@@ -1,7 +1,7 @@
 # Pi-Hub Project Tracker
 
 ## Current Version
-UI (`package.json`): 1.9.6 (`ui-v1.9.6`, tag pending this release). Agent (`agent/__init__.py`): 0.6.1 (`api-v0.6.1`, feature-145 history fix).
+UI (`package.json`): 1.10.0 (`ui-v1.10.0`, built with [455] and [153]). Agent (`agent/__init__.py`): 0.6.2 (`api-v0.6.2`, start-up block [455]).
 
 Deployed: pi-hub-agent 0.6.1 on pi-hub.local (commit da98f5f), 2026-12-15. DEV-Hub deployment 13, release 14. Live checks passed (see _dev/feature-145/validate-v1.md).
 
@@ -9,6 +9,19 @@ Deployed: pi-hub-agent 0.6.1 on pi-hub.local (commit da98f5f), 2026-12-15. DEV-H
 Pi-Hub is a self-hosted front-end portal for a Raspberry Pi device (React 18 + Vite 5, CSS Modules, no UI library), served via a Docker multi-stage build (Nginx). As of 1.6.0 the compose project also runs a small FastAPI sidecar, `pi-hub-agent` (`agent/`), for native host metrics + a read-only container view — see [AGENT.md](./AGENT.md). See [UI_MANIFEST.md](./UI_MANIFEST.md) for the full design spec.
 
 ## Session Log
+
+### 2026-12-15 — [244] Missing Installation, User and Developer guides: docs only
+- Added `docs/Installation-Guide.md`, `docs/User-Guide.md` and `docs/Developer-Guide.md`, written from `docker-compose.yml`, `docker-compose.pi.yml`, `.env.example`, `package.json`, `.github/workflows/ci.yml`, `agent/config.py` and `agent/probe_targets.json`. No code change. Version: none (docs only).
+- Not versioned documents, so no artefact-log row or snapshot tag. `docs/kh-publish.json` is not created, so the guides are not published to Knowledge-Hub at Close.
+
+### 2026-12-15 — [455] Start-up info block on the console and agent: UI 1.10.0, agent 0.6.2
+- `agent/startup.py` prints a `Pi-Hub start-up` block of six fields (FRONTEND_HOST/PORT/UI_VER, BACKEND_HOST/PORT/API_VER); missing values read `-`. The agent logs it in the lifespan (`agent/app.py`). The console's `nginx/11-startup-info.sh` prints the same block at container start (Dockerfile COPY).
+- Values come from `docker-compose.yml` (both services) and `docker-compose.pi.yml` (hosts `pi-hub.local`). UI 1.9.6 → 1.10.0 in `package.json`, `package-lock.json`, `src/version.js`. Agent 0.6.1 → 0.6.2 in `agent/__init__.py`.
+- Tests: `agent/tests/test_startup_info.py` (8 tests, offline; checks compose values equal the version files). Agent gate 0.6.2 passed.
+
+### 2026-12-15 — [153] IP Ping card uses the server probe results first: UI 1.10.0
+- `src/hooks/pingSource.js` gains `fleetPingFromServer`. `src/fleet/useFleetHealth.js` takes the agent's `/api/services/status` once per refresh and uses it for ping-only services (no `healthUrl`). Browser ping remains the fallback when the agent has no row, probing is off, or the payload is missing.
+- Tests: `tests/fleetHealth-server.test.mjs` (6 tests). `npm test`: 55 pass, 0 fail. Lint: 0 errors, 1 pre-existing warning.
 
 ### 2026-12-15 — [154] No automated tests, lint config, or CI: UI 1.9.6
 - Enhancement [154]. Full path (scope v2, plan v1 approved, build v1). Tests part closed (the `npm test` suite exists); the coverage gap is filed as [744] Add tests for drag-and-drop, localStorage persistence and health polling.
