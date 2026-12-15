@@ -157,57 +157,33 @@ Three-zone horizontal bar:
 
 ### 6.2 Sidebar
 
-**File:** `src/components/Sidebar.jsx`
+**File:** `src/fleet/Shell.jsx` (the live sidebar, rendered by `src/App.jsx`). `src/components/Sidebar.jsx` is legacy and is not rendered; see [992] for its removal.
 
-Vertical navigation panel. Two width states: open (220 px) and collapsed (52 px). When collapsed, only icons show; labels and group text are hidden.
+The side menu is part of the `Shell` layout: a title bar, the side menu, and the centred content. The groups come from `src/App.jsx`, and the footer items are Logs and Settings.
+
+- **Groups:** `App.jsx` passes a list of `{ label, items }`. The first group is "Monitor" (Fleet Console, Host Metrics, Containers). The second is the "Jump to" list from `jumpGroups(FLEET_GROUPS)` (`src/config/sidebarGroups.js`), shown on every view ([103]). A pick off the console opens the console and scrolls to the group.
+- **Active item:** the item whose id is the current view gets `aria-current="page"`.
+- **Footer:** Logs opens the log viewer; Settings opens the settings panel. A "Collapse" button sits below them.
+- **Collapse (rail):** the button toggles a rail, where only the icons show. The choice is stored in `localStorage` under `fleet.sidemenu` as `rail` or `open`.
+- **Narrow screens:** at 900 px and below, the toggle opens and closes a drawer (`data-drawer`) instead of the rail.
+- **Group state:** the live side menu keeps no per-group collapse state. Groups are always expanded.
 
 #### Structure (top to bottom):
 
 ```
-[ Dashboard ]                    ← always first, no group
+Monitor                          ← group label
+  ·  Fleet Console
+  ·  Host Metrics
+  ·  Containers
 
-[ 🏗 Infrastructure  › ]         ← collapsible group header
-  ·  🛡 AdGuard
-  ·  🌐 NGINX
-  ·  🐳 Portainer
-
-[ 📊 Monitoring  › ]
-  ·  📈 Uptime Kuma
-  ...
-
-[ 🤖 AI & Agents  › ]
-[ 🗄 Data & Tools  › ]
-
-Other                            ← label shown only when open; ungrouped services
+<Jump-to groups from FLEET_GROUPS>   ← one group label each
   ·  [service]
 
 ─────────────────────────────────
-MANAGE                           ← label shown only when open
-  ⚙  Manage Services
-  ✎  Edit Layout
-  📋  Logs
-─────────────────────────────────
-Pi-Hub v0.1.0                    ← footer, shown only when open
+Logs                             ← footer
+Settings
+Collapse                         ← toggles the rail
 ```
-
-#### Group header behaviour:
-- Clicking toggles collapse/expand of its service items
-- Chevron rotates: expanded = `rotate(90deg)`, collapsed = `rotate(0deg)`
-- When sidebar is collapsed (icon-only mode), groups are always expanded (icons still show)
-- Group headers are **drag-and-drop targets** — dropping a service item onto a header moves that service into the group
-
-#### Service nav item:
-- Active item: left `2px solid var(--color-accent)` border, tinted background `color-mix(in srgb, var(--color-accent) 15%, transparent)`, text color `var(--color-pi)`
-- Indented items (inside groups, open mode) have `padding-left: 16px`
-- Hover: `background: var(--color-surface-2)`, `color: var(--color-text)`
-
-#### Drag-and-drop reordering:
-- Every service item is wrapped in a `draggable` container
-- On drag start: item fades to 35% opacity
-- On drag over another item: a 2 px solid `var(--color-accent)` line renders above (insert before) or below (insert after) depending on cursor vertical position relative to item midpoint
-- On drop onto a group header: group header highlights with dashed accent border + tinted background
-- After a successful drop: the moved item flashes with an accent-coloured background animation (600 ms ease-out fade)
-- Reorder updates the flat `services` array in app state; group membership is inferred from the drop target's group field
 
 ### 6.3 Dashboard (Overview page)
 

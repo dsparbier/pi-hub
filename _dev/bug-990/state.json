@@ -1,0 +1,139 @@
+{
+  "$schema": "https://fleet.local/schemas/dev-cycle/state.schema.json",
+  "schema_version": "1.0",
+  "item": {
+    "kind": "bug",
+    "id": 990,
+    "ref": "[990] UI_MANIFEST section 6.2 describes the legacy Sidebar.jsx, not the live Shell sidebar",
+    "project": "pi-hub",
+    "devhub_project_id": 24
+  },
+  "mode": "cycle",
+  "path": "fast",
+  "stage": "document",
+  "status": "ready-to-deploy",
+  "waiting_on": null,
+  "gates": {
+    "plan_approval": {
+      "status": "skipped"
+    },
+    "deploy_approval": {
+      "status": "not-reached"
+    }
+  },
+  "artefacts": {
+    "brief": {
+      "file": "brief-v1.md",
+      "version": 1,
+      "status": "draft",
+      "based_on": []
+    }
+  },
+  "stages": [
+    {
+      "stage": "scope",
+      "run": 1,
+      "started_at": "2026-12-15T10:01:08Z",
+      "finished_at": null,
+      "result": "running",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "stage": "verify",
+      "run": 1,
+      "started_at": "2026-12-15T10:01:38Z",
+      "finished_at": "2026-12-15T10:01:38Z",
+      "result": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "stage": "package",
+      "run": 1,
+      "started_at": "2026-12-15T10:01:38Z",
+      "finished_at": "2026-12-15T10:01:38Z",
+      "result": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "stage": "document",
+      "run": 1,
+      "started_at": "2026-12-15T10:01:38Z",
+      "finished_at": "2026-12-15T10:01:38Z",
+      "result": "pass",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "devhub": {
+    "lifecycle_stage": "in-progress",
+    "status": "in-progress",
+    "release_id": null,
+    "deployment_ids": [],
+    "filed_items": [],
+    "last_synced": "2026-12-15T10:01:08Z"
+  },
+  "code": {
+    "branch": "main"
+  },
+  "lock": null,
+  "history": [
+    {
+      "at": "2026-12-15T10:01:08Z",
+      "event": "initialised",
+      "note": "fast path, cycle",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:01:08Z",
+      "event": "stage-started",
+      "stage": "scope",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:01:38Z",
+      "event": "stage-started",
+      "stage": "verify",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:01:38Z",
+      "event": "stage-finished",
+      "stage": "verify",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:01:38Z",
+      "event": "stage-started",
+      "stage": "package",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:01:38Z",
+      "event": "stage-finished",
+      "stage": "package",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:01:38Z",
+      "event": "stage-started",
+      "stage": "document",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:01:38Z",
+      "event": "stage-finished",
+      "stage": "document",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:01:38Z",
+      "event": "status-set",
+      "stage": "document",
+      "note": "ready-to-deploy",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "updated_at": "2026-12-15T10:01:38Z"
+}
