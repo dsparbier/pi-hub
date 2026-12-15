@@ -1,12 +1,21 @@
 # Pi-Hub Project Tracker
 
 ## Current Version
-UI (`package.json`): 1.9.5 (`ui-v1.9.5`, tag pending this release). Agent (`agent/__init__.py`): 0.6.0 (`api-v0.6.0`, unchanged in this release).
+UI (`package.json`): 1.9.6 (`ui-v1.9.6`, tag pending this release). Agent (`agent/__init__.py`): 0.6.0 (`api-v0.6.0`, unchanged in this release).
 
 ## Overview
 Pi-Hub is a self-hosted front-end portal for a Raspberry Pi device (React 18 + Vite 5, CSS Modules, no UI library), served via a Docker multi-stage build (Nginx). As of 1.6.0 the compose project also runs a small FastAPI sidecar, `pi-hub-agent` (`agent/`), for native host metrics + a read-only container view — see [AGENT.md](./AGENT.md). See [UI_MANIFEST.md](./UI_MANIFEST.md) for the full design spec.
 
 ## Session Log
+
+### 2026-12-15 — [154] No automated tests, lint config, or CI: UI 1.9.6
+- Enhancement [154]. Full path (scope v2, plan v1 approved, build v1). Tests part closed (the `npm test` suite exists); the coverage gap is filed as [744] Add tests for drag-and-drop, localStorage persistence and health polling.
+- Lint: ESLint 9 flat config (`eslint.config.js`) with `@eslint/js`, `globals`, `eslint-plugin-react-hooks` and `eslint-plugin-react`; `npm run lint` runs on `src`, `tests`, `scripts`. `rules-of-hooks` is an error, `exhaustive-deps` a warning. The React Compiler rules of hooks v7 (`refs`, `set-state-in-effect`) are off with a reason in the config. `src/fleet-ui/` is excluded: it is vendored from `_fleet/fleet_ui`, and fixes go upstream.
+- Source fixes from the first lint run: unused variables removed, empty `catch` blocks given a reason comment, stale `eslint-disable` comments removed, `containers` memoised in `src/fleet/agent/Containers.jsx`, and `run` added to the effect dependencies in `src/fleet/useAgent.js`. One `exhaustive-deps` warning remains (caller-supplied `deps` spread), a warning and not a failure.
+- CI: `.github/workflows/ci.yml` runs `npm ci`, `npm run lint`, `npm test` and `npm run build` on push and pull request to `main`. Node 20, no secrets.
+- Tests: `tests/ci-and-lint-gate.test.mjs` (4 tests: config exports an array, lint script exists, workflow runs the four commands on push to main, no secrets referenced). `npm test` 49 passed, 0 failed; `npm run lint` exit 0; `npm run build` ok.
+- Version line bumped: UI 1.9.5 → 1.9.6 (patch; tooling, no app behaviour change) in `package.json`, `package-lock.json` and `src/version.js`. Agent unchanged at 0.6.0.
+- Not pushed yet. The first Actions run is checked after push (acceptance criterion 2).
 
 ### 2026-12-15 — [992] Dashboard.jsx and HealthPanel.jsx are dead code that still hard-code a 6 s health timeout: UI 1.9.5
 - Bug [992]. Fast path (brief v1, build v1, verify v1). Removed the dead legacy dashboard: `src/components/Dashboard.jsx`, `Dashboard.module.css`, `HealthPanel.jsx`, `HealthPanel.module.css`, and `src/hooks/useHealthCheck.js`, which only Dashboard used. The hard-coded 6 s timeout went with them. `src/config/services.js` comment updated.
