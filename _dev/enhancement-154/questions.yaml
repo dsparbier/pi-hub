@@ -19,9 +19,14 @@ questions:
   - key: b
     label: Keep the tests part open and add tests for drag-and-drop, persistence and health polling
     impact: New test files for those areas. Needs a plan.
-  status: open
-  answer: null
+  status: actioned
+  answer:
+    option: a
+    comment: Close the tests part; file coverage gaps as their own item.
+    answered: '2026-12-15T10:42:44Z'
+    via: chat
   artefact: scope-v1.md#problem-or-goal
+  action_note: scope v2
 - id: Q2
   stage: scope
   asked: '2026-12-15T10:40:48Z'
@@ -39,9 +44,14 @@ questions:
   - key: b
     label: No linter for now; keep the existing check:keys script as the only static check
     impact: No change. Regression classes such as the duplicate-ID bug are not caught by lint.
-  status: open
-  answer: null
+  status: actioned
+  answer:
+    option: a
+    comment: Add ESLint with the React hooks rules, run from npm run lint.
+    answered: '2026-12-15T10:42:44Z'
+    via: chat
   artefact: scope-v1.md#in-scope
+  action_note: scope v2
 - id: Q3
   stage: scope
   asked: '2026-12-15T10:40:48Z'
@@ -58,6 +68,11 @@ questions:
   - key: b
     label: No CI for now; the commit-time gate is the release check
     impact: No change.
-  status: open
-  answer: null
+  status: actioned
+  answer:
+    option: a
+    comment: 'Add a GitHub Actions workflow: npm ci, npm test, npm run build.'
+    answered: '2026-12-15T10:42:44Z'
+    via: chat
   artefact: scope-v1.md#in-scope
+  action_note: scope v2
