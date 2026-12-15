@@ -86,9 +86,12 @@
       "stage": "build",
       "run": 1,
       "started_at": "2026-12-15T04:52:46Z",
-      "finished_at": null,
-      "result": "running",
-      "device": "ubuntu-wsl"
+      "finished_at": "2026-12-15T05:03:42Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "build-v1.md"
+      ]
     }
   ],
   "devhub": {
@@ -190,7 +193,14 @@
       "stage": "build",
       "note": "lifecycle -> developing",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T05:03:42Z",
+      "event": "stage-finished",
+      "stage": "build",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T04:56:07Z"
+  "updated_at": "2026-12-15T05:03:42Z"
 }

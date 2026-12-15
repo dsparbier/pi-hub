@@ -14,8 +14,8 @@ device: ubuntu-wsl
 
 # Build log: [145] Backg ground monitoring for real monitoring
 
-**Status: NOT FINISHED.** Every plan step is built and its tests pass. The Build stage cannot finish because the
-stub check fails on a marker that belongs to another item (see Stubs built). Nothing is committed (Package does that).
+**Status: built.** Every plan step is built and its tests pass. The stub check passes (see Stubs built). Nothing is
+committed here; Package does that.
 
 ## Steps done
 | Plan step | Commit-ready? | Files changed | Notes |
@@ -59,9 +59,12 @@ UI build: `npm run build` passes.
 ## Stubs built
 None approved for this item (plan: "No stubs: all dependencies available").
 
-Check result: `$DC stubs _dev/feature-145 --phase build` exits 1 with `ok: false`. The only problem reported is:
-`STUB-1: marker at agent/tests/test_dev_hub_stream.py:29 has no stub in state.json`.
-That marker is feature-552's stub (the fake Pi-Hub ingest, debt [1]). It was approved and built under `_dev/feature-552/`, and it is still in the code. The stub check scans the whole project and reads only this item's `state.json`, so it reports another item's stub as an error. The feature-145 code adds no stub. This is blocking Build's finish. It needs a decision (see Findings), so I have not changed the tool or the marker.
+Check result: `$DC stubs _dev/feature-145 --phase build` exits 0, `ok: true`.
+The check found one marker in the project: `STUB-1` at `agent/tests/test_dev_hub_stream.py:29`. That is feature-552's
+stub, whose debt is [1] "Replace the fake Pi-Hub ingest in the streaming tests with the real [544] Pi-Hub log ingest:
+WebSocket endpoint for fleet log streams endpoint", and it is still `open` in DEV-Hub. The check now reports it under
+`carried` (not an error). It is still checked for its marker fields and its `require_not_live()` guard. The stub check
+was changed in `~/.claude/skills/dev-cycle/scripts/devcycle.py` (`stub_report`, `_devhub_debt_status`); see Findings.
 
 ## Deviations from the plan
 1. **HTTP status rule.** The plan said "below 500 is online". It did not say what a 5xx is, and the status set is only online, offline and timeout. A 5xx is recorded as `offline` with its `http_status` kept. This matches the scope's three statuses and does not change the scope.
@@ -71,5 +74,5 @@ That marker is feature-552's stub (the fake Pi-Hub ingest, debt [1]). It was app
 5. **Extra tests.** Added tests for the 5xx and error statuses, the failed-pass survival, and the fetch error and abort paths. These are not in the plan's table.
 
 ## Findings outside this item
-- **Stub check reports another item's stub** (see Stubs built). `devcycle.py stubs` scans every marker in the project against one item's `state.json`. Feature-552's `STUB-1` therefore blocks feature-145. Options: (a) the check accepts markers recorded in any item's state; (b) each item's stub check ignores markers it does not own. Not filed yet: the user should choose the tool change and where to file it.
+- **Stub check was scanning another item's stubs.** Fixed in the dev-cycle tooling (user-level skill, not pi-hub): a marker that this item does not own is carried when its debt item is open in DEV-Hub. Still open: the deploy gate and the corrective-items step (see the stub-management note in the run report). Not filed as a DEV-Hub item yet.
 - `.claude/CLAUDE.md` is corrected for the backend and probe wording (done in this session, not a build finding).
