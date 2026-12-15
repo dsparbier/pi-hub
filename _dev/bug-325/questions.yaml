@@ -1,0 +1,28 @@
+item: bug-325
+ref: '[325] Fix save settings function (console/settings save flow)'
+questions:
+- id: Q1
+  stage: scope
+  asked: '2026-12-15T07:54:25Z'
+  question: '[325] has no reproduction steps and the save function it names does not exist. What should happen to
+    it?'
+  why: Settings.jsx has no Save button or submit handler. Each field calls onSave right away (Settings.jsx:21),
+    which calls setConfig in src/hooks/useConfig.js:34, which writes ph-config to localStorage. The item came from
+    Notion with no detail. I found no save failure in the code.
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: Close as obsolete (no save function exists; settings save on change)
+    impact: Closes [325] as resolved by the current design, with the evidence above. Recommended unless you have
+      a failing case.
+    recommended: true
+  - key: b
+    label: Keep open until you give steps to reproduce
+    impact: Item stays in-progress. Nothing is changed. The queue stays stopped.
+  - key: c
+    label: Add an explicit Save and Cancel to Settings
+    impact: 'A design change: edits are held until Save. Bigger change; needs its own plan.'
+  status: open
+  answer: null
+  artefact: scope-v1.md#problem-or-goal
