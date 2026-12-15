@@ -31,3 +31,27 @@ questions:
     via: dashboard
   artefact: scope-v1.md#questions
   action_note: 'scope v2: option a, delete the placeholder files and add the guard test'
+- id: Q2
+  stage: verify
+  asked: '2026-12-15T06:37:44Z'
+  question: The stub check fails on another item's marker. How should Verify handle it?
+  why: The stub check scans the whole repo. STUB-1 in agent/tests/test_dev_hub_stream.py belongs to [552] and is
+    recorded as built in feature-552's state, but feature-155's check reports it as having no stub. Nothing in this
+    change causes it. Verify cannot pass until it is settled.
+  blocks:
+  - verify
+  options:
+  - key: a
+    label: Fix the stub check (recommended)
+    impact: Change dev-cycle scripts/devcycle.py so each item checks only the markers that belong to its own stubs,
+      or only the marker files it changed. This edits the global dev-cycle tooling in ~/.claude/skills, outside
+      this project, so it needs your go-ahead. Then rerun Verify.
+  - key: b
+    label: Add STUB-1 to feature-155 state
+    impact: Makes the check pass, but records another item's stub as built here. Not recommended.
+  - key: c
+    label: Hold Verify until the check is fixed another way
+    impact: File a DEV-Hub bug for the stub check and leave feature-155 in Verify until it is fixed.
+  status: open
+  answer: null
+  artefact: verify-v1.md#stub-check

@@ -10,9 +10,17 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "build",
-  "status": "running",
-  "waiting_on": null,
+  "stage": "verify",
+  "status": "waiting-on-user",
+  "waiting_on": {
+    "type": "answers",
+    "question_ids": [
+      "Q2"
+    ],
+    "gate": null,
+    "reason": "stub check counts another item's marker",
+    "since": "2026-12-15T06:37:45Z"
+  },
   "gates": {
     "plan_approval": {
       "status": "approved",
@@ -54,6 +62,14 @@
       "based_on": [
         "plan-v1.md"
       ]
+    },
+    "verify": {
+      "file": "verify-v1.md",
+      "version": 1,
+      "status": "awaiting-approval",
+      "based_on": [
+        "build-v1.md"
+      ]
     }
   },
   "stages": [
@@ -92,6 +108,14 @@
       "outputs": [
         "build-v1.md"
       ]
+    },
+    {
+      "stage": "verify",
+      "run": 1,
+      "started_at": "2026-12-15T06:37:06Z",
+      "finished_at": "2026-12-15T06:37:45Z",
+      "result": "paused",
+      "device": "ubuntu-wsl"
     }
   ],
   "devhub": {
@@ -109,8 +133,8 @@
   "lock": {
     "device": "ubuntu-wsl",
     "agent": "claude-code",
-    "since": "2026-12-15T06:35:28Z",
-    "expires": "2026-12-15T10:35:28Z"
+    "since": "2026-12-15T06:36:29Z",
+    "expires": "2026-12-15T10:36:29Z"
   },
   "history": [
     {
@@ -205,7 +229,20 @@
       "stage": "build",
       "note": "pass",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T06:37:06Z",
+      "event": "stage-started",
+      "stage": "verify",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T06:37:45Z",
+      "event": "paused",
+      "stage": "verify",
+      "note": "stub check counts another item's marker",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T06:36:18Z"
+  "updated_at": "2026-12-15T06:37:45Z"
 }
