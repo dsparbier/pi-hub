@@ -1,0 +1,30 @@
+item: enhancement-153
+ref: '[153] Health checks use mode:''no-cors'', so they can''t distinguish reachable from actually healthy'
+questions:
+- id: Q1
+  stage: scope
+  asked: '2026-12-15T10:37:36Z'
+  question: '[153] How should the 12 ping-only services be reported, since a no-cors ping cannot tell healthy from
+    erroring?'
+  why: src/fleet/useFleetHealth.js:29 pings the 12 services that have only a pingUrl in src/config/fleet.js (the
+    Fin-Hub, Invest-Hub, Knowledge-Hub and Excalibur UIs, AdGuard, NPM, Portainer, Beszel, Open WebUI, n8n, Jarvis,
+    and others) with mode no-cors. Any response counts as up, even a 500. The other 11 services have healthUrl and
+    are checked by res.ok. A browser cannot read the status of a cross-origin response without CORS, so the status
+    has to come from the server or from a different claim in the UI. Feature [145] (server-side probes in pi-hub-agent,
+    DR-0069) is in progress and is the planned route.
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: Relabel the 12 services as reachable, not healthy, now
+    impact: Small UI change in src/fleet. Honest about what is checked. Status is still not a health check.
+  - key: b
+    label: Keep [153] open and fix it through [145] server-side probes (in progress)
+    impact: No change now. Once [145] probes these services on the server, the ping-only path is retired.
+    recommended: true
+  - key: c
+    label: 'Close [153] as won not fix: browser checks cannot read cross-origin status'
+    impact: No change. The limit is recorded in the close record.
+  status: open
+  answer: null
+  artefact: scope-v1.md#problem-or-goal
