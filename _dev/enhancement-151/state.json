@@ -10,17 +10,9 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "scope",
-  "status": "waiting-on-user",
-  "waiting_on": {
-    "type": "answers",
-    "question_ids": [
-      "Q1"
-    ],
-    "gate": null,
-    "reason": "scope question",
-    "since": "2026-12-15T10:35:58Z"
-  },
+  "stage": "close",
+  "status": "closed",
+  "waiting_on": null,
   "gates": {
     "plan_approval": {
       "status": "not-reached"
@@ -33,7 +25,13 @@
     "scope": {
       "file": "scope-v1.md",
       "version": 1,
-      "status": "awaiting-approval",
+      "status": "final",
+      "based_on": []
+    },
+    "close": {
+      "file": "close-v1.md",
+      "version": 1,
+      "status": "draft",
       "based_on": []
     }
   },
@@ -45,6 +43,17 @@
       "finished_at": "2026-12-15T10:35:58Z",
       "result": "paused",
       "device": "ubuntu-wsl"
+    },
+    {
+      "stage": "close",
+      "run": 1,
+      "started_at": "2026-12-15T10:37:07Z",
+      "finished_at": "2026-12-15T10:37:07Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "close-v1.md"
+      ]
     }
   ],
   "devhub": {
@@ -58,12 +67,7 @@
   "code": {
     "branch": "main"
   },
-  "lock": {
-    "device": "ubuntu-wsl",
-    "agent": "claude-code",
-    "since": "2026-12-15T10:35:40Z",
-    "expires": "2026-12-15T14:35:40Z"
-  },
+  "lock": null,
   "history": [
     {
       "at": "2026-12-15T10:35:40Z",
@@ -83,7 +87,20 @@
       "stage": "scope",
       "note": "scope question",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:37:07Z",
+      "event": "stage-started",
+      "stage": "close",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:37:07Z",
+      "event": "stage-finished",
+      "stage": "close",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T10:35:58Z"
+  "updated_at": "2026-12-15T10:37:07Z"
 }

@@ -23,6 +23,11 @@ questions:
   - key: c
     label: Keep [151] open until a live service or group delete exists
     impact: Item stays proposed. Re-scope when the live console gains a delete action.
-  status: open
-  answer: null
+  status: actioned
+  answer:
+    option: a
+    comment: 'Close as obsolete: the delete actions are not reachable from the live app.'
+    answered: '2026-12-15T10:37:06Z'
+    via: chat
   artefact: scope-v1.md#problem-or-goal
+  action_note: closed as obsolete; no live delete action
