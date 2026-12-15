@@ -29,13 +29,13 @@ changes: [159] Health refresh interval/timeout/local-domain settings are stored 
 files: src/config/healthSettings.js (new), src/fleet/useFleetHealth.js, src/fleet/FleetConsole.jsx, src/App.jsx, src/components/Settings.jsx, src/hooks/useConfig.js, tests/health-settings.test.mjs (new), package.json, package-lock.json, src/version.js, docs/Project-Tracker.md, _dev/bug-159/
 tests: npm test 37 passed, 0 failed (6 new in tests/health-settings.test.mjs); npm run build ok; check:keys ok; pytest-gate not applicable (JS repo); report _dev/bug-159/test-run.txt
 ```
-- SHA: recorded after the push, in the follow-up `_dev` commit
-- Tag(s): `ui-v1.9.3` (created by `/dev-push-tag`, after confirmation)
-- Pushed: pending
+- SHA: `ff57e6e`
+- Tag(s): `ui-v1.9.3` (`3d6a0531a02abfc7d1188f1b53c6c5356c88c1b0` on origin; created by `/dev-push-tag`)
+- Pushed: yes. `origin/main` = `ff57e6e`, checked by `git fetch` and `git ls-remote --tags origin ui-v1.9.3`.
 
 ## DEV-Hub release
-- Release: pending. Created or reused after the push.
-- Item added: pending
+- Release: 12, name `1.9.3`, version `1.9.3` (project 24, pi-hub)
+- Item added: yes ([159] Health refresh interval/timeout/local-domain settings are stored but never applied)
 
 ## Rollback point
 - `ui-v1.9.2`, the previous UI tag.

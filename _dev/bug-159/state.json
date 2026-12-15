@@ -10,8 +10,8 @@
   },
   "mode": "cycle",
   "path": "fast",
-  "stage": "package",
-  "status": "running",
+  "stage": "document",
+  "status": "ready-to-deploy",
   "waiting_on": null,
   "gates": {
     "plan_approval": {
@@ -53,9 +53,17 @@
     "package": {
       "file": "package-v1.md",
       "version": 1,
-      "status": "draft",
+      "status": "final",
       "based_on": [
         "verify-v1.md"
+      ]
+    },
+    "document": {
+      "file": "document-v1.md",
+      "version": 1,
+      "status": "final",
+      "based_on": [
+        "package-v1.md"
       ]
     }
   },
@@ -97,30 +105,47 @@
       "stage": "package",
       "run": 1,
       "started_at": "2026-12-15T07:52:48Z",
-      "finished_at": null,
-      "result": "running",
-      "device": "ubuntu-wsl"
+      "finished_at": "2026-12-15T07:53:25Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "package-v1.md"
+      ]
+    },
+    {
+      "stage": "document",
+      "run": 1,
+      "started_at": "2026-12-15T07:53:33Z",
+      "finished_at": "2026-12-15T07:53:54Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "document-v1.md"
+      ]
     }
   ],
   "devhub": {
     "lifecycle_stage": "testing",
     "status": "in-progress",
-    "release_id": null,
+    "release_id": 12,
     "deployment_ids": [],
-    "filed_items": [],
-    "last_synced": "2026-12-15T07:52:08Z"
+    "filed_items": [
+      "[992] Dashboard.jsx and HealthPanel.jsx are dead code that still hard-code a 6 s health timeout"
+    ],
+    "last_synced": "2026-12-15T07:53:42Z"
   },
   "code": {
     "branch": "main",
     "base_commit": "6154cec",
-    "test_report": "_dev/bug-159/test-run.txt"
+    "test_report": "_dev/bug-159/test-run.txt",
+    "commit": "ff57e6e",
+    "version": "1.9.3",
+    "rollback_to": "ui-v1.9.2",
+    "tags": [
+      "ui-v1.9.3"
+    ]
   },
-  "lock": {
-    "device": "ubuntu-wsl",
-    "agent": "claude-code",
-    "since": "2026-12-15T07:50:26Z",
-    "expires": "2026-12-15T11:50:26Z"
-  },
+  "lock": null,
   "history": [
     {
       "at": "2026-12-15T07:49:18Z",
@@ -207,7 +232,34 @@
       "event": "stage-started",
       "stage": "package",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:53:25Z",
+      "event": "stage-finished",
+      "stage": "package",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:53:33Z",
+      "event": "stage-started",
+      "stage": "document",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:53:54Z",
+      "event": "stage-finished",
+      "stage": "document",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:53:54Z",
+      "event": "status-set",
+      "stage": "document",
+      "note": "ready-to-deploy",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T07:52:48Z"
+  "updated_at": "2026-12-15T07:53:54Z"
 }
