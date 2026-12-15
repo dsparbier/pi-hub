@@ -1,0 +1,26 @@
+item: bug-103
+ref: '[103] Side-bar menu not displaying new categories categories'
+questions:
+- id: Q1
+  stage: scope
+  asked: '2026-12-15T07:35:57Z'
+  question: Which sidebar categories are missing for bug-103, and on which view?
+  why: 'The DEV-Hub description is empty. Code shows the ''Jump to'' category list (from FLEET_GROUPS in src/config/fleet.js)
+    is only rendered on the console view (src/App.jsx: view === ''console''), and the console renders all four groups.
+    So the report could mean Host Metrics or Containers, or a different missing category. The fix differs.'
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: Missing on Host Metrics and Containers
+    impact: Show the same category list on those views (App.jsx groups). Recommended if that is what you saw.
+    recommended: true
+  - key: b
+    label: A category is missing on the console page
+    impact: Fix the group id or FLEET_GROUPS entry in src/config/fleet.js. Name the category.
+  - key: c
+    label: Something else
+    impact: Describe what you saw and where. Scope is rewritten.
+  status: open
+  answer: null
+  artefact: scope-v1.md#problem-or-goal
