@@ -54,8 +54,8 @@
       ]
     },
     "verify": {
-      "file": "verify-v1.md",
-      "version": 1,
+      "file": "verify-v2.md",
+      "version": 2,
       "status": "draft",
       "based_on": [
         "build-v1.md"
@@ -103,9 +103,12 @@
       "stage": "verify",
       "run": 1,
       "started_at": "2026-12-15T10:46:59Z",
-      "finished_at": null,
-      "result": "running",
-      "device": "ubuntu-wsl"
+      "finished_at": "2026-12-15T10:51:36Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "verify-v2.md"
+      ]
     }
   ],
   "devhub": {
@@ -248,7 +251,21 @@
       "stage": "verify",
       "note": "lifecycle -> testing",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:51:28Z",
+      "event": "artefact-versioned",
+      "stage": "verify",
+      "note": "verify-v1.md -> verify-v2.md",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:51:36Z",
+      "event": "stage-finished",
+      "stage": "verify",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T10:48:50Z"
+  "updated_at": "2026-12-15T10:51:36Z"
 }
