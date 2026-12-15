@@ -59,12 +59,7 @@
   "code": {
     "branch": "main"
   },
-  "lock": {
-    "device": "ubuntu-wsl",
-    "agent": "claude-code",
-    "since": "2026-12-15T04:46:25Z",
-    "expires": "2026-12-15T08:46:25Z"
-  },
+  "lock": null,
   "history": [
     {
       "at": "2026-12-15T04:46:25Z",
@@ -86,5 +81,5 @@
       "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T04:46:53Z"
+  "updated_at": "2026-12-15T04:46:55Z"
 }
