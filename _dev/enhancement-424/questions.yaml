@@ -22,9 +22,14 @@ questions:
   - key: c
     label: Keep [424] open for a later decision
     impact: Item stays proposed. D13 stays as it is.
-  status: open
-  answer: null
+  status: actioned
+  answer:
+    option: a
+    comment: 'Confirm D13 (a): keep the modal, close as resolved.'
+    answered: '2026-12-15T10:35:09Z'
+    via: chat
   artefact: scope-v1.md#problem-or-goal
+  action_note: 'scope v2: closed as resolved on D13 (a)'
 - id: Q2
   stage: scope
   asked: '2026-12-15T10:33:16Z'
@@ -41,6 +46,11 @@ questions:
   - key: b
     label: 'No: leave the manifest as it is'
     impact: No change. The exception lives only in the fleet decisions file.
-  status: open
-  answer: null
+  status: actioned
+  answer:
+    option: a
+    comment: 'Yes: add the exception note to section 6.9.'
+    answered: '2026-12-15T10:35:09Z'
+    via: chat
   artefact: scope-v1.md#out-of-scope
+  action_note: 'scope v2: exception note added to docs/UI_MANIFEST.md section 6.9'

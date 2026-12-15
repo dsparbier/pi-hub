@@ -314,6 +314,8 @@ Full CRUD for sidebar groups:
 
 **File:** `src/components/LogViewer.jsx`
 
+> **Documented exception (fleet decision D13, 2026-10-18).** Logs is a modal viewer opened from the footer Logs item, not a page with the three fixed sub-items (View Logs, Log Configuration, Log Streaming). Pi-Hub keeps the modal. Revisit when [547] Pi-Hub central logs query API and [548] Pi-Hub console Logs section: View Logs, Log Configuration, Log Streaming are built.
+
 Right-side drawer (700 px wide). Monospace font throughout.
 
 Controls:
