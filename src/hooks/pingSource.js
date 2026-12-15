@@ -38,3 +38,20 @@ export async function fetchServerStatus(fetchFn = fetch, timeoutMs = STATUS_FETC
     clearTimeout(timer)
   }
 }
+
+// Fleet health (feature-153): the result for a service that has only a ping URL, taken from the
+// server probe row. Returns null when the browser no-cors ping must run instead.
+// A 5xx or any non-online server status is down; only 'online' counts as up.
+export function fleetPingFromServer(payload, serviceId) {
+  const row = findServiceRow(payload, serviceId)
+  const pick = pickPingSource(row, payload?.enabled === true)
+  if (!pick) return null
+  const up = pick.status === 'online'
+  return {
+    up,
+    latency: up ? pick.latency : null,
+    reason: up ? undefined : pick.status,
+    httpStatus: pick.httpStatus,
+    source: 'server',
+  }
+}

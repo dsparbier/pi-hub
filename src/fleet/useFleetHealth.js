@@ -1,8 +1,11 @@
 /* Polls every fleet service. For a migrated backend (has `adminBase`)
    it reads /api/admin/health — active target, db_reachable, fleet_settings_loaded.
-   For everything else it does a plain /health (or a no-cors ping). */
+   For everything else it does a plain /health. A service with only a pingUrl takes its status
+   from the agent's server probe (feature-153) when the agent has a row, and falls back to the
+   no-cors ping when it does not. */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { DEFAULT_REFRESH_MS, DEFAULT_TIMEOUT_MS } from '../config/healthSettings.js'
+import { fetchServerStatus, fleetPingFromServer } from '../hooks/pingSource.js'
 
 async function fetchJSON(url, { headers, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
   const ctrl = new AbortController()
@@ -35,10 +38,16 @@ async function pingNoCors(url, timeoutMs = DEFAULT_TIMEOUT_MS) {
   }
 }
 
-async function probeService(svc, timeoutMs = DEFAULT_TIMEOUT_MS) {
+async function probeService(svc, timeoutMs = DEFAULT_TIMEOUT_MS, serverPayload = null) {
   const out = { id: svc.id, checkedAt: new Date().toISOString() }
+  const serverPing = !svc.healthUrl && svc.pingUrl ? fleetPingFromServer(serverPayload, svc.id) : null
 
-  if (svc.healthUrl) {
+  if (serverPing) {
+    out.up = serverPing.up
+    out.latency = serverPing.latency
+    out.reason = serverPing.reason
+    out.source = 'server'
+  } else if (svc.healthUrl) {
     const h = await fetchJSON(svc.healthUrl, { timeoutMs })
     out.latency = h.latency
     out.up = h.ok
@@ -82,7 +91,8 @@ export function useFleetHealth(services, intervalMs = DEFAULT_REFRESH_MS, timeou
   const run = useCallback(async () => {
     setRunning(true)
     const list = svcRef.current || []
-    const settled = await Promise.all(list.map(s => probeService(s, timeoutMs).catch(e => ({ id: s.id, up: false, error: String(e) }))))
+    const serverPayload = await fetchServerStatus()
+    const settled = await Promise.all(list.map(s => probeService(s, timeoutMs, serverPayload).catch(e => ({ id: s.id, up: false, error: String(e) }))))
     setResults(Object.fromEntries(settled.map(r => [r.id, r])))
     setLastRun(new Date())
     setRunning(false)
