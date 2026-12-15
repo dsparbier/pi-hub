@@ -18,13 +18,39 @@ Source: `agent/`. Served to the browser only through the console's nginx at `/ag
 | Container metrics | Docker Engine API (`/containers/{id}/stats`) — CPU %, mem, net, blkio, PIDs per running container, every 30 s. |
 | History | **SQL-Hub** (`pi-hub-agent.db`, fleet-wide default — see `~/projects/CLAUDE.md` and "Data storage" below), not a local file. 48 h of raw samples + 90 d of hourly rollups (AVG + MAX). Retention/rollup task every 30 min. |
 | Logs / live stats | Per-container WebSocket log follow and stats stream. |
-| Auth | Two static keys via `X-API-Key`: **read** (metrics + read-only containers) and **admin** (container control — Plan 2). Constant-time compare. |
+| Auth | `X-API-Key` on every route. Two environment keys (break-glass, read and admin, constant-time compare) and managed client keys (api-v0.4.0, see *Managed client keys*). |
 
 If a psutil source is not visible in-container (e.g. no thermal sensor, or the `/host`
 mount is missing) the metric is tagged `source:"unavailable"` and the UI shows
 "unavailable" rather than a wrong container-scoped number.
 
 ---
+
+## Managed client keys (api-v0.4.0)
+
+Callers other than the console hold **managed keys**, created through the admin API. The
+two environment keys stay as break-glass: they are never rate limited and never appear in
+the audit log as a value.
+
+| Route | Tier | Does |
+|---|---|---|
+| `POST /api/keys` | admin | Create. `{name, tier: read\|admin, rate_per_min}`. The value is returned **once**. |
+| `GET /api/keys` | admin | List. Never returns a value or a hash. |
+| `POST /api/keys/{id}/revoke` | admin | Revoke now. Idempotent. |
+| `DELETE /api/keys/{id}` | admin | Delete. Refused (409) unless the key is revoked. |
+| `POST /api/keys/{id}/rotate` | admin | New key with the same name, tier and limit. The old key stays valid for `overlap_minutes` (default 60, max 1440; 0 revokes it at once). |
+
+- **Storage:** only the SHA-256 hash and the last four characters are kept, in the
+  `agent_client_keys` table. A lost value cannot be recovered; rotate instead.
+- **Tiers:** a read key reads; an admin key does both. A read key on an admin route gets 403.
+- **Rate limit:** each managed key has a token bucket (`rate_per_min`, default 120, max 6000).
+  A request over the limit gets 429 with `Retry-After`. The bucket is per container process,
+  so it resets on restart.
+- **Audit:** create, revoke, delete and rotate are recorded with the key id and last four.
+  A denied use of a known managed key (revoked, rotated out, wrong tier, rate limited) is
+  recorded too. An unknown key is refused without a row.
+- **WebSocket:** a managed key works as the `X-API-Key` header or in the first frame, the
+  same as an environment key. A rate-limited socket closes with 4429; any other refusal, 4401.
 
 ## The two bind mounts (the one deviation from "HTTP-over-published-port only")
 

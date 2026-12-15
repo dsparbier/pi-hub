@@ -138,3 +138,5 @@ Commits run the PyTest gate in **selective** mode: only tests affected by the pe
 - Decisions: the project's decision dashboard is kept in place (link in `.claude/decision-dashboard.json`). Fleet rule: `~/projects/CLAUDE.md`, "Decision log (fleet-wide)".
 
 - **Console keys (2026-12-14, bug-928):** the console's nginx holds the agent and service keys (Mode A). The admin key goes only to the admin path allowlist in `nginx/templates/default.conf.template`, kept in step with the agent routes by `agent/tests/test_nginx_admin_allowlist.py`. Upstreams are host ports via `host.docker.internal`.
+
+- **Managed client keys (2026-12-15, feature-510, agent 0.4.0):** `/api/keys` (admin) creates, revokes, deletes and rotates keys. Only the hash is stored (`agent_client_keys`). The per-key rate limit is per container process. Environment keys stay as break-glass and are never limited. Admin routes for keys are in the console's admin allowlist (`nginx/templates/default.conf.template`). Details: `docs/AGENT.md`, *Managed client keys*.

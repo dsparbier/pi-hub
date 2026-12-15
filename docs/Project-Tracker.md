@@ -1,7 +1,7 @@
 # Pi-Hub Project Tracker
 
 ## Current Version
-UI (`package.json`): 1.8.3 (`ui-v1.8.3`). Agent (`agent/__init__.py`): 0.3.4 (`api-v0.3.4`).
+UI (`package.json`): 1.8.3 (`ui-v1.8.3`). Agent (`agent/__init__.py`): 0.4.0 (`api-v0.4.0`).
 
 ## Overview
 Pi-Hub is a self-hosted front-end portal for a Raspberry Pi device (React 18 + Vite 5, CSS Modules, no UI library), served via a Docker multi-stage build (Nginx). As of 1.6.0 the compose project also runs a small FastAPI sidecar, `pi-hub-agent` (`agent/`), for native host metrics + a read-only container view — see [AGENT.md](./AGENT.md). See [UI_MANIFEST.md](./UI_MANIFEST.md) for the full design spec.
@@ -15,6 +15,7 @@ Pi-Hub is a self-hosted front-end portal for a Raspberry Pi device (React 18 + V
 - Agent WebSocket accepts the key from the `X-API-Key` header set by the console's nginx, and keeps the first-frame path. Tests: `agent/tests/test_ws_auth.py`. Agent suite 49 passed.
 - Scanner `scripts/check-no-key.mjs` runs in the image build. Two `docs/` lines that quoted the old values were redacted. Git history still holds them; rotation is deferred (D7).
 - Version lines: UI 1.8.2 → 1.8.3, agent 0.3.3 → 0.3.4.
+- **[510] Pi-Hub agent client API key management (2026-12-15), agent 0.4.0 (`api-v0.4.0`, commit `ca60016`).** Managed client keys: create, list, revoke, delete and rotate under `/api/keys` (admin). Hash-only storage in `agent_client_keys`. Per-key token bucket (429 + `Retry-After`). Audit of key actions and denied use. Environment keys kept as break-glass. Admin allowlist in the console covers `/api/keys`. Tests: 75 passed, coverage 73%. Docs: `docs/AGENT.md` (*Managed client keys*), `docs/ACCESS-ALIGNMENT_v002.md` (A1 and A3 done; v001 superseded).
 
 ### 2026-10-27 — Release UI 1.8.2 / agent 0.3.3: DNS to Pi eth0, lock aligned
 - UI patch bump 1.8.1 → 1.8.2; `package-lock.json` root aligned (was 1.6.0).
