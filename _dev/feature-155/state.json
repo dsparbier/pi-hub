@@ -10,17 +10,9 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "deploy",
-  "status": "waiting-on-user",
-  "waiting_on": {
-    "type": "answers",
-    "question_ids": [
-      "Q3"
-    ],
-    "gate": null,
-    "reason": "deploy secrets check and 34 pending commits",
-    "since": "2026-12-15T07:05:25Z"
-  },
+  "stage": "close",
+  "status": "closed",
+  "waiting_on": null,
   "gates": {
     "plan_approval": {
       "status": "approved",
@@ -46,7 +38,7 @@
     "scope": {
       "file": "scope-v2.md",
       "version": 2,
-      "status": "approved",
+      "status": "final",
       "based_on": [
         "scope-v1.md"
       ]
@@ -54,7 +46,7 @@
     "plan": {
       "file": "plan-v1.md",
       "version": 1,
-      "status": "approved",
+      "status": "final",
       "based_on": [
         "scope-v2.md"
       ]
@@ -92,11 +84,27 @@
       ]
     },
     "deploy": {
-      "file": "deploy-v1.md",
-      "version": 1,
-      "status": "draft",
+      "file": "deploy-v2.md",
+      "version": 2,
+      "status": "final",
       "based_on": [
         "package-v1.md"
+      ]
+    },
+    "validate": {
+      "file": "validate-v1.md",
+      "version": 1,
+      "status": "final",
+      "based_on": [
+        "deploy-v1.md"
+      ]
+    },
+    "close": {
+      "file": "close-v1.md",
+      "version": 1,
+      "status": "final",
+      "based_on": [
+        "validate-v1.md"
       ]
     }
   },
@@ -174,24 +182,51 @@
       "stage": "deploy",
       "run": 1,
       "started_at": "2026-12-15T07:05:25Z",
-      "finished_at": "2026-12-15T07:05:25Z",
-      "result": "paused",
-      "device": "ubuntu-wsl"
+      "finished_at": "2026-12-15T07:10:05Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "deploy-v1.md"
+      ]
+    },
+    {
+      "stage": "validate",
+      "run": 1,
+      "started_at": "2026-12-15T07:10:15Z",
+      "finished_at": "2026-12-15T07:10:32Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "validate-v1.md"
+      ]
+    },
+    {
+      "stage": "close",
+      "run": 1,
+      "started_at": "2026-12-15T07:10:34Z",
+      "finished_at": "2026-12-15T07:10:57Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "close-v1.md"
+      ]
     }
   ],
   "devhub": {
-    "lifecycle_stage": "testing",
+    "lifecycle_stage": "deployed",
     "status": "in-progress",
     "release_id": 10,
-    "deployment_ids": [],
+    "deployment_ids": [
+      9
+    ],
     "filed_items": [],
-    "last_synced": "2026-12-15T06:45:56Z"
+    "last_synced": "2026-12-15T07:10:31Z"
   },
   "code": {
     "branch": "main",
     "base_commit": "5f2f89a",
     "test_report": "agent/test-reports/pytest-0.6.0.txt",
-    "commit": "a0d0cb7",
+    "commit": "c320525",
     "version": "1.9.1",
     "rollback_to": "ui-v1.9.0",
     "tags": [
@@ -378,7 +413,54 @@
       "stage": "deploy",
       "note": "deploy secrets check and 34 pending commits",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:10:05Z",
+      "event": "artefact-versioned",
+      "stage": "deploy",
+      "note": "deploy-v1.md -> deploy-v2.md",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:10:05Z",
+      "event": "stage-finished",
+      "stage": "deploy",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:10:15Z",
+      "event": "stage-started",
+      "stage": "validate",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:10:31Z",
+      "event": "devhub-moved",
+      "stage": "validate",
+      "note": "lifecycle -> deployed",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:10:32Z",
+      "event": "stage-finished",
+      "stage": "validate",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:10:34Z",
+      "event": "stage-started",
+      "stage": "close",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:10:57Z",
+      "event": "stage-finished",
+      "stage": "close",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T07:05:25Z"
+  "updated_at": "2026-12-15T07:10:57Z"
 }

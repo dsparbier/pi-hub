@@ -83,6 +83,11 @@ questions:
   - key: c
     label: Hold the deploy
     impact: Nothing changes on the Pi. feature-155 stays ready-to-deploy.
-  status: open
-  answer: null
+  status: actioned
+  answer:
+    option: a
+    comment: 'a: set the two SQL-Hub keys on the Pi, then deploy'
+    answered: '2026-12-15T07:10:56Z'
+    via: chat
   artefact: deploy-v1.md
+  action_note: 'Pi .env: SQL_HUB_URL and SQL_HUB_DB_NAME set; deployed 1.9.1 at c320525; live checks passed'

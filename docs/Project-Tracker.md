@@ -14,6 +14,7 @@ Pi-Hub is a self-hosted front-end portal for a Raspberry Pi device (React 18 + V
 - Added `tests/no-dead-placeholder.test.mjs`: a static scan that fails if `WidgetPlaceholder` or `PhaseBadge` reappear under `src/`, or if the deleted files come back. `npm test` 27/27 and `npm run build` pass.
 - Version line bumped: UI 1.9.0 → 1.9.1 (patch; no user-visible change) in `package.json`, `package-lock.json` and `src/version.js`. Agent unchanged at 0.6.0.
 - Dev-cycle tooling (outside this repo, `~/.claude/skills/dev-cycle`): the stub check now counts only the markers that belong to the item being verified (`split_owned_markers`). It had failed on [552]'s `STUB-1` marker. Regression tests in `~/.claude/skills/dev-cycle/tests/test_stub_scope.py`.
+- Deployed 2026-12-15 to pi-hub.local (`/opt/docker/pi-hub`): `48950de` → `c320525`, which includes UI 1.9.1 (`a0d0cb7`). Live checks passed: console 200, bundle version 1.9.1, no restarts. DEV-Hub deployment 9, release 10 (released). The Pi `.env` gained `SQL_HUB_URL` and `SQL_HUB_DB_NAME`, so the agent stores its probe history in SQL-Hub.
 
 ### 2026-12-15 — [145] Backg ground monitoring for real monitoring: agent 0.6.0, UI 1.9.0
 - Feature [145] Backg ground monitoring for real monitoring. Scope v2, plan v1 and build v1 in `_dev/feature-145/`.
