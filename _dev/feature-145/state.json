@@ -10,23 +10,17 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "plan",
-  "status": "waiting-on-user",
-  "waiting_on": {
-    "type": "approval",
-    "question_ids": [],
-    "gate": "plan_approval",
-    "reason": "plan approval requested",
-    "since": "2026-12-15T04:49:44Z"
-  },
+  "stage": "build",
+  "status": "running",
+  "waiting_on": null,
   "gates": {
     "plan_approval": {
-      "status": "pending",
+      "status": "approved",
       "requested_at": "2026-12-15T04:49:44Z",
-      "decided_at": null,
-      "via": "dashboard",
+      "decided_at": "2026-12-15T04:52:41Z",
+      "via": "chat",
       "decision_fp": null,
-      "comment": null,
+      "comment": "plan approved by the user in chat",
       "artefacts": [
         "scope-v2.md",
         "plan-v1.md"
@@ -40,7 +34,7 @@
     "scope": {
       "file": "scope-v2.md",
       "version": 2,
-      "status": "awaiting-approval",
+      "status": "approved",
       "based_on": [
         "scope-v1.md"
       ]
@@ -48,9 +42,17 @@
     "plan": {
       "file": "plan-v1.md",
       "version": 1,
-      "status": "awaiting-approval",
+      "status": "approved",
       "based_on": [
         "scope-v2.md"
+      ]
+    },
+    "build": {
+      "file": "build-v1.md",
+      "version": 1,
+      "status": "draft",
+      "based_on": [
+        "plan-v1.md"
       ]
     }
   },
@@ -79,18 +81,27 @@
       "inputs": [
         "scope-v2.md"
       ]
+    },
+    {
+      "stage": "build",
+      "run": 1,
+      "started_at": "2026-12-15T04:52:46Z",
+      "finished_at": null,
+      "result": "running",
+      "device": "ubuntu-wsl"
     }
   ],
   "devhub": {
-    "lifecycle_stage": "planned",
-    "status": "running",
+    "lifecycle_stage": "developing",
+    "status": "in-progress",
     "release_id": null,
     "deployment_ids": [],
     "filed_items": [],
-    "last_synced": "2026-12-15T04:48:09Z"
+    "last_synced": "2026-12-15T04:52:46Z"
   },
   "code": {
-    "branch": "main"
+    "branch": "main",
+    "base_commit": "ef3c2d7"
   },
   "lock": null,
   "history": [
@@ -153,7 +164,33 @@
       "stage": "plan",
       "note": "plan approval requested",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:52:41Z",
+      "event": "gate-decided",
+      "note": "plan_approval: approved (plan approved by the user in chat)",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:52:41Z",
+      "event": "devhub-moved",
+      "stage": "plan",
+      "note": "lifecycle -> scheduled",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:52:46Z",
+      "event": "stage-started",
+      "stage": "build",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:52:46Z",
+      "event": "devhub-moved",
+      "stage": "build",
+      "note": "lifecycle -> developing",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T04:50:35Z"
+  "updated_at": "2026-12-15T04:56:07Z"
 }
