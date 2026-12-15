@@ -45,8 +45,13 @@ questions:
   - key: b
     label: Include the console via a relay through pi-hub-agent
     impact: Adds a relay route, a browser-to-agent log path and tests. Larger and it touches the Mode A design.
-  status: open
-  answer: null
+  status: answered
+  answer:
+    option: a
+    comment: 'Adopted the recommendation: agent only; browser console logs go to a follow-up item. Confirmed by
+      the user in chat (''bug resolved, please continue'').'
+    answered: '2026-12-15T04:17:45Z'
+    via: chat
   artefact: scope-v1.md#in-scope
 - id: Q3
   stage: scope

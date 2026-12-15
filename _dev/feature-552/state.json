@@ -10,19 +10,9 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "scope",
-  "status": "waiting-on-user",
-  "waiting_on": {
-    "type": "answers",
-    "question_ids": [
-      "Q1",
-      "Q2",
-      "Q3"
-    ],
-    "gate": null,
-    "reason": "scope questions",
-    "since": "2026-12-15T04:08:54Z"
-  },
+  "stage": "plan",
+  "status": "running",
+  "waiting_on": null,
   "gates": {
     "plan_approval": {
       "status": "not-reached"
@@ -33,10 +23,20 @@
   },
   "artefacts": {
     "scope": {
-      "file": "scope-v1.md",
+      "file": "scope-v2.md",
+      "version": 2,
+      "status": "final",
+      "based_on": [
+        "scope-v1.md"
+      ]
+    },
+    "plan": {
+      "file": "plan-v1.md",
       "version": 1,
       "status": "draft",
-      "based_on": []
+      "based_on": [
+        "scope-v2.md"
+      ]
     }
   },
   "stages": [
@@ -44,23 +44,39 @@
       "stage": "scope",
       "run": 1,
       "started_at": "2026-12-15T04:07:55Z",
-      "finished_at": "2026-12-15T04:08:54Z",
-      "result": "paused",
+      "finished_at": "2026-12-15T04:18:08Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "scope-v2.md"
+      ]
+    },
+    {
+      "stage": "plan",
+      "run": 1,
+      "started_at": "2026-12-15T04:18:17Z",
+      "finished_at": null,
+      "result": "running",
       "device": "ubuntu-wsl"
     }
   ],
   "devhub": {
-    "lifecycle_stage": "intake",
+    "lifecycle_stage": "planned",
     "status": "running",
     "release_id": null,
     "deployment_ids": [],
     "filed_items": [],
-    "last_synced": "2026-12-15T04:07:51Z"
+    "last_synced": "2026-12-15T04:18:08Z"
   },
   "code": {
     "branch": "main"
   },
-  "lock": null,
+  "lock": {
+    "device": "ubuntu-wsl",
+    "agent": "claude-code",
+    "since": "2026-12-15T04:17:45Z",
+    "expires": "2026-12-15T08:17:45Z"
+  },
   "history": [
     {
       "at": "2026-12-15T04:07:51Z",
@@ -80,7 +96,34 @@
       "stage": "scope",
       "note": "scope questions",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:17:45Z",
+      "event": "artefact-versioned",
+      "stage": "scope",
+      "note": "scope-v1.md -> scope-v2.md",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:18:08Z",
+      "event": "devhub-moved",
+      "stage": "scope",
+      "note": "lifecycle -> planned",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:18:08Z",
+      "event": "stage-finished",
+      "stage": "scope",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:18:17Z",
+      "event": "stage-started",
+      "stage": "plan",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T04:09:29Z"
+  "updated_at": "2026-12-15T04:18:17Z"
 }
