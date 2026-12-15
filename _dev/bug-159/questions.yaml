@@ -23,8 +23,12 @@ questions:
   - key: c
     label: Keep as is
     impact: Nothing changes. Item stays in-progress.
-  status: open
-  answer: null
+  status: answered
+  answer:
+    option: a
+    comment: Apply the stored refresh and timeout to the console
+    answered: '2026-12-15T07:50:26Z'
+    via: chat
   artefact: scope-v1.md#problem-or-goal
 - id: Q2
   stage: scope
@@ -47,6 +51,10 @@ questions:
   - key: c
     label: Keep as is
     impact: Field stays and keeps doing nothing.
-  status: open
-  answer: null
+  status: answered
+  answer:
+    option: a
+    comment: Remove the Local Domain field
+    answered: '2026-12-15T07:50:26Z'
+    via: chat
   artefact: scope-v1.md#problem-or-goal

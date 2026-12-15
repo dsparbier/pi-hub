@@ -9,6 +9,7 @@ import { useConfig } from './hooks/useConfig.js'
 import { version } from './version.js'
 import { FLEET_GROUPS } from './config/fleet.js'
 import { jumpGroups } from './config/sidebarGroups.js'
+import { healthPollSettings } from './config/healthSettings.js'
 
 // Lightweight view switching — no router. Host Metrics / Containers hold live
 // WebSockets that must unmount when hidden, so they are separate top-level views
@@ -77,7 +78,7 @@ export default function App() {
           { id: 'settings', label: 'Settings', icon: 'settings', onClick: () => setSettingsOpen(true) },
         ]}
       >
-        <ActiveView />
+        <ActiveView {...healthPollSettings(config)} />
       </Shell>
 
       {logsOpen && <LogViewer services={[]} onClose={() => setLogsOpen(false)} />}

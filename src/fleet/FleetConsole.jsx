@@ -14,8 +14,9 @@ function toneOf(r) {
   return 'up'
 }
 
-export default function FleetConsole() {
-  const { results, lastRun, running, run } = useFleetHealth(fleetServices, 20000)
+// The poll interval and timeout come from the saved settings (App passes them). [159]
+export default function FleetConsole({ intervalMs = 30000, timeoutMs = 5000 }) {
+  const { results, lastRun, running, run } = useFleetHealth(fleetServices, intervalMs, timeoutMs)
 
   const summary = useMemo(() => {
     const rows = fleetServices.map(s => ({ s, r: results[s.id], t: toneOf(results[s.id]) }))

@@ -19,7 +19,6 @@ export const TIMEOUT_OPTIONS = [
 const DEFAULTS = {
   hubName: 'Pi-Hub',
   hostname: '192.168.1.100',
-  localDomain: 'pi-hub.local',
   healthRefreshMs: 30000,
   healthTimeoutMs: 5000,
 }

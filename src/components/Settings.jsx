@@ -56,15 +56,6 @@ export default function Settings({
                 placeholder="192.168.1.100"
               />
             </Field>
-
-            <Field label="Local Domain" hint="Base domain for service URLs (e.g. pi-hub.local)">
-              <input
-                className={styles.input}
-                value={config.localDomain}
-                onChange={e => set('localDomain', e.target.value)}
-                placeholder="pi-hub.local"
-              />
-            </Field>
           </section>
 
           <div className={styles.divider} />

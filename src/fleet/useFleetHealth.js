@@ -2,12 +2,11 @@
    it reads /api/admin/health — active target, db_reachable, fleet_settings_loaded.
    For everything else it does a plain /health (or a no-cors ping). */
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { DEFAULT_REFRESH_MS, DEFAULT_TIMEOUT_MS } from '../config/healthSettings.js'
 
-const TIMEOUT_MS = 6000
-
-async function fetchJSON(url, { headers } = {}) {
+async function fetchJSON(url, { headers, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
   const ctrl = new AbortController()
-  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS)
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs)
   const t0 = performance.now()
   try {
     const res = await fetch(url, { headers, signal: ctrl.signal })
@@ -22,9 +21,9 @@ async function fetchJSON(url, { headers } = {}) {
   }
 }
 
-async function pingNoCors(url) {
+async function pingNoCors(url, timeoutMs = DEFAULT_TIMEOUT_MS) {
   const ctrl = new AbortController()
-  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS)
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs)
   const t0 = performance.now()
   try {
     await fetch(url, { method: 'HEAD', mode: 'no-cors', signal: ctrl.signal })
@@ -36,23 +35,23 @@ async function pingNoCors(url) {
   }
 }
 
-async function probeService(svc) {
+async function probeService(svc, timeoutMs = DEFAULT_TIMEOUT_MS) {
   const out = { id: svc.id, checkedAt: new Date().toISOString() }
 
   if (svc.healthUrl) {
-    const h = await fetchJSON(svc.healthUrl)
+    const h = await fetchJSON(svc.healthUrl, { timeoutMs })
     out.latency = h.latency
     out.up = h.ok
     out.version = h.body?.version || h.body?.service || null
   } else if (svc.pingUrl) {
-    const p = await pingNoCors(svc.pingUrl)
+    const p = await pingNoCors(svc.pingUrl, timeoutMs)
     out.up = p.ok
     out.latency = p.latency
     out.reason = p.reason
   }
 
   if (svc.adminBase) {
-    const a = await fetchJSON(`${svc.adminBase}/api/admin/health`)
+    const a = await fetchJSON(`${svc.adminBase}/api/admin/health`, { timeoutMs })
     if (a.body) {
       out.admin = {
         mode: a.body.mode || null,
@@ -72,7 +71,8 @@ async function probeService(svc) {
   return out
 }
 
-export function useFleetHealth(services, intervalMs = 20000) {
+// intervalMs 0 means Off: check once on load, then no polling (no tight loop).
+export function useFleetHealth(services, intervalMs = DEFAULT_REFRESH_MS, timeoutMs = DEFAULT_TIMEOUT_MS) {
   const [results, setResults] = useState({})
   const [lastRun, setLastRun] = useState(null)
   const [running, setRunning] = useState(false)
@@ -82,14 +82,15 @@ export function useFleetHealth(services, intervalMs = 20000) {
   const run = useCallback(async () => {
     setRunning(true)
     const list = svcRef.current || []
-    const settled = await Promise.all(list.map(s => probeService(s).catch(e => ({ id: s.id, up: false, error: String(e) }))))
+    const settled = await Promise.all(list.map(s => probeService(s, timeoutMs).catch(e => ({ id: s.id, up: false, error: String(e) }))))
     setResults(Object.fromEntries(settled.map(r => [r.id, r])))
     setLastRun(new Date())
     setRunning(false)
-  }, [])
+  }, [timeoutMs])
 
   useEffect(() => {
     run()
+    if (!intervalMs) return undefined
     const t = setInterval(run, intervalMs)
     return () => clearInterval(t)
   }, [run, intervalMs])
