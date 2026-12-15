@@ -23,6 +23,11 @@ questions:
     label: Keep the files, mark them parked
     impact: Leave the code as it is and note in UI_MANIFEST that it is parked. The dead code stays in the tree and
       the item stays open.
-  status: open
-  answer: null
+  status: actioned
+  answer:
+    option: a
+    comment: 'Instruct Claude: option a, delete the placeholder files'
+    answered: '2026-12-15T06:28:59Z'
+    via: dashboard
   artefact: scope-v1.md#questions
+  action_note: 'scope v2: option a, delete the placeholder files and add the guard test'

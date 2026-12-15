@@ -11,16 +11,8 @@
   "mode": "cycle",
   "path": "full",
   "stage": "scope",
-  "status": "waiting-on-user",
-  "waiting_on": {
-    "type": "answers",
-    "question_ids": [
-      "Q1"
-    ],
-    "gate": null,
-    "reason": "scope questions",
-    "since": "2026-12-15T06:23:17Z"
-  },
+  "status": "running",
+  "waiting_on": null,
   "gates": {
     "plan_approval": {
       "status": "not-reached"
@@ -31,10 +23,12 @@
   },
   "artefacts": {
     "scope": {
-      "file": "scope-v1.md",
-      "version": 1,
-      "status": "draft",
-      "based_on": []
+      "file": "scope-v2.md",
+      "version": 2,
+      "status": "final",
+      "based_on": [
+        "scope-v1.md"
+      ]
     }
   },
   "stages": [
@@ -42,18 +36,21 @@
       "stage": "scope",
       "run": 1,
       "started_at": "2026-12-15T06:22:41Z",
-      "finished_at": "2026-12-15T06:23:17Z",
-      "result": "paused",
-      "device": "ubuntu-wsl"
+      "finished_at": "2026-12-15T06:29:17Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "scope-v2.md"
+      ]
     }
   ],
   "devhub": {
-    "lifecycle_stage": "intake",
+    "lifecycle_stage": "planned",
     "status": "in-progress",
     "release_id": null,
     "deployment_ids": [],
     "filed_items": [],
-    "last_synced": "2026-12-15T06:22:36Z"
+    "last_synced": "2026-12-15T06:29:17Z"
   },
   "code": {
     "branch": "main"
@@ -78,7 +75,28 @@
       "stage": "scope",
       "note": "scope questions",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T06:29:02Z",
+      "event": "artefact-versioned",
+      "stage": "scope",
+      "note": "scope-v1.md -> scope-v2.md",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T06:29:17Z",
+      "event": "devhub-moved",
+      "stage": "scope",
+      "note": "lifecycle -> planned",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T06:29:17Z",
+      "event": "stage-finished",
+      "stage": "scope",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T06:23:17Z"
+  "updated_at": "2026-12-15T06:29:23Z"
 }
