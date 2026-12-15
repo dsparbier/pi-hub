@@ -1,0 +1,49 @@
+
+> pi-hub@1.9.2 test
+> node --test tests/*.test.mjs
+
+✔ the source tree has no literal keys (54.941122ms)
+✔ a file that carries a literal key is reported by line, not by value (2.325247ms)
+✔ node_modules is not scanned (1.914319ms)
+✔ migrated backends use same-origin /svc paths and carry no apiKey (1.467544ms)
+✔ pi-hub-agent entry has no key fields and a same-origin base (0.450272ms)
+✔ defaults: an empty config gives a 30000 ms refresh and a 5000 ms timeout (2.30522ms)
+✔ saved values are used (0.273281ms)
+✔ a refresh of 0 means Off: it stays 0 and is not replaced by the default (0.482852ms)
+✔ invalid saved values fall back to the defaults (failure path) (0.35839ms)
+✔ a zero or negative timeout is not usable and falls back to the default (0.365683ms)
+✔ localDomain is gone from Settings and the stored defaults (0.6951ms)
+✔ rendered config has no unrendered variables (6.326438ms)
+✔ every migrated backend gets its health and config locations (0.451294ms)
+✔ agent reads use the read key; admin paths use the admin key (0.411008ms)
+✔ no raw literal from the old bundle is rendered into the config (0.553486ms)
+✔ start-up check passes with every required name set (ai-hub key may be empty) (7.130991ms)
+✔ start-up check refuses to start and names the missing variable, not its value (5.55713ms)
+✔ start-up check requires the optional ai-hub key to be defined, even when empty (5.5415ms)
+✔ real src tree has no placeholder references (10.656394ms)
+✔ flags a source file that imports WidgetPlaceholder (4.028282ms)
+✔ flags PhaseBadge in a stylesheet (3.766482ms)
+✔ flags a deleted file when it is restored (3.312443ms)
+✔ passes a clean fixture (2.757375ms)
+✔ a service with a server row gets the server result, labelled server (2.160218ms)
+✔ a 5xx server row is shown as offline with its code (0.285544ms)
+✔ agent unreachable: no server result, so the browser probe runs (0.342841ms)
+✔ agent reachable but no row for the service: browser fallback (0.204342ms)
+✔ probing switched off on the agent: no rows are used (0.196127ms)
+✔ malformed payloads are ignored, not thrown (0.25139ms)
+✔ fetchServerStatus returns the parsed payload from the console proxy path (1.400623ms)
+✔ fetchServerStatus: a network error resolves to null (failure path) (0.429082ms)
+✔ fetchServerStatus: an HTTP error resolves to null (0.419234ms)
+✔ fetchServerStatus: a request that never answers is aborted and resolves to null (20.285468ms)
+✔ jumpGroups returns one item per fleet category, in FLEET_GROUPS order (1.963441ms)
+✔ jumpGroups takes no view, so the list is the same on every view (0.366896ms)
+✔ jumpGroups with no usable input returns an empty item list and does not throw (4.9957ms)
+✔ every service group id is a FLEET_GROUPS id, so no service is left without a category (0.573622ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.368776

@@ -1,12 +1,21 @@
 # Pi-Hub Project Tracker
 
 ## Current Version
-UI (`package.json`): 1.9.2 (`ui-v1.9.2`, tag pending this release). Agent (`agent/__init__.py`): 0.6.0 (`api-v0.6.0`, unchanged in this release).
+UI (`package.json`): 1.9.3 (`ui-v1.9.3`, tag pending this release). Agent (`agent/__init__.py`): 0.6.0 (`api-v0.6.0`, unchanged in this release).
 
 ## Overview
 Pi-Hub is a self-hosted front-end portal for a Raspberry Pi device (React 18 + Vite 5, CSS Modules, no UI library), served via a Docker multi-stage build (Nginx). As of 1.6.0 the compose project also runs a small FastAPI sidecar, `pi-hub-agent` (`agent/`), for native host metrics + a read-only container view — see [AGENT.md](./AGENT.md). See [UI_MANIFEST.md](./UI_MANIFEST.md) for the full design spec.
 
 ## Session Log
+
+### 2026-12-15 — [159] Health refresh interval/timeout/local-domain settings are stored but never applied: UI 1.9.3
+- Bug [159] Health refresh interval/timeout/local-domain settings are stored but never applied. Scope (fast path after Q1 a and Q2 a), brief v1, build v1, verify v1 and package v1 in `_dev/bug-159/`.
+- The console now polls at the saved refresh interval (default 30 s, was a fixed 20 s) with the saved timeout (default 5 s, was a fixed 6 s). The refresh "Off" stops polling after the first check. The pure settings logic is in `src/config/healthSettings.js`.
+- The Local Domain field is removed from Settings. Nothing read it.
+- Tests: `tests/health-settings.test.mjs` (new), 6 tests. `npm test` 37/37 and `npm run build` pass.
+- Not automated: the live polling interval and timeout on the console. Checked in the live Validate stage.
+- Version line bumped: UI 1.9.2 → 1.9.3 (patch; bug fix) in `package.json`, `package-lock.json` and `src/version.js`. Agent unchanged at 0.6.0.
+- Process note: the code was committed in the Build commit (`git` history shows it before Verify), not in Package as the cycle says. Its content is unchanged by this commit.
 
 ### 2026-12-15 — [103] Side-bar menu not displaying new categories categories: UI 1.9.2
 - Bug [103] Side-bar menu not displaying new categories categories. Scope (fast path after Q1, answered a), brief v1, build v1, verify v1 and package v1 in `_dev/bug-103/`.
