@@ -44,28 +44,31 @@ an independent git repo / Docker Compose project. Standing fleet rule: **every h
 self-contained and HTTP-only** — no shared/external Docker networks between projects;
 cross-service calls go over published host ports (`host.docker.internal` for same-host,
 `*.pi-hub.local` static hostnames for the remote Pi host). This repo's `docker-compose.yml` is
-already compliant: a single service, no `networks:` entry pointing at another project, config
-resolved entirely at the Nginx/static-asset level.
+already compliant: no `networks:` entry pointing at another project. The `pi-hub` service is
+the static frontend served by Nginx; the `pi-hub-agent` service (`agent/`) is configured from its
+container environment (`docker-compose.yml`), and it reaches the fleet only over HTTP.
 
 `src/config/services.js` — the app's central service registry — is the clearest evidence of
 this: every entry's `url` is a plain `http://` address to a fleet sibling, e.g. `sql-hub` at
 `http://192.168.68.115:1234`, `tool-hub` at `http://tool-hub.pi-hub.local`, plus
 infrastructure/monitoring/AI-agent services (AdGuard, NGINX proxy, Portainer, Uptime Kuma,
 Netdata, Beszel, speedtest tools, Open WebUI, n8n, PocketBase, and AI agents jarvis/derek/lois/
-pepper/alfred at `*.ai.local`). No credentials or server-side proxying — all health checks are
-plain client-side `fetch()` probes (`src/hooks/useHealthCheck.js`), which is only possible
-because every target is a plain HTTP endpoint reachable from the browser.
+pepper/alfred at `*.ai.local`). The browser reads these targets from its own registry. Health
+checks have two paths. The browser probe (`src/hooks/useHealthCheck.js`) is a client-side `fetch()`
+and is the fallback. Since feature-145 (in build), `pi-hub-agent` also probes each service on the
+server, and the UI reads those results first. Browser keys are not used: the console Nginx holds
+the agent and service keys (Mode A, bug-928).
 
-DEV-Hub auto-logging/report-menu integration (the pattern documented in
-`docs/READ-ME.dev-hub-logging.md`) was evaluated for this app on 2026-07-12 and explicitly
-**skipped**: it assumes a backend process to watch log files and proxy DEV-Hub API calls, and
-pi-hub has none (static frontend, nginx-served, settings in `localStorage`). Revisit only if
-this app ever grows a backend service.
+DEV-Hub logging: the frontend has no backend process of its own, so the browser-side auto-logging
+integration (`docs/READ-ME.dev-hub-logging.md`) stays skipped (evaluated 2026-07-12). The backend
+is `pi-hub-agent`, which streams its own WARNING-and-above records to the Pi-Hub log ingest
+(feature-552). Streaming stays off until the ingest [544] is live.
 
 **Fleet-wide SQL default** (`~/projects/CLAUDE.md`'s "Application Fleet Architecture", added
 2026-08-15): every hub should default SQL database sources to a SQL-Hub service over a local
-DB. N/A here — this repo is a pure static frontend with no backend process and no database
-of any kind (config lives in browser `localStorage`) — but applies if that ever changes.
+DB. Here, `pi-hub-agent` stores its metrics and probe history in SQL-Hub when `SQL_HUB_URL` is set,
+and only falls back to a local SQLite file when it is not. The frontend stores its settings in
+browser `localStorage`, which is not a database.
 
 ## Tech stack
 
