@@ -10,12 +10,27 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "scope",
-  "status": "running",
-  "waiting_on": null,
+  "stage": "plan",
+  "status": "waiting-on-user",
+  "waiting_on": {
+    "type": "approval",
+    "question_ids": [],
+    "gate": "plan_approval",
+    "reason": "plan approval requested",
+    "since": "2026-12-15T06:29:50Z"
+  },
   "gates": {
     "plan_approval": {
-      "status": "not-reached"
+      "status": "pending",
+      "requested_at": "2026-12-15T06:29:50Z",
+      "decided_at": null,
+      "via": "dashboard",
+      "decision_fp": null,
+      "comment": null,
+      "artefacts": [
+        "scope-v2.md",
+        "plan-v1.md"
+      ]
     },
     "deploy_approval": {
       "status": "not-reached"
@@ -25,9 +40,17 @@
     "scope": {
       "file": "scope-v2.md",
       "version": 2,
-      "status": "final",
+      "status": "awaiting-approval",
       "based_on": [
         "scope-v1.md"
+      ]
+    },
+    "plan": {
+      "file": "plan-v1.md",
+      "version": 1,
+      "status": "awaiting-approval",
+      "based_on": [
+        "scope-v2.md"
       ]
     }
   },
@@ -40,6 +63,20 @@
       "result": "pass",
       "device": "ubuntu-wsl",
       "outputs": [
+        "scope-v2.md"
+      ]
+    },
+    {
+      "stage": "plan",
+      "run": 1,
+      "started_at": "2026-12-15T06:29:34Z",
+      "finished_at": "2026-12-15T06:29:49Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "plan-v1.md"
+      ],
+      "inputs": [
         "scope-v2.md"
       ]
     }
@@ -55,7 +92,12 @@
   "code": {
     "branch": "main"
   },
-  "lock": null,
+  "lock": {
+    "device": "ubuntu-wsl",
+    "agent": "claude-code",
+    "since": "2026-12-15T06:29:25Z",
+    "expires": "2026-12-15T10:29:25Z"
+  },
   "history": [
     {
       "at": "2026-12-15T06:22:36Z",
@@ -96,7 +138,27 @@
       "stage": "scope",
       "note": "pass",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T06:29:34Z",
+      "event": "stage-started",
+      "stage": "plan",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T06:29:49Z",
+      "event": "stage-finished",
+      "stage": "plan",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T06:29:50Z",
+      "event": "paused",
+      "stage": "plan",
+      "note": "plan approval requested",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T06:29:23Z"
+  "updated_at": "2026-12-15T06:29:50Z"
 }
