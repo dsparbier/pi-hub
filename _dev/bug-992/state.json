@@ -10,8 +10,8 @@
   },
   "mode": "cycle",
   "path": "fast",
-  "stage": "document",
-  "status": "ready-to-deploy",
+  "stage": "close",
+  "status": "closed",
   "waiting_on": null,
   "gates": {
     "plan_approval": {
@@ -44,6 +44,22 @@
       "run": 1,
       "started_at": "2026-12-15T10:03:55Z",
       "finished_at": "2026-12-15T10:03:55Z",
+      "result": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "stage": "validate",
+      "run": 1,
+      "started_at": "2026-12-15T10:09:53Z",
+      "finished_at": "2026-12-15T10:09:53Z",
+      "result": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "stage": "close",
+      "run": 1,
+      "started_at": "2026-12-15T10:09:53Z",
+      "finished_at": "2026-12-15T10:09:53Z",
       "result": "pass",
       "device": "ubuntu-wsl"
     }
@@ -112,7 +128,33 @@
       "stage": "document",
       "note": "ready-to-deploy",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:09:53Z",
+      "event": "stage-started",
+      "stage": "validate",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:09:53Z",
+      "event": "stage-finished",
+      "stage": "validate",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:09:53Z",
+      "event": "stage-started",
+      "stage": "close",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:09:53Z",
+      "event": "stage-finished",
+      "stage": "close",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T10:03:55Z"
+  "updated_at": "2026-12-15T10:09:53Z"
 }
