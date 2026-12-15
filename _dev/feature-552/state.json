@@ -10,23 +10,17 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "plan",
-  "status": "waiting-on-user",
-  "waiting_on": {
-    "type": "approval",
-    "question_ids": [],
-    "gate": "plan_approval",
-    "reason": "plan approval requested",
-    "since": "2026-12-15T04:18:49Z"
-  },
+  "stage": "build",
+  "status": "running",
+  "waiting_on": null,
   "gates": {
     "plan_approval": {
-      "status": "pending",
+      "status": "approved",
       "requested_at": "2026-12-15T04:18:49Z",
-      "decided_at": null,
-      "via": "dashboard",
+      "decided_at": "2026-12-15T04:24:47Z",
+      "via": "chat",
       "decision_fp": null,
-      "comment": null,
+      "comment": "User approved the plan in chat.",
       "artefacts": [
         "scope-v2.md",
         "plan-v1.md"
@@ -40,7 +34,7 @@
     "scope": {
       "file": "scope-v2.md",
       "version": 2,
-      "status": "awaiting-approval",
+      "status": "approved",
       "based_on": [
         "scope-v1.md"
       ]
@@ -48,9 +42,17 @@
     "plan": {
       "file": "plan-v1.md",
       "version": 1,
-      "status": "awaiting-approval",
+      "status": "approved",
       "based_on": [
         "scope-v2.md"
+      ]
+    },
+    "build": {
+      "file": "build-v1.md",
+      "version": 1,
+      "status": "final",
+      "based_on": [
+        "plan-v1.md"
       ]
     }
   },
@@ -79,20 +81,37 @@
       "inputs": [
         "scope-v2.md"
       ]
+    },
+    {
+      "stage": "build",
+      "run": 1,
+      "started_at": "2026-12-15T04:24:55Z",
+      "finished_at": "2026-12-15T04:29:19Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "build-v1.md"
+      ]
     }
   ],
   "devhub": {
-    "lifecycle_stage": "planned",
-    "status": "running",
+    "lifecycle_stage": "developing",
+    "status": "in-progress",
     "release_id": null,
     "deployment_ids": [],
     "filed_items": [],
-    "last_synced": "2026-12-15T04:18:08Z"
+    "last_synced": "2026-12-15T04:24:55Z"
   },
   "code": {
-    "branch": "main"
+    "branch": "main",
+    "base_commit": "8bdc9c1"
   },
-  "lock": null,
+  "lock": {
+    "device": "ubuntu-wsl",
+    "agent": "claude-code",
+    "since": "2026-12-15T04:24:47Z",
+    "expires": "2026-12-15T08:24:47Z"
+  },
   "history": [
     {
       "at": "2026-12-15T04:07:51Z",
@@ -160,18 +179,65 @@
       "stage": "plan",
       "note": "plan approval requested",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:24:47Z",
+      "event": "gate-decided",
+      "note": "plan_approval: approved (User approved the plan in chat.)",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:24:47Z",
+      "event": "stub-recorded",
+      "stage": "plan",
+      "note": "STUB-1 approved: Pi-Hub log ingest ([544])",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:24:48Z",
+      "event": "devhub-moved",
+      "stage": "plan",
+      "note": "lifecycle -> scheduled",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:24:55Z",
+      "event": "devhub-moved",
+      "stage": "plan",
+      "note": "lifecycle -> developing",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:24:55Z",
+      "event": "stage-started",
+      "stage": "build",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:28:35Z",
+      "event": "stub-recorded",
+      "stage": "build",
+      "note": "STUB-1 built: Pi-Hub log ingest, first-frame token ([544])",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:29:19Z",
+      "event": "stage-finished",
+      "stage": "build",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T04:19:18Z",
+  "updated_at": "2026-12-15T04:29:19Z",
   "stubs": [
     {
       "id": "STUB-1",
-      "dependency": "Pi-Hub log ingest: WebSocket, first-frame token, frame format ([544])",
-      "contract": "DEV-Hub description of [544] and DR-0056 (provider's documented interface)",
-      "reason": "[544] is not built; no endpoint exists to connect to",
-      "status": "proposed",
-      "debt_ref": null,
-      "enabling_ref": null
+      "dependency": "Pi-Hub log ingest, first-frame token ([544])",
+      "contract": "DEV-Hub description of [544] and DR-0056",
+      "reason": "[544] not built",
+      "status": "built",
+      "debt_ref": "[1] Replace the fake Pi-Hub ingest in the streaming tests with the real [544] endpoint",
+      "enabling_ref": "[544] Pi-Hub log ingest: WebSocket endpoint for fleet log streams"
     }
   ]
 }
