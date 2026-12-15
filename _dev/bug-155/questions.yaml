@@ -1,0 +1,28 @@
+item: bug-155
+ref: '[155] Unhandled JSON.parse crashes app on corrupted localStorage'
+questions:
+- id: Q1
+  stage: scope
+  asked: '2026-12-15T07:43:47Z'
+  question: '[155] says a corrupted localStorage value crashes the app. The reported code is gone and the parse
+    sites are guarded. What should happen to [155]?'
+  why: 'src/App.jsx no longer reads ph-services, ph-groups or ph-sidebar-open (rebuilt in 19d356c). Every current
+    localStorage parse is in try/catch: src/hooks/useConfig.js:28, src/hooks/useWidgetConfig.js:10, src/fleet/useAgent.js:99,
+    src/fleet/agent/AuditView.jsx:15. No ErrorBoundary exists in src, so any render error still blanks the screen.'
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: Resolve [155] as already fixed; file a new bug for the missing error boundary
+    impact: Closes [155] with the evidence above. The render-crash gap is tracked as its own item. Recommended.
+    recommended: true
+  - key: b
+    label: Keep [155] and add a top-level error boundary
+    impact: Adds a boundary in src/ and a test. A render crash then shows a recovery message instead of a blank
+      screen. Bigger change, not the reported defect.
+  - key: c
+    label: Keep [155] open, decide later
+    impact: No change now. Item stays in-progress.
+  status: open
+  answer: null
+  artefact: scope-v1.md#problem-or-goal

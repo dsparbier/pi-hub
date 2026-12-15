@@ -1,0 +1,84 @@
+{
+  "$schema": "https://fleet.local/schemas/dev-cycle/state.schema.json",
+  "schema_version": "1.0",
+  "item": {
+    "kind": "bug",
+    "id": 155,
+    "ref": "[155] Unhandled JSON.parse crashes app on corrupted localStorage",
+    "project": "pi-hub",
+    "devhub_project_id": 24
+  },
+  "mode": "cycle",
+  "path": "full",
+  "stage": "scope",
+  "status": "waiting-on-user",
+  "waiting_on": {
+    "type": "answers",
+    "question_ids": [
+      "Q1"
+    ],
+    "gate": null,
+    "reason": "scope question: [155] stale against current code",
+    "since": "2026-12-15T07:43:47Z"
+  },
+  "gates": {
+    "plan_approval": {
+      "status": "not-reached"
+    },
+    "deploy_approval": {
+      "status": "not-reached"
+    }
+  },
+  "artefacts": {
+    "scope": {
+      "file": "scope-v1.md",
+      "version": 1,
+      "status": "draft",
+      "based_on": []
+    }
+  },
+  "stages": [
+    {
+      "stage": "scope",
+      "run": 1,
+      "started_at": "2026-12-15T07:43:31Z",
+      "finished_at": "2026-12-15T07:43:47Z",
+      "result": "paused",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "devhub": {
+    "lifecycle_stage": "intake",
+    "status": "in-progress",
+    "release_id": null,
+    "deployment_ids": [],
+    "filed_items": [],
+    "last_synced": "2026-12-15T07:43:25Z"
+  },
+  "code": {
+    "branch": "main"
+  },
+  "lock": null,
+  "history": [
+    {
+      "at": "2026-12-15T07:43:25Z",
+      "event": "initialised",
+      "note": "full path, cycle",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:43:31Z",
+      "event": "stage-started",
+      "stage": "scope",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:43:47Z",
+      "event": "paused",
+      "stage": "scope",
+      "note": "scope question: [155] stale against current code",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "updated_at": "2026-12-15T07:44:01Z"
+}
