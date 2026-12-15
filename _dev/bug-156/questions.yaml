@@ -18,6 +18,11 @@ questions:
     label: Keep open for investigation
     impact: Item stays in progress. Someone must confirm the defect on the live service before it can be closed.
       Queue holds here.
-  status: open
-  answer: null
+  status: actioned
+  answer:
+    option: a
+    comment: 'Dashboard response ''Close: no longer needed'', read as option a (resolve as obsolete, the recommendation)'
+    answered: '2026-12-15T09:49:14Z'
+    via: dashboard
   artefact: scope-v1.md#current-state-as-is
+  action_note: resolved as obsolete in DEV-Hub; evidence in scope-v1.md
