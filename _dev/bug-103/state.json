@@ -10,7 +10,7 @@
   },
   "mode": "cycle",
   "path": "fast",
-  "stage": "scope",
+  "stage": "build",
   "status": "running",
   "waiting_on": null,
   "gates": {
@@ -33,6 +33,14 @@
       "version": 1,
       "status": "final",
       "based_on": []
+    },
+    "build": {
+      "file": "build-v1.md",
+      "version": 1,
+      "status": "final",
+      "based_on": [
+        "brief-v1.md"
+      ]
     }
   },
   "stages": [
@@ -46,18 +54,30 @@
       "outputs": [
         "brief-v1.md"
       ]
+    },
+    {
+      "stage": "build",
+      "run": 1,
+      "started_at": "2026-12-15T07:38:26Z",
+      "finished_at": "2026-12-15T07:39:10Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "build-v1.md"
+      ]
     }
   ],
   "devhub": {
-    "lifecycle_stage": "planned",
+    "lifecycle_stage": "developing",
     "status": "in-progress",
     "release_id": null,
     "deployment_ids": [],
     "filed_items": [],
-    "last_synced": "2026-12-15T07:38:08Z"
+    "last_synced": "2026-12-15T07:38:27Z"
   },
   "code": {
-    "branch": "main"
+    "branch": "main",
+    "base_commit": "451b5c7"
   },
   "lock": {
     "device": "ubuntu-wsl",
@@ -105,7 +125,27 @@
       "stage": "scope",
       "note": "pass",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:38:26Z",
+      "event": "stage-started",
+      "stage": "build",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:38:27Z",
+      "event": "devhub-moved",
+      "stage": "build",
+      "note": "lifecycle -> developing",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:39:10Z",
+      "event": "stage-finished",
+      "stage": "build",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T07:38:16Z"
+  "updated_at": "2026-12-15T07:39:10Z"
 }
