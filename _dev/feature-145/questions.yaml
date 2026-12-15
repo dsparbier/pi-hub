@@ -23,8 +23,12 @@ questions:
   - key: c
     label: Other
     impact: Say what you mean.
-  status: open
-  answer: null
+  status: answered
+  answer:
+    option: a
+    comment: Server-side background probes in pi-hub-agent, stored in SQL-Hub, read by the UI.
+    answered: '2026-12-15T04:47:45Z'
+    via: chat
   artefact: scope-v1.md#problem-or-goal
 - id: Q2
   stage: scope
@@ -43,6 +47,10 @@ questions:
   - key: b
     label: The UI pushes the list to the agent whenever it loads
     impact: Simple, but nothing is probed until someone opens the page, which defeats the point.
-  status: open
-  answer: null
+  status: answered
+  answer:
+    option: a
+    comment: Agent keeps its own service list in config, kept in step with services.js.
+    answered: '2026-12-15T04:47:45Z'
+    via: chat
   artefact: scope-v1.md#dependencies
