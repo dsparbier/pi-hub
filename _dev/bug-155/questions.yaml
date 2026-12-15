@@ -23,6 +23,11 @@ questions:
   - key: c
     label: Keep [155] open, decide later
     impact: No change now. Item stays in-progress.
-  status: open
-  answer: null
+  status: actioned
+  answer:
+    option: a
+    comment: Resolve 155 as already fixed; file a new bug for the missing error boundary
+    answered: '2026-12-15T07:46:45Z'
+    via: chat
   artefact: scope-v1.md#problem-or-goal
+  action_note: closed as already fixed; [991] filed for the error boundary
