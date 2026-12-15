@@ -23,6 +23,11 @@ questions:
   - key: c
     label: Add an explicit Save and Cancel to Settings
     impact: 'A design change: edits are held until Save. Bigger change; needs its own plan.'
-  status: open
-  answer: null
+  status: actioned
+  answer:
+    option: a
+    comment: 'Close as obsolete: no save function exists; settings save on change'
+    answered: '2026-12-15T07:56:36Z'
+    via: chat
   artefact: scope-v1.md#problem-or-goal
+  action_note: closed as obsolete

@@ -10,17 +10,9 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "scope",
-  "status": "waiting-on-user",
-  "waiting_on": {
-    "type": "answers",
-    "question_ids": [
-      "Q1"
-    ],
-    "gate": null,
-    "reason": "scope question: [325] no reproduction, no save function",
-    "since": "2026-12-15T07:54:25Z"
-  },
+  "stage": "close",
+  "status": "closed",
+  "waiting_on": null,
   "gates": {
     "plan_approval": {
       "status": "not-reached"
@@ -33,7 +25,13 @@
     "scope": {
       "file": "scope-v1.md",
       "version": 1,
-      "status": "draft",
+      "status": "final",
+      "based_on": []
+    },
+    "close": {
+      "file": "close-v1.md",
+      "version": 1,
+      "status": "final",
       "based_on": []
     }
   },
@@ -42,9 +40,23 @@
       "stage": "scope",
       "run": 1,
       "started_at": "2026-12-15T07:54:25Z",
-      "finished_at": "2026-12-15T07:54:25Z",
-      "result": "paused",
-      "device": "ubuntu-wsl"
+      "finished_at": "2026-12-15T07:56:36Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "scope-v1.md"
+      ]
+    },
+    {
+      "stage": "close",
+      "run": 1,
+      "started_at": "2026-12-15T07:56:36Z",
+      "finished_at": "2026-12-15T07:56:47Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "close-v1.md"
+      ]
     }
   ],
   "devhub": {
@@ -78,7 +90,27 @@
       "stage": "scope",
       "note": "scope question: [325] no reproduction, no save function",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:56:36Z",
+      "event": "stage-finished",
+      "stage": "scope",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:56:36Z",
+      "event": "stage-started",
+      "stage": "close",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:56:47Z",
+      "event": "stage-finished",
+      "stage": "close",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T07:54:25Z"
+  "updated_at": "2026-12-15T07:56:47Z"
 }
