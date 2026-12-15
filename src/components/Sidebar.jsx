@@ -69,7 +69,7 @@ export default function Sidebar({
     e.dataTransfer.effectAllowed = 'move'
     e.dataTransfer.setData('text/plain', id)
     requestAnimationFrame(() => setDrag(d => ({ ...d, id })))
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [])
 
   const onDragOver = useCallback((e, id) => {
     e.preventDefault()
@@ -81,7 +81,7 @@ export default function Sidebar({
     if (d.overId !== id || d.pos !== pos) {
       setDrag({ ...d, overId: id, pos, overGroupId: null })
     }
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [])
 
   const onDrop = useCallback((e, targetId) => {
     e.preventDefault()
@@ -92,9 +92,9 @@ export default function Sidebar({
       setTimeout(() => setFlashId(null), 600)
     }
     setDrag(EMPTY_DRAG)
-  }, [onReorderService]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [onReorderService])
 
-  const onDragEnd = useCallback(() => setDrag(EMPTY_DRAG), []) // eslint-disable-line react-hooks/exhaustive-deps
+  const onDragEnd = useCallback(() => setDrag(EMPTY_DRAG), [])
 
   function onDragOverGroup(e, groupId) {
     e.preventDefault()

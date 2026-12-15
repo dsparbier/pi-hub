@@ -35,7 +35,7 @@ export default function Containers() {
   const [tab, setTab] = useState('containers')
   const [selId, setSelId] = useState(null)
 
-  const containers = data?.containers || []
+  const containers = useMemo(() => data?.containers || [], [data])
   const selected = useMemo(() => containers.find(c => c.id === selId) || null, [containers, selId])
   const running = containers.filter(c => c.state === 'running').length
 

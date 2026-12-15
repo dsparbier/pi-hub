@@ -10,7 +10,7 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "verify",
+  "stage": "package",
   "status": "running",
   "waiting_on": null,
   "gates": {
@@ -59,6 +59,14 @@
       "status": "draft",
       "based_on": [
         "build-v1.md"
+      ]
+    },
+    "package": {
+      "file": "package-v1.md",
+      "version": 1,
+      "status": "draft",
+      "based_on": [
+        "verify-v2.md"
       ]
     }
   },
@@ -109,6 +117,14 @@
       "outputs": [
         "verify-v2.md"
       ]
+    },
+    {
+      "stage": "package",
+      "run": 1,
+      "started_at": "2026-12-15T10:51:45Z",
+      "finished_at": null,
+      "result": "running",
+      "device": "ubuntu-wsl"
     }
   ],
   "devhub": {
@@ -123,7 +139,12 @@
     "branch": "main",
     "base_commit": "dded452"
   },
-  "lock": null,
+  "lock": {
+    "device": "ubuntu-wsl",
+    "agent": "claude-code",
+    "since": "2026-12-15T10:51:40Z",
+    "expires": "2026-12-15T14:51:40Z"
+  },
   "history": [
     {
       "at": "2026-12-15T10:40:39Z",
@@ -265,7 +286,13 @@
       "stage": "verify",
       "note": "pass",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:51:45Z",
+      "event": "stage-started",
+      "stage": "package",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T10:51:36Z"
+  "updated_at": "2026-12-15T10:51:45Z"
 }

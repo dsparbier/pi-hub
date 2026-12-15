@@ -43,7 +43,7 @@ export default function ExecTerminal({ containerId }) {
       onStatus: setStatus,
       onFrame: (f) => {
         if (f.type === 'stdout') term.write(f.data)
-        else if (f.type === 'ready') { try { fit.fit() } catch {} sendResize() }
+        else if (f.type === 'ready') { try { fit.fit() } catch { /* not yet laid out: the next resize fits it */ } sendResize() }
         else if (f.type === 'error') term.write(`\r\n\x1b[31m[agent] ${f.message}\x1b[0m\r\n`)
         else if (f.type === 'exit') {
           setExitCode(f.code ?? null)

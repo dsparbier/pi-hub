@@ -5,7 +5,7 @@ import styles from './LogViewer.module.css'
 const LEVELS = ['DEBUG', 'INFO', 'WARN', 'ERROR']
 const LEVEL_LABELS = { DEBUG: 'DBG', INFO: 'INF', WARN: 'WRN', ERROR: 'ERR' }
 
-export default function LogViewer({ onClose, services }) {
+export default function LogViewer({ onClose }) {
   const { logs, minLevel, setMinLevel, clear } = useLogger()
   const [filterLevel,   setFilterLevel]   = useState('DEBUG')
   const [filterService, setFilterService] = useState('all')

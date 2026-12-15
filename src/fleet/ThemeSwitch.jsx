@@ -1,4 +1,4 @@
-import { THEMES, DENSITIES } from './useFleetTheme.js'
+import { THEMES } from './useFleetTheme.js'
 import { Icon, THEME_ICON } from './icons.jsx'
 
 export default function ThemeSwitch({ theme, setTheme, density, setDensity, rail }) {

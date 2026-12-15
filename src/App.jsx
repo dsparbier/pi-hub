@@ -84,7 +84,7 @@ export default function App() {
         </ErrorBoundary>
       </Shell>
 
-      {logsOpen && <LogViewer services={[]} onClose={() => setLogsOpen(false)} />}
+      {logsOpen && <LogViewer onClose={() => setLogsOpen(false)} />}
       {settingsOpen && (
         <Settings
           config={config}

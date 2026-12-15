@@ -14,8 +14,8 @@ export default function WidgetPanel({ widgets, results, latencyHistory, config =
   )
 }
 
-function WidgetRenderer({ widget, results, latencyHistory, config }) {
-  const { type, id, config: widgetConfig = {} } = widget
+function WidgetRenderer({ widget, results, latencyHistory }) {
+  const { type, config: widgetConfig = {} } = widget
 
   const props = { results, latencyHistory, config: widgetConfig }
 

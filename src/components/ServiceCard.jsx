@@ -7,7 +7,6 @@ export default function ServiceCard({
   latency = null,
   sparkData = [],
   checking = false,
-  url,
   onOpenConsole,
 }) {
   const statusColor = {

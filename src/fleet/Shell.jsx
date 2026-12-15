@@ -29,7 +29,7 @@ export default function Shell({
     if (window.matchMedia('(max-width:900px)').matches) { setDrawer(d => !d); return }
     setRail(r => {
       const nv = !r
-      try { localStorage.setItem(RAIL_KEY, nv ? 'rail' : 'open') } catch {}
+      try { localStorage.setItem(RAIL_KEY, nv ? 'rail' : 'open') } catch { /* storage blocked: the rail state is not kept */ }
       return nv
     })
   }

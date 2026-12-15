@@ -48,7 +48,7 @@ export function useAgentClient() {
   const log = () => logRef.current
 
   const agentFetch = useCallback(async (path, opts = {}) => {
-    const { method = 'GET', body, admin = false, signal } = opts
+    const { method = 'GET', body, signal } = opts
     const headers = {}
     if (body !== undefined) headers['Content-Type'] = 'application/json'
     let res
@@ -72,7 +72,7 @@ export function useAgentClient() {
     return payload
   }, [])
 
-  const wsConnect = useCallback((path, { admin = false, onFrame, onStatus } = {}) => {
+  const wsConnect = useCallback((path, { onFrame, onStatus } = {}) => {
     let ws = null
     let closed = false
     let attempt = 0
@@ -156,7 +156,6 @@ function usePoll(fetcher, intervalMs, deps) {
     } finally {
       if (!signal?.aborted) setLoading(false)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
@@ -165,8 +164,7 @@ function usePoll(fetcher, intervalMs, deps) {
     if (!intervalMs) return () => ctrl.abort()
     const t = setInterval(() => run(ctrl.signal), intervalMs)
     return () => { clearInterval(t); ctrl.abort() }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [intervalMs, ...deps])
+  }, [intervalMs, run, ...deps])
 
   return { data, error, loading, refresh: () => run() }
 }
