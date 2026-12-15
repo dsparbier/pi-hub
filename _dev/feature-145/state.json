@@ -187,22 +187,27 @@
       "stage": "deploy",
       "run": 1,
       "started_at": "2026-12-15T11:30:51Z",
-      "finished_at": null,
-      "result": "running",
-      "device": "ubuntu-wsl"
+      "finished_at": "2026-12-15T11:34:21Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "deploy-v1.md"
+      ]
     }
   ],
   "devhub": {
     "lifecycle_stage": "testing",
     "status": "in-progress",
     "release_id": 14,
-    "deployment_ids": [],
+    "deployment_ids": [
+      13
+    ],
     "filed_items": [
       "[3] pi-hub: service_probes table has no primary key",
       "[4] pi-hub: EA interface catalog omits the console status route",
       "[5] pi-hub: PROBE_ENABLED=false lifespan branch is untested"
     ],
-    "last_synced": "2026-12-15T11:28:42Z"
+    "last_synced": "2026-12-15T11:34:21Z"
   },
   "code": {
     "branch": "main",
@@ -432,7 +437,14 @@
       "event": "stage-started",
       "stage": "deploy",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T11:34:21Z",
+      "event": "stage-finished",
+      "stage": "deploy",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T11:30:51Z"
+  "updated_at": "2026-12-15T11:34:21Z"
 }
