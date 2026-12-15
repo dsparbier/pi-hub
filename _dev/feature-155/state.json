@@ -130,12 +130,7 @@
     "branch": "main",
     "base_commit": "5f2f89a"
   },
-  "lock": {
-    "device": "ubuntu-wsl",
-    "agent": "claude-code",
-    "since": "2026-12-15T06:36:29Z",
-    "expires": "2026-12-15T10:36:29Z"
-  },
+  "lock": null,
   "history": [
     {
       "at": "2026-12-15T06:22:36Z",
@@ -244,5 +239,5 @@
       "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T06:37:45Z"
+  "updated_at": "2026-12-15T06:37:52Z"
 }
