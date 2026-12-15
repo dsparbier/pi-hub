@@ -72,7 +72,7 @@ Delivery is best effort. A record in flight when the connection drops can be los
 
 Tests: `agent/tests/test_dev_hub_stream.py` uses a fake ingest. The live-ingest test is marked `integration` and runs only when `PI_HUB_LOG_URL` and `PI_HUB_LOG_TOKEN` are set.
 
-## Background service probes (api 0.6.0, feature-145)
+## Background service probes (api 0.6.1, feature-145)
 
 `pi-hub-agent` probes each registered HTTP service on the server, so health is recorded with no
 browser open. The loop is in `agent/probes.py` (`ProbeLoop`), started from the lifespan in

@@ -63,3 +63,11 @@ async def test_retention_deletes_rows_older_than_probe_retention_days(db, monkey
     await Collector(db, docker=None)._run_retention()
     remaining = [r["ts"] for r in await db.query("SELECT ts FROM service_probes ORDER BY ts")]
     assert remaining == [now - 13 * DAY]
+
+async def test_history_cap_keeps_the_newest_rows(db):
+    await pr.insert_results(db, [_row(i, "nginx") for i in range(1, 1101)])
+    rows = await pr.probe_history(db, "nginx", 0, 2000)
+    assert len(rows) == pr.HISTORY_LIMIT
+    assert rows[-1]["ts"] == 1100          # the newest row is present
+    assert rows[0]["ts"] == 101            # the oldest 100 were dropped
+    assert [r["ts"] for r in rows] == sorted(r["ts"] for r in rows)  # still oldest first

@@ -10,7 +10,7 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "build",
+  "stage": "verify",
   "status": "running",
   "waiting_on": null,
   "gates": {
@@ -48,11 +48,19 @@
       ]
     },
     "build": {
-      "file": "build-v1.md",
-      "version": 1,
+      "file": "build-v2.md",
+      "version": 2,
       "status": "draft",
       "based_on": [
-        "plan-v1.md"
+        "build-v1.md"
+      ]
+    },
+    "verify": {
+      "file": "verify-v2.md",
+      "version": 2,
+      "status": "draft",
+      "based_on": [
+        "build-v2.md"
       ]
     }
   },
@@ -92,21 +100,58 @@
       "outputs": [
         "build-v1.md"
       ]
+    },
+    {
+      "stage": "verify",
+      "run": 1,
+      "started_at": "2026-12-15T11:21:48Z",
+      "finished_at": "2026-12-15T11:24:33Z",
+      "result": "fail",
+      "device": "ubuntu-wsl",
+      "note": "code review: history route returns oldest 1000 rows, not newest (agent/probes.py probe_history); back to Build",
+      "back_to": "build"
+    },
+    {
+      "stage": "build",
+      "run": 2,
+      "started_at": "2026-12-15T11:26:13Z",
+      "finished_at": "2026-12-15T11:26:27Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "build-v2.md"
+      ]
+    },
+    {
+      "stage": "verify",
+      "run": 2,
+      "started_at": "2026-12-15T11:26:27Z",
+      "finished_at": "2026-12-15T11:26:49Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "verify-v2.md"
+      ]
     }
   ],
   "devhub": {
-    "lifecycle_stage": "developing",
+    "lifecycle_stage": "testing",
     "status": "in-progress",
     "release_id": null,
     "deployment_ids": [],
     "filed_items": [],
-    "last_synced": "2026-12-15T04:52:46Z"
+    "last_synced": "2026-12-15T11:26:27Z"
   },
   "code": {
     "branch": "main",
     "base_commit": "ef3c2d7"
   },
-  "lock": null,
+  "lock": {
+    "device": "ubuntu-wsl",
+    "agent": "claude-code",
+    "since": "2026-12-15T11:26:13Z",
+    "expires": "2026-12-15T15:26:13Z"
+  },
   "history": [
     {
       "at": "2026-12-15T04:46:25Z",
@@ -200,7 +245,74 @@
       "stage": "build",
       "note": "pass",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T11:21:48Z",
+      "event": "stage-started",
+      "stage": "verify",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T11:21:48Z",
+      "event": "devhub-moved",
+      "stage": "verify",
+      "note": "lifecycle -> testing",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T11:24:33Z",
+      "event": "stage-finished",
+      "stage": "verify",
+      "note": "fail: code review: history route returns oldest 1000 rows, not newest (agent/probes.py probe_history); back to Build",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T11:26:13Z",
+      "event": "stage-started",
+      "stage": "build",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T11:26:13Z",
+      "event": "artefact-versioned",
+      "stage": "build",
+      "note": "build-v1.md -> build-v2.md",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T11:26:27Z",
+      "event": "stage-finished",
+      "stage": "build",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T11:26:27Z",
+      "event": "stage-started",
+      "stage": "verify",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T11:26:27Z",
+      "event": "devhub-moved",
+      "stage": "verify",
+      "note": "lifecycle -> testing",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T11:26:27Z",
+      "event": "artefact-versioned",
+      "stage": "verify",
+      "note": "verify-v1.md -> verify-v2.md",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T11:26:49Z",
+      "event": "stage-finished",
+      "stage": "verify",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T05:03:42Z"
+  "updated_at": "2026-12-15T11:26:49Z"
 }

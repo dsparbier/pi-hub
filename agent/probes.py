@@ -97,12 +97,17 @@ HISTORY_LIMIT = 1000
 
 
 async def probe_history(db: Any, service_id: str, ts_from: int, ts_to: int) -> list[dict[str, Any]]:
-    """Rows for one service in ``[ts_from, ts_to]``, oldest first, capped at HISTORY_LIMIT."""
-    return await db.query(
+    """Rows for one service in ``[ts_from, ts_to]``, oldest first.
+
+    When the range holds more than HISTORY_LIMIT rows, the newest HISTORY_LIMIT are returned
+    (the oldest are dropped), so the latest state is never cut off.
+    """
+    rows = await db.query(
         "SELECT ts, service_id, status, latency_ms, http_status FROM service_probes "
-        "WHERE service_id = ? AND ts >= ? AND ts <= ? ORDER BY ts LIMIT ?",
+        "WHERE service_id = ? AND ts >= ? AND ts <= ? ORDER BY ts DESC LIMIT ?",
         (service_id, ts_from, ts_to, HISTORY_LIMIT),
     )
+    return list(reversed(rows))
 
 
 class ProbeLoop:
