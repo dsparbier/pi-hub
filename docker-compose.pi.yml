@@ -1,5 +1,8 @@
 services:
   pi-hub:
+    environment:
+      - FRONTEND_HOST=pi-hub.local
+      - BACKEND_HOST=pi-hub.local
     # Live-only overlay per docker-manifest.md. Note: docker-compose.yml's
     # base already binds 0.0.0.0 and sets restart: unless-stopped for this
     # single-service static frontend, so these values are currently
@@ -12,6 +15,9 @@ services:
     restart: unless-stopped
 
   pi-hub-agent:
+    environment:
+      - FRONTEND_HOST=pi-hub.local
+      - BACKEND_HOST=pi-hub.local
     # Live-only overlay — mirrors how pi-hub is pinned above. The base file
     # already sets restart: unless-stopped; repeated here for the same
     # structural-consistency reason.

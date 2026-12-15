@@ -9,6 +9,12 @@ services:
     # Keys come from .env (central secrets file at deploy). Required names fail `up`
     # here, and the container's 10-require-keys.sh refuses to start if one is empty.
     environment:
+      - FRONTEND_HOST=pi-hub
+      - FRONTEND_PORT=31106
+      - FRONTEND_UI_VER=1.10.0
+      - BACKEND_HOST=pi-hub
+      - BACKEND_PORT=31106
+      - BACKEND_API_VER=0.6.2
       - AGENT_READ_KEY=${AGENT_READ_KEY:?set in .env}
       - AGENT_ADMIN_KEY=${AGENT_ADMIN_KEY:?set in .env}
       - SVC_SQL_HUB_KEY=${SVC_SQL_HUB_KEY:?set in .env}
@@ -59,6 +65,12 @@ services:
     container_name: pi-hub-agent
     restart: unless-stopped
     environment:
+      - FRONTEND_HOST=pi-hub
+      - FRONTEND_PORT=31106
+      - FRONTEND_UI_VER=1.10.0
+      - BACKEND_HOST=pi-hub
+      - BACKEND_PORT=31106
+      - BACKEND_API_VER=0.6.2
       - AGENT_READ_KEY=${AGENT_READ_KEY:?set in .env}
       - AGENT_ADMIN_KEY=${AGENT_ADMIN_KEY:?set in .env}
       - HOST_ROOT=/host

@@ -47,6 +47,10 @@ async def lifespan(app: FastAPI):
     if cfg.read_key == cfg.admin_key:
         raise RuntimeError("AGENT_READ_KEY and AGENT_ADMIN_KEY must differ")
 
+    import os as _os
+    from .startup import startup_block
+    log.info("\n" + startup_block(_os.environ))
+
     db = open_database(cfg)
     await db.connect()
     docker = DockerClient()
