@@ -1,0 +1,52 @@
+{
+  "$schema": "https://fleet.local/schemas/dev-cycle/state.schema.json",
+  "schema_version": "1.0",
+  "item": {
+    "kind": "bug",
+    "id": 992,
+    "ref": "[992] Dashboard.jsx and HealthPanel.jsx are dead code that still hard-code a 6 s health timeout",
+    "project": "pi-hub",
+    "devhub_project_id": 24
+  },
+  "mode": "cycle",
+  "path": "fast",
+  "stage": "scope",
+  "status": "running",
+  "waiting_on": null,
+  "gates": {
+    "plan_approval": {
+      "status": "skipped"
+    },
+    "deploy_approval": {
+      "status": "not-reached"
+    }
+  },
+  "artefacts": {},
+  "stages": [],
+  "devhub": {
+    "lifecycle_stage": "in-progress",
+    "status": "in-progress",
+    "release_id": null,
+    "deployment_ids": [],
+    "filed_items": [],
+    "last_synced": "2026-12-15T10:03:17Z"
+  },
+  "code": {
+    "branch": "main"
+  },
+  "lock": {
+    "device": "ubuntu-wsl",
+    "agent": "claude-code",
+    "since": "2026-12-15T10:03:17Z",
+    "expires": "2026-12-15T14:03:17Z"
+  },
+  "history": [
+    {
+      "at": "2026-12-15T10:03:17Z",
+      "event": "initialised",
+      "note": "fast path, cycle",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "updated_at": "2026-12-15T10:03:17Z"
+}

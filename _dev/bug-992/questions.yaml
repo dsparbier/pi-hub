@@ -1,0 +1,3 @@
+item: bug-992
+ref: '[992] Dashboard.jsx and HealthPanel.jsx are dead code that still hard-code a 6 s health timeout'
+questions: []

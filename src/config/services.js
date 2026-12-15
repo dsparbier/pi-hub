@@ -6,7 +6,7 @@
  *   label        – display name
  *   icon         – emoji
  *   description  – short blurb
- *   category     – drives monitoring widget layout (see Dashboard.jsx)
+ *   category     – drives monitoring widget layout (the legacy Dashboard.jsx was removed in [992])
  *   group        – sidebar group id (see groups.js) or omit for ungrouped
  *   status       – 'online' | 'offline' | 'warning' | 'loading'
  *   url          – console URL for the embedded viewer

@@ -1,12 +1,18 @@
 # Pi-Hub Project Tracker
 
 ## Current Version
-UI (`package.json`): 1.9.4 (`ui-v1.9.4`, tag pending this release). Agent (`agent/__init__.py`): 0.6.0 (`api-v0.6.0`, unchanged in this release).
+UI (`package.json`): 1.9.5 (`ui-v1.9.5`, tag pending this release). Agent (`agent/__init__.py`): 0.6.0 (`api-v0.6.0`, unchanged in this release).
 
 ## Overview
 Pi-Hub is a self-hosted front-end portal for a Raspberry Pi device (React 18 + Vite 5, CSS Modules, no UI library), served via a Docker multi-stage build (Nginx). As of 1.6.0 the compose project also runs a small FastAPI sidecar, `pi-hub-agent` (`agent/`), for native host metrics + a read-only container view — see [AGENT.md](./AGENT.md). See [UI_MANIFEST.md](./UI_MANIFEST.md) for the full design spec.
 
 ## Session Log
+
+### 2026-12-15 — [992] Dashboard.jsx and HealthPanel.jsx are dead code that still hard-code a 6 s health timeout: UI 1.9.5
+- Bug [992]. Fast path (brief v1, build v1, verify v1). Removed the dead legacy dashboard: `src/components/Dashboard.jsx`, `Dashboard.module.css`, `HealthPanel.jsx`, `HealthPanel.module.css`, and `src/hooks/useHealthCheck.js`, which only Dashboard used. The hard-coded 6 s timeout went with them. `src/config/services.js` comment updated.
+- Tests: `tests/no-dead-dashboard.test.mjs` (2 tests: the files are gone, and no source file imports them). `npm test` 45 passed, 0 failed; `npm run build` ok.
+- Version line bumped: UI 1.9.4 → 1.9.5 (patch; dead-code removal) in `package.json`, `package-lock.json` and `src/version.js`. Agent unchanged at 0.6.0.
+- Not deployed. Related dead code still in the tree (`ManageServices.jsx`, `Sidebar.jsx`, `ServiceCard`, `WidgetPanel`, `WidgetEditor`) is not covered by this change.
 
 ### 2026-12-15 — [991] No error boundary: any render error blanks the whole app: UI 1.9.4
 - Bug [991] No error boundary: any render error blanks the whole app. Fast path (brief v1, build v1, verify v1). Added `src/fleet/ErrorBoundary.js` and wrapped the active view in `src/App.jsx`, keyed by view, so a render error shows a message with a retry button and the shell stays usable.
