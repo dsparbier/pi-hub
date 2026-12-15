@@ -3,6 +3,8 @@
 ## Current Version
 UI (`package.json`): 1.9.6 (`ui-v1.9.6`, tag pending this release). Agent (`agent/__init__.py`): 0.6.1 (`api-v0.6.1`, feature-145 history fix).
 
+Deployed: pi-hub-agent 0.6.1 on pi-hub.local (commit da98f5f), 2026-12-15. DEV-Hub deployment 13, release 14. Live checks passed (see _dev/feature-145/validate-v1.md).
+
 ## Overview
 Pi-Hub is a self-hosted front-end portal for a Raspberry Pi device (React 18 + Vite 5, CSS Modules, no UI library), served via a Docker multi-stage build (Nginx). As of 1.6.0 the compose project also runs a small FastAPI sidecar, `pi-hub-agent` (`agent/`), for native host metrics + a read-only container view — see [AGENT.md](./AGENT.md). See [UI_MANIFEST.md](./UI_MANIFEST.md) for the full design spec.
 
