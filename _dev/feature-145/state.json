@@ -10,7 +10,7 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "package",
+  "stage": "document",
   "status": "running",
   "waiting_on": null,
   "gates": {
@@ -69,6 +69,14 @@
       "status": "draft",
       "based_on": [
         "verify-v2.md"
+      ]
+    },
+    "document": {
+      "file": "document-v2.md",
+      "version": 2,
+      "status": "draft",
+      "based_on": [
+        "package-v1.md"
       ]
     }
   },
@@ -151,6 +159,14 @@
       "outputs": [
         "package-v1.md"
       ]
+    },
+    {
+      "stage": "document",
+      "run": 1,
+      "started_at": "2026-12-15T11:28:25Z",
+      "finished_at": null,
+      "result": "running",
+      "device": "ubuntu-wsl"
     }
   ],
   "devhub": {
@@ -158,8 +174,12 @@
     "status": "in-progress",
     "release_id": 14,
     "deployment_ids": [],
-    "filed_items": [],
-    "last_synced": "2026-12-15T11:27:16Z"
+    "filed_items": [
+      "[3] pi-hub: service_probes table has no primary key",
+      "[4] pi-hub: EA interface catalog omits the console status route",
+      "[5] pi-hub: PROBE_ENABLED=false lifespan branch is untested"
+    ],
+    "last_synced": "2026-12-15T11:28:42Z"
   },
   "code": {
     "branch": "main",
@@ -174,8 +194,8 @@
   "lock": {
     "device": "ubuntu-wsl",
     "agent": "claude-code",
-    "since": "2026-12-15T11:26:13Z",
-    "expires": "2026-12-15T15:26:13Z"
+    "since": "2026-12-15T11:28:24Z",
+    "expires": "2026-12-15T15:28:24Z"
   },
   "history": [
     {
@@ -350,7 +370,20 @@
       "stage": "package",
       "note": "pass",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T11:28:25Z",
+      "event": "stage-started",
+      "stage": "document",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T11:29:01Z",
+      "event": "artefact-versioned",
+      "stage": "document",
+      "note": "document-v1.md -> document-v2.md",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T11:27:16Z"
+  "updated_at": "2026-12-15T11:29:01Z"
 }

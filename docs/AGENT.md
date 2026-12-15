@@ -98,7 +98,8 @@ Routes (read tier, `require_read`):
 
 - `GET /api/services/status`: the latest row per service, with `enabled` (false when probing is off).
 - `GET /api/services/{id}/history?from=&to=`: rows for one service in the range (unix seconds, default
-  the last 24 hours), oldest first, at most 1000 rows. 404 for an unknown id, 422 when `from` is after `to`.
+  the last 24 hours), oldest first. At most 1000 rows: when the range holds more, the newest 1000 are returned
+  and the oldest are dropped. 404 for an unknown id, 422 when `from` is after `to`.
 
 Settings (all in `docker-compose.yml` and `.env.example`): `PROBE_ENABLED` (default `true`),
 `PROBE_INTERVAL_S` (60), `PROBE_TIMEOUT_S` (6), `PROBE_CONCURRENCY` (4), `PROBE_RETENTION_DAYS` (14).
