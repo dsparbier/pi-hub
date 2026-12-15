@@ -10,7 +10,7 @@
   },
   "mode": "cycle",
   "path": "fast",
-  "stage": "package",
+  "stage": "document",
   "status": "running",
   "waiting_on": null,
   "gates": {
@@ -57,6 +57,14 @@
       "based_on": [
         "verify-v1.md"
       ]
+    },
+    "document": {
+      "file": "document-v1.md",
+      "version": 1,
+      "status": "final",
+      "based_on": [
+        "package-v1.md"
+      ]
     }
   },
   "stages": [
@@ -97,23 +105,45 @@
       "stage": "package",
       "run": 1,
       "started_at": "2026-12-15T07:40:06Z",
-      "finished_at": null,
-      "result": "running",
-      "device": "ubuntu-wsl"
+      "finished_at": "2026-12-15T07:41:33Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "package-v1.md"
+      ]
+    },
+    {
+      "stage": "document",
+      "run": 1,
+      "started_at": "2026-12-15T07:41:45Z",
+      "finished_at": "2026-12-15T07:42:22Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "document-v1.md"
+      ]
     }
   ],
   "devhub": {
     "lifecycle_stage": "testing",
     "status": "in-progress",
-    "release_id": null,
+    "release_id": 11,
     "deployment_ids": [],
-    "filed_items": [],
-    "last_synced": "2026-12-15T07:39:30Z"
+    "filed_items": [
+      "[990] UI_MANIFEST section 6.2 describes the legacy Sidebar.jsx, not the live Shell sidebar"
+    ],
+    "last_synced": "2026-12-15T07:41:57Z"
   },
   "code": {
     "branch": "main",
     "base_commit": "451b5c7",
-    "test_report": "_dev/bug-103/test-run.txt"
+    "test_report": "_dev/bug-103/test-run.txt",
+    "commit": "c6d1cc3",
+    "version": "1.9.2",
+    "rollback_to": "ui-v1.9.1",
+    "tags": [
+      "ui-v1.9.2"
+    ]
   },
   "lock": {
     "device": "ubuntu-wsl",
@@ -207,7 +237,27 @@
       "event": "stage-started",
       "stage": "package",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:41:33Z",
+      "event": "stage-finished",
+      "stage": "package",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:41:45Z",
+      "event": "stage-started",
+      "stage": "document",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:42:22Z",
+      "event": "stage-finished",
+      "stage": "document",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T07:40:06Z"
+  "updated_at": "2026-12-15T07:42:22Z"
 }

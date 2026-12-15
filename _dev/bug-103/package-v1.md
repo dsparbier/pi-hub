@@ -29,13 +29,13 @@ changes: [103] Side-bar menu not displaying new categories categories: the Jump-
 files: src/App.jsx, src/config/sidebarGroups.js (new), tests/sidebar-jump.test.mjs (new), package.json, package-lock.json, src/version.js, docs/Project-Tracker.md, _dev/bug-103/
 tests: npm test 31 passed, 0 failed (includes 4 new in tests/sidebar-jump.test.mjs); npm run build ok; check:keys ok; pytest-gate not applicable (JS repo, no Python venv: gate reported venv drift, exit 3); report _dev/bug-103/test-run.txt
 ```
-- SHA: recorded in the follow-up `_dev` commit (`git log --oneline` shows it on `main`)
-- Tag(s): `ui-v1.9.2` (created by `/dev-push-tag`, after confirmation)
-- Pushed: no (pending the push step in this session)
+- SHA: `c6d1cc3`
+- Tag(s): `ui-v1.9.2` (`f6ab54c5161dcfdb416ccbb6e2e4c6aba72e30f1` on origin; created by `/dev-push-tag`)
+- Pushed: yes. `origin/main` = `c6d1cc3`, checked by `git fetch` and `git ls-remote --tags origin ui-v1.9.2`.
 
 ## DEV-Hub release
-- Release: pending. Created or reused by the release step after the push.
-- Item added: no (pending)
+- Release: 11, name `1.9.2`, version `1.9.2` (project 24, pi-hub)
+- Item added: yes ([103] Side-bar menu not displaying new categories categories)
 
 ## Rollback point
 - `ui-v1.9.1`, the previous UI tag (`ui-v1.9.1`).
