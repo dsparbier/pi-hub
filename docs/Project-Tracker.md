@@ -1,12 +1,18 @@
 # Pi-Hub Project Tracker
 
 ## Current Version
-UI (`package.json`): 1.9.3 (`ui-v1.9.3`, tag pending this release). Agent (`agent/__init__.py`): 0.6.0 (`api-v0.6.0`, unchanged in this release).
+UI (`package.json`): 1.9.4 (`ui-v1.9.4`, tag pending this release). Agent (`agent/__init__.py`): 0.6.0 (`api-v0.6.0`, unchanged in this release).
 
 ## Overview
 Pi-Hub is a self-hosted front-end portal for a Raspberry Pi device (React 18 + Vite 5, CSS Modules, no UI library), served via a Docker multi-stage build (Nginx). As of 1.6.0 the compose project also runs a small FastAPI sidecar, `pi-hub-agent` (`agent/`), for native host metrics + a read-only container view — see [AGENT.md](./AGENT.md). See [UI_MANIFEST.md](./UI_MANIFEST.md) for the full design spec.
 
 ## Session Log
+
+### 2026-12-15 — [991] No error boundary: any render error blanks the whole app: UI 1.9.4
+- Bug [991] No error boundary: any render error blanks the whole app. Fast path (brief v1, build v1, verify v1). Added `src/fleet/ErrorBoundary.js` and wrapped the active view in `src/App.jsx`, keyed by view, so a render error shows a message with a retry button and the shell stays usable.
+- Tests: `tests/error-boundary.test.mjs` (6 tests). The failure path for an error with no message was caught and fixed in the same change. `npm test` 43 passed, 0 failed; `npm run build` ok.
+- Version line bumped: UI 1.9.3 → 1.9.4 (patch; bug fix) in `package.json`, `package-lock.json` and `src/version.js`. Agent unchanged at 0.6.0.
+- Not deployed.
 
 ### 2026-12-15 — [159] Health refresh interval/timeout/local-domain settings are stored but never applied: UI 1.9.3
 - Bug [159] Health refresh interval/timeout/local-domain settings are stored but never applied. Scope (fast path after Q1 a and Q2 a), brief v1, build v1, verify v1 and package v1 in `_dev/bug-159/`.
