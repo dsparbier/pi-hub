@@ -9,21 +9,13 @@
     "devhub_project_id": 24
   },
   "mode": "cycle",
-  "path": "full",
+  "path": "fast",
   "stage": "scope",
-  "status": "waiting-on-user",
-  "waiting_on": {
-    "type": "answers",
-    "question_ids": [
-      "Q1"
-    ],
-    "gate": null,
-    "reason": "scope question: which category is missing",
-    "since": "2026-12-15T07:36:08Z"
-  },
+  "status": "running",
+  "waiting_on": null,
   "gates": {
     "plan_approval": {
-      "status": "not-reached"
+      "status": "skipped"
     },
     "deploy_approval": {
       "status": "not-reached"
@@ -33,7 +25,13 @@
     "scope": {
       "file": "scope-v1.md",
       "version": 1,
-      "status": "draft",
+      "status": "superseded",
+      "based_on": []
+    },
+    "brief": {
+      "file": "brief-v1.md",
+      "version": 1,
+      "status": "final",
       "based_on": []
     }
   },
@@ -42,18 +40,21 @@
       "stage": "scope",
       "run": 1,
       "started_at": "2026-12-15T07:35:21Z",
-      "finished_at": "2026-12-15T07:36:08Z",
-      "result": "paused",
-      "device": "ubuntu-wsl"
+      "finished_at": "2026-12-15T07:38:11Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "brief-v1.md"
+      ]
     }
   ],
   "devhub": {
-    "lifecycle_stage": "intake",
+    "lifecycle_stage": "planned",
     "status": "in-progress",
     "release_id": null,
     "deployment_ids": [],
     "filed_items": [],
-    "last_synced": "2026-12-15T07:35:11Z"
+    "last_synced": "2026-12-15T07:38:08Z"
   },
   "code": {
     "branch": "main"
@@ -61,8 +62,8 @@
   "lock": {
     "device": "ubuntu-wsl",
     "agent": "claude-code",
-    "since": "2026-12-15T07:35:10Z",
-    "expires": "2026-12-15T11:35:10Z"
+    "since": "2026-12-15T07:38:16Z",
+    "expires": "2026-12-15T11:38:16Z"
   },
   "history": [
     {
@@ -83,7 +84,28 @@
       "stage": "scope",
       "note": "scope question: which category is missing",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:37:53Z",
+      "event": "path-switched",
+      "stage": "scope",
+      "note": "full -> fast: Q1 answered (a). Bug, two files, no schema, API or dependency change, no open question. Test runner already exists (node --test).",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:38:08Z",
+      "event": "devhub-moved",
+      "stage": "scope",
+      "note": "lifecycle -> planned",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:38:11Z",
+      "event": "stage-finished",
+      "stage": "scope",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T07:36:08Z"
+  "updated_at": "2026-12-15T07:38:16Z"
 }

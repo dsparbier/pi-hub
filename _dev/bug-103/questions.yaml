@@ -21,6 +21,10 @@ questions:
   - key: c
     label: Something else
     impact: Describe what you saw and where. Scope is rewritten.
-  status: open
-  answer: null
+  status: answered
+  answer:
+    option: a
+    comment: Missing on Host Metrics and Containers views (answered in chat)
+    answered: '2026-12-15T07:37:42Z'
+    via: chat
   artefact: scope-v1.md#problem-or-goal
