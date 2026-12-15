@@ -28,6 +28,7 @@ from .routes_exec import router as exec_router
 from .routes_health import router as health_router
 from .routes_host import router as host_router
 from .routes_images import router as images_router
+from .routes_services import router as services_router
 from .routes_keys import router as keys_router
 from .routes_tasks import router as tasks_router
 from .tasks import TaskManager
@@ -52,8 +53,14 @@ async def lifespan(app: FastAPI):
     await docker.connect()
     collector = Collector(db, docker)
     collector.start()
+    probes = None
+    if cfg.probe_enabled:
+        from .probes import make_loop
+        probes = make_loop(db)
+        probes.start()
 
     app.state.db = db
+    app.state.probes = probes
     app.state.docker = docker
     app.state.collector = collector
     app.state.tasks = TaskManager()
@@ -80,6 +87,8 @@ async def lifespan(app: FastAPI):
     finally:
         from .dev_hub_stream import stop as stop_dev_hub_stream
         await stop_dev_hub_stream()
+        if probes is not None:
+            await probes.stop()
         await collector.stop()
         await docker.close()
         await db.close()
@@ -103,5 +112,6 @@ app.include_router(containers_ctl_router)
 app.include_router(images_router)
 app.include_router(tasks_router)
 app.include_router(dev_hub_stream_router)
+app.include_router(services_router)
 if cfg.enable_exec:
     app.include_router(exec_router)

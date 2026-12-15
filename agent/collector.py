@@ -171,6 +171,10 @@ class Collector:
         )
         await self.db.execute("DELETE FROM host_samples WHERE ts < ?", (raw_cutoff,))
         await self.db.execute("DELETE FROM container_samples WHERE ts < ?", (raw_cutoff,))
+        # service probe history (feature-145): kept PROBE_RETENTION_DAYS, independent of raw retention
+        await self.db.execute(
+            "DELETE FROM service_probes WHERE ts < ?", (t - cfg.probe_retention_days * DAY,)
+        )
 
         rollup_cutoff = current_hour - cfg.rollup_retention_days * DAY
         await self.db.execute("DELETE FROM rollup_host_1h WHERE ts < ?", (rollup_cutoff,))

@@ -34,7 +34,7 @@ from .sql_hub_client import SqlHubClient
 
 log = logging.getLogger("agent.db")
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS host_samples (
@@ -101,6 +101,14 @@ CREATE TABLE IF NOT EXISTS agent_client_keys (
   last_used_at TEXT
 );
 CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
+CREATE TABLE IF NOT EXISTS service_probes (
+  ts INTEGER NOT NULL,
+  service_id TEXT NOT NULL,
+  status TEXT NOT NULL,
+  latency_ms INTEGER,
+  http_status INTEGER
+);
+CREATE INDEX IF NOT EXISTS ix_service_probes_svc_ts ON service_probes(service_id, ts);
 """
 
 

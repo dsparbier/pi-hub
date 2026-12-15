@@ -1,0 +1,74 @@
+[
+  {
+    "id": "adguard",
+    "url": "http://adguard.pi-hub.local"
+  },
+  {
+    "id": "nginx",
+    "url": "http://nginx-proxy.pi-hub.local"
+  },
+  {
+    "id": "portainer",
+    "url": "http://portainer.pi-hub.local"
+  },
+  {
+    "id": "uptime-kuma",
+    "url": "http://uptime-kuma.pi-hub.local"
+  },
+  {
+    "id": "netdata",
+    "url": "http://netdata.pi-hub.local"
+  },
+  {
+    "id": "beszel",
+    "url": "http://beszel.pi-hub.local"
+  },
+  {
+    "id": "speedtest-tracker",
+    "url": "http://speedtest-tracker.pi-hub.local"
+  },
+  {
+    "id": "openspeedtest",
+    "url": "http://openspeedtest.pi-hub.local"
+  },
+  {
+    "id": "open-webui",
+    "url": "http://open-webui.pi-hub.local"
+  },
+  {
+    "id": "jarvis",
+    "url": "http://jarvis.ai.local"
+  },
+  {
+    "id": "derek",
+    "url": "http://derek.ai.local"
+  },
+  {
+    "id": "lois",
+    "url": "http://lois.ai.local"
+  },
+  {
+    "id": "pepper",
+    "url": "http://pepper.ai.local"
+  },
+  {
+    "id": "alfred",
+    "url": "http://alfred.ai.local"
+  },
+  {
+    "id": "n8n",
+    "url": "http://n8n.pi-hub.local"
+  },
+  {
+    "id": "sql-hub",
+    "url": "http://192.168.68.115:1234"
+  },
+  {
+    "id": "pocketbase",
+    "url": "http://pocketbase.pi-hub.local"
+  },
+  {
+    "id": "tool-hub",
+    "url": "http://tool-hub.pi-hub.local"
+  }
+]

@@ -72,6 +72,41 @@ Delivery is best effort. A record in flight when the connection drops can be los
 
 Tests: `agent/tests/test_dev_hub_stream.py` uses a fake ingest. The live-ingest test is marked `integration` and runs only when `PI_HUB_LOG_URL` and `PI_HUB_LOG_TOKEN` are set.
 
+## Background service probes (api 0.6.0, feature-145)
+
+`pi-hub-agent` probes each registered HTTP service on the server, so health is recorded with no
+browser open. The loop is in `agent/probes.py` (`ProbeLoop`), started from the lifespan in
+`agent/app.py`. Every `PROBE_INTERVAL_S` it sends a HEAD request to each target in
+`agent/probe_targets.json`, with at most `PROBE_CONCURRENCY` in flight and a `PROBE_TIMEOUT_S` limit.
+Each result is one row in the SQL-Hub table `service_probes` (`ts`, `service_id`, `status`,
+`latency_ms`, `http_status`). Rows older than `PROBE_RETENTION_DAYS` are deleted by the retention pass.
+
+| Status | Meaning |
+|---|---|
+| `online` | Any HTTP response below 500 (a 404 still means the host answered, as in the browser probe) |
+| `offline` | A 5xx response, or the connection was refused, or a DNS or TLS error |
+| `timeout` | No answer within `PROBE_TIMEOUT_S` |
+
+A probe failure is recorded, never raised. One slow service does not hold up the others.
+
+**The probe list is a copy of `src/config/services.js`.** The UI build is static, so the agent cannot read
+that file at run time. `agent/tests/test_probe_targets.py` fails the gate when the ids or base URLs differ.
+After changing a service URL in `services.js`, regenerate `agent/probe_targets.json` in the same commit.
+Custom health checks (`healthChecks.custom`) are not probed by the server; they stay in the browser.
+
+Routes (read tier, `require_read`):
+
+- `GET /api/services/status`: the latest row per service, with `enabled` (false when probing is off).
+- `GET /api/services/{id}/history?from=&to=`: rows for one service in the range (unix seconds, default
+  the last 24 hours), oldest first, at most 1000 rows. 404 for an unknown id, 422 when `from` is after `to`.
+
+Settings (all in `docker-compose.yml` and `.env.example`): `PROBE_ENABLED` (default `true`),
+`PROBE_INTERVAL_S` (60), `PROBE_TIMEOUT_S` (6), `PROBE_CONCURRENCY` (4), `PROBE_RETENTION_DAYS` (14).
+
+The UI's IP Ping card reads `GET /agent/api/services/status` first, through the console proxy. When the
+agent has a row for the service, the card shows it as a server probe. Otherwise the card runs the browser
+probe and says so.
+
 ## The two bind mounts (the one deviation from "HTTP-over-published-port only")
 
 The fleet rule is *no cross-project Docker networks* and *cross-service calls over

@@ -3,6 +3,12 @@ import { useHealthCheck } from '../hooks/useHealthCheck.js'
 import { useLogger } from '../context/LoggerContext.jsx'
 import styles from './HealthPanel.module.css'
 
+// The IP Ping card says where its result came from: the agent's background probe or this browser.
+function pingSublabel(base, ping) {
+  if (!ping || !ping.source) return base
+  return `${base} · ${ping.source === 'server' ? 'server probe' : 'browser probe'}`
+}
+
 export default function HealthPanel({ service }) {
   const logger = useLogger()
   const { results, checking, run } = useHealthCheck(service, logger)
@@ -29,7 +35,7 @@ export default function HealthPanel({ service }) {
       <div className={styles.grid}>
         <CheckCard
           label="IP Ping"
-          sublabel={ip || host}
+          sublabel={pingSublabel(ip || host, results.ping)}
           result={results.ping}
           icon="📡"
         />

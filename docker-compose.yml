@@ -77,6 +77,12 @@ services:
       - PI_HUB_LOG_URL=${PI_HUB_LOG_URL:-}
       - PI_HUB_LOG_TOKEN=${PI_HUB_LOG_TOKEN:-}
       - PI_HUB_LOG_STREAMING_ENABLED=${PI_HUB_LOG_STREAMING_ENABLED:-false}
+      # Background service probes (feature-145). Defaults match agent/config.py.
+      - PROBE_ENABLED=${PROBE_ENABLED:-true}
+      - PROBE_INTERVAL_S=${PROBE_INTERVAL_S:-60}
+      - PROBE_TIMEOUT_S=${PROBE_TIMEOUT_S:-6}
+      - PROBE_CONCURRENCY=${PROBE_CONCURRENCY:-4}
+      - PROBE_RETENTION_DAYS=${PROBE_RETENTION_DAYS:-14}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       # Host rootfs, read-only. Plain bind (no rslave) for portability — some

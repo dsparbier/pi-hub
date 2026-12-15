@@ -1,12 +1,20 @@
 # Pi-Hub Project Tracker
 
 ## Current Version
-UI (`package.json`): 1.8.3 (`ui-v1.8.3`). Agent (`agent/__init__.py`): 0.5.0 (`api-v0.5.0`, tag pending this release).
+UI (`package.json`): 1.9.0 (`ui-v1.9.0`, tag pending this release). Agent (`agent/__init__.py`): 0.6.0 (`api-v0.6.0`, tag pending this release).
 
 ## Overview
 Pi-Hub is a self-hosted front-end portal for a Raspberry Pi device (React 18 + Vite 5, CSS Modules, no UI library), served via a Docker multi-stage build (Nginx). As of 1.6.0 the compose project also runs a small FastAPI sidecar, `pi-hub-agent` (`agent/`), for native host metrics + a read-only container view — see [AGENT.md](./AGENT.md). See [UI_MANIFEST.md](./UI_MANIFEST.md) for the full design spec.
 
 ## Session Log
+
+### 2026-12-15 — [145] Backg ground monitoring for real monitoring: agent 0.6.0, UI 1.9.0
+- Feature [145] Backg ground monitoring for real monitoring. Scope v2, plan v1 and build v1 in `_dev/feature-145/`.
+- `pi-hub-agent` probes each registered HTTP service every `PROBE_INTERVAL_S` (default 60 s) with no browser open. Results go to the SQL-Hub table `service_probes`, kept `PROBE_RETENTION_DAYS` (default 14). Routes: `GET /api/services/status` and `GET /api/services/{id}/history`.
+- The probe list `agent/probe_targets.json` is checked against `src/config/services.js` by a test, so it cannot drift silently.
+- The UI's IP Ping card shows the server probe when the agent has one, and the browser probe otherwise, and says which.
+- Version lines bumped: agent 0.5.0 → 0.6.0 (`agent/__init__.py`); UI 1.8.3 → 1.9.0 (`package.json`, `package-lock.json`, `src/version.js`). `src/version.js` had been 1.8.0, out of step with `package.json`.
+- Stubs: none. The gate's deploy check will block a live deploy while feature-552's STUB-1 (debt [1]) is in the code; its approval must name STUB-1.
 
 ### 2026-12-15 — [552] Pi-Hub's own services stream their logs to the Pi-Hub log ingest: agent 0.5.0
 - Feature [552] Pi-Hub's own services stream their logs to the Pi-Hub log ingest. Scope v2, plan v1, build v1 and verify v1 in `_dev/feature-552/`.

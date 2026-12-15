@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef } from 'react'
+import { fetchServerStatus, findServiceRow, pickPingSource } from './pingSource.js'
 
 const TIMEOUT_MS = 6000
 
@@ -9,11 +10,11 @@ async function probe(url, method = 'HEAD') {
   try {
     await fetch(url, { method, mode: 'no-cors', signal: controller.signal })
     clearTimeout(timer)
-    return { status: 'online', latency: Math.round(performance.now() - t0) }
+    return { status: 'online', latency: Math.round(performance.now() - t0), source: 'browser' }
   } catch (err) {
     clearTimeout(timer)
-    if (err.name === 'AbortError') return { status: 'timeout', latency: null }
-    return { status: 'offline', latency: null, error: err.message }
+    if (err.name === 'AbortError') return { status: 'timeout', latency: null, source: 'browser' }
+    return { status: 'offline', latency: null, error: err.message, source: 'browser' }
   }
 }
 
@@ -54,7 +55,7 @@ export function useHealthCheck(service, logger, onResult) {
     logger?.debug(svc.id, `Health check started — ${svc.url}`)
 
     const update = (key, patch) => {
-      const result = { ...patch, checkedAt: new Date().toISOString() }
+      const result = { ...patch, checkedAt: patch.checkedAt ?? new Date().toISOString() }
       setResults(prev => ({ ...prev, [key]: { ...prev[key], ...result } }))
       onResultRef.current?.(key, result)
     }
@@ -75,10 +76,14 @@ export function useHealthCheck(service, logger, onResult) {
       custom: prev.custom.map(c => ({ ...c, status: 'pending' })),
     }))
 
+    // IP Ping: the server-side result when the agent has one (feature-145), else the browser probe.
+    const payload = await fetchServerStatus()
+    const serverPing = pickPingSource(findServiceRow(payload, svc.id), payload?.enabled === true)
+
     // Run all checks in parallel
     await Promise.all([
-      // IP / Service Ping — HEAD to the service URL
-      probe(svc.url, 'HEAD').then(r => {
+      // IP / Service Ping — server result, or HEAD to the service URL from the browser
+      (serverPing ? Promise.resolve(serverPing) : probe(svc.url, 'HEAD')).then(r => {
         update('ping', r)
         const tag = r.status === 'online' ? `✓ ${r.latency}ms` : `✗ ${r.status}`
         r.status === 'online'

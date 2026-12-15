@@ -50,6 +50,13 @@ class Config:
     rollup_retention_days: int = _int("ROLLUP_RETENTION_DAYS", 90)
     retention_interval_s: int = _int("RETENTION_INTERVAL_S", 1800)  # 30 min
 
+    # --- background service probes (feature-145) -------------------------
+    probe_enabled: bool = _bool("PROBE_ENABLED", True)
+    probe_interval_s: int = _int("PROBE_INTERVAL_S", 60)
+    probe_timeout_s: int = _int("PROBE_TIMEOUT_S", 6)
+    probe_concurrency: int = _int("PROBE_CONCURRENCY", 4)
+    probe_retention_days: int = _int("PROBE_RETENTION_DAYS", 14)
+
     # --- Plan 2 — container control + exec ------------------------------
     enable_exec: bool = _bool("ENABLE_EXEC", True)
     max_exec_sessions: int = _int("MAX_EXEC_SESSIONS", 3)
