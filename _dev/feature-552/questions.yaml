@@ -21,8 +21,12 @@ questions:
   - key: c
     label: Other
     impact: Say what you want.
-  status: open
-  answer: null
+  status: answered
+  answer:
+    option: a
+    comment: Build now; streaming off until [544] is live.
+    answered: '2026-12-15T04:11:54Z'
+    via: chat
   artefact: scope-v1.md#dependencies
 - id: Q2
   stage: scope
@@ -60,6 +64,12 @@ questions:
   - key: b
     label: Agent asks the Pi-Hub ingest for a token at start, using an admin key
     impact: Self-provisioning, but it needs an admin credential and a token endpoint that [544] does not yet describe.
-  status: open
-  answer: null
+  status: answered
+  answer:
+    option: a
+    comment: 'Environment variable in the pi-hub .env. Note from the user: monitoring agents must be installed in
+      any container, not only Application-Fleet containers, so the token distribution must scale to many containers
+      (see scope v2).'
+    answered: '2026-12-15T04:11:55Z'
+    via: chat
   artefact: scope-v1.md#dependencies
