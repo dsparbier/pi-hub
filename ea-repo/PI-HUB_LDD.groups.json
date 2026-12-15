@@ -1,0 +1,173 @@
+{
+  "display": "Pi-Hub",
+  "status": "Draft for review",
+  "owner": "Not verified",
+  "author": "ea-ldd-create",
+  "classification": "Internal",
+  "purpose": "Logical view of the pi-hub-agent data: the entities, their keys and the relationships between them. The physical tables are in the ERD.",
+  "sources": [
+    {
+      "ref": "agent/db.py _SCHEMA (SCHEMA_VERSION 2)",
+      "text": "Tables, keys and indexes"
+    },
+    {
+      "ref": "agent/collector.py",
+      "text": "Rollups and retention"
+    }
+  ],
+  "entities": [
+    {
+      "id": "host_samples",
+      "name": "Host metric sample",
+      "identity": "ts (primary key)",
+      "logical_keys": "ts",
+      "key_note": "Declared PRIMARY KEY in agent/db.py _SCHEMA."
+    },
+    {
+      "id": "container_samples",
+      "name": "Container metric sample",
+      "identity": "(ts, cid) (primary key)",
+      "logical_keys": "cid; ts",
+      "key_note": "cid has an index cs_cid_ts. No foreign key to any container table; cid is a Docker container id."
+    },
+    {
+      "id": "rollup_host_1h",
+      "name": "Host hourly rollup",
+      "identity": "ts (primary key)",
+      "logical_keys": "ts (start of the hour)",
+      "key_note": "Built from host_samples by collector.py rollup."
+    },
+    {
+      "id": "rollup_container_1h",
+      "name": "Container hourly rollup",
+      "identity": "(ts, cid) (primary key)",
+      "logical_keys": "cid; ts",
+      "key_note": "Built from container_samples; joined by cid and hour."
+    },
+    {
+      "id": "service_probes",
+      "name": "Service probe result",
+      "identity": "none declared",
+      "logical_keys": "service_id; ts",
+      "key_note": "No primary key. Index on service_id and ts. service_id names a service in the browser registry, not a table."
+    },
+    {
+      "id": "agent_client_keys",
+      "name": "Managed client key",
+      "identity": "id (primary key); key_hash UNIQUE",
+      "logical_keys": "key_hash; last4",
+      "key_note": "The key itself is not stored, only its hash."
+    },
+    {
+      "id": "audit_log",
+      "name": "Audit record",
+      "identity": "id (AUTOINCREMENT)",
+      "logical_keys": "ts",
+      "key_note": "actor is free text. No foreign key to agent_client_keys is declared."
+    },
+    {
+      "id": "meta",
+      "name": "Agent setting",
+      "identity": "k (primary key)",
+      "logical_keys": "k",
+      "key_note": "Key-value store; no relationships."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "R-1",
+      "parent": "host_samples",
+      "child": "rollup_host_1h",
+      "label": "summarised as hourly rollup",
+      "child_card": "required",
+      "parent_card": "many",
+      "kind": "logical",
+      "verified": "agent/collector.py rollup (hour bucket)",
+      "note": "Rollup is built by time bucket, not by a declared key."
+    },
+    {
+      "id": "R-2",
+      "parent": "container_samples",
+      "child": "rollup_container_1h",
+      "label": "summarised by container and hour",
+      "child_card": "required",
+      "parent_card": "many",
+      "kind": "logical",
+      "verified": "agent/collector.py rollup (cid and hour)",
+      "note": "Joined by cid and hour, not by a declared key."
+    },
+    {
+      "id": "R-3",
+      "parent": "agent_client_keys",
+      "child": "audit_log",
+      "label": "actor (named in the audit record)",
+      "child_card": "optional",
+      "parent_card": "many",
+      "kind": "logical",
+      "verified": "Not verified",
+      "note": "Whether actor holds a client key id or a name is not verified in code."
+    }
+  ],
+  "components": [
+    {
+      "id": "LDC-HOST",
+      "name": "Host telemetry",
+      "entities": [
+        "host_samples",
+        "rollup_host_1h"
+      ],
+      "purpose": "Host CPU, memory and temperature, raw and hourly.",
+      "note": "Both entities are written by the collector."
+    },
+    {
+      "id": "LDC-CONTAINER",
+      "name": "Container telemetry",
+      "entities": [
+        "container_samples",
+        "rollup_container_1h"
+      ],
+      "purpose": "Container state and resource use, raw and hourly.",
+      "note": "Joined by cid."
+    },
+    {
+      "id": "LDC-HEALTH",
+      "name": "Service health",
+      "entities": [
+        "service_probes"
+      ],
+      "purpose": "Server-side probe results.",
+      "note": "No relationships in the store."
+    },
+    {
+      "id": "LDC-ACCESS",
+      "name": "Access and audit",
+      "entities": [
+        "agent_client_keys",
+        "audit_log"
+      ],
+      "purpose": "Client keys and audited actions.",
+      "note": "Relationship R-3 is not verified."
+    },
+    {
+      "id": "LDC-SETTINGS",
+      "name": "Agent settings",
+      "entities": [
+        "meta"
+      ],
+      "purpose": "Schema version and maintenance times.",
+      "note": ""
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-LDD-1",
+      "text": "service_probes has no primary key, and its service_id has no declared target.",
+      "decision": ""
+    },
+    {
+      "id": "F-LDD-2",
+      "text": "The audit actor-to-key relationship (R-3) is not verified in code.",
+      "decision": "Owner to confirm what actor holds."
+    }
+  ]
+}

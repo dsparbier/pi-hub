@@ -1,0 +1,199 @@
+{
+  "display": "Pi-Hub",
+  "status": "Draft for review",
+  "owner": "Not verified",
+  "author": "ea-scd-create",
+  "classification": "Internal",
+  "purpose": "Pencil sketch of the Pi-Hub solution: what it is for, the constraints it works within, and the building blocks that meet them. Drawn from the repository and the fleet rules. The stakeholders are not recorded in code, so they are listed as Not verified.",
+  "sources": [
+    {
+      "ref": ".claude/CLAUDE.md",
+      "text": "Purpose, stack, fleet rules"
+    },
+    {
+      "ref": "docker-compose.yml",
+      "text": "Building blocks"
+    },
+    {
+      "ref": "~/projects/CLAUDE.md",
+      "text": "Fleet constraints (HTTP-only, SQL-Hub default, DEV-Hub tracking)"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "O-1",
+      "text": "Give one view of the fleet's services: links, status and health."
+    },
+    {
+      "id": "O-2",
+      "text": "Show host and container metrics for the Pi-Hub host."
+    },
+    {
+      "id": "O-3",
+      "text": "Allow container actions and key management only through authorised paths."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R-1",
+      "text": "Reachable on the LAN at port 31106.",
+      "serves": "O-1"
+    },
+    {
+      "id": "R-2",
+      "text": "Store agent data in SQL-Hub when it is configured.",
+      "serves": "O-2"
+    },
+    {
+      "id": "R-3",
+      "text": "Keep all agent keys in the console nginx, not in the browser.",
+      "serves": "O-3"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "K-1",
+      "text": "Each hub is self-contained and HTTP-only; no shared Docker network with other projects.",
+      "source": "~/projects/CLAUDE.md"
+    },
+    {
+      "id": "K-2",
+      "text": "The agent is reached only through the console's /agent/ path.",
+      "source": "docker-compose.yml"
+    },
+    {
+      "id": "K-3",
+      "text": "Single Raspberry Pi host.",
+      "source": "CLAUDE.md"
+    }
+  ],
+  "stakeholders": [
+    {
+      "name": "Owner (Not verified)",
+      "role": "Uses and maintains the dashboard",
+      "interest": "Fleet status"
+    }
+  ],
+  "context": {
+    "system": {
+      "id": "S",
+      "label": "Pi-Hub dashboard"
+    },
+    "actors": [
+      {
+        "id": "A-USER",
+        "label": "Owner"
+      }
+    ],
+    "external": [
+      {
+        "id": "E-FLEET",
+        "label": "Fleet services"
+      },
+      {
+        "id": "E-SQLHUB",
+        "label": "SQL-Hub"
+      },
+      {
+        "id": "E-DOCKER",
+        "label": "Docker engine"
+      }
+    ],
+    "edges": [
+      {
+        "from": "A-USER",
+        "to": "S",
+        "label": "views and acts"
+      },
+      {
+        "from": "S",
+        "to": "E-FLEET",
+        "label": "links and health checks"
+      },
+      {
+        "from": "S",
+        "to": "E-SQLHUB",
+        "label": "stores agent data"
+      },
+      {
+        "from": "S",
+        "to": "E-DOCKER",
+        "label": "container status"
+      }
+    ]
+  },
+  "solution": {
+    "groups": [
+      {
+        "id": "G-UI",
+        "label": "Console"
+      },
+      {
+        "id": "G-AG",
+        "label": "Agent"
+      }
+    ],
+    "components": [
+      {
+        "id": "B-UI",
+        "label": "React dashboard",
+        "group": "G-UI",
+        "does": "Shows services and widgets",
+        "serves": "O-1"
+      },
+      {
+        "id": "B-NGINX",
+        "label": "Nginx ingress",
+        "group": "G-UI",
+        "does": "Holds keys and routes /agent/",
+        "serves": "O-3"
+      },
+      {
+        "id": "B-AGENT",
+        "label": "pi-hub-agent",
+        "group": "G-AG",
+        "does": "Metrics, probes, audit",
+        "serves": "O-2"
+      },
+      {
+        "id": "B-STORE",
+        "label": "SQL-Hub store",
+        "group": "G-AG",
+        "does": "Agent tables",
+        "serves": "O-2"
+      }
+    ],
+    "edges": [
+      {
+        "from": "B-UI",
+        "to": "B-NGINX",
+        "label": "HTTP"
+      },
+      {
+        "from": "B-NGINX",
+        "to": "B-AGENT",
+        "label": "/agent/"
+      },
+      {
+        "from": "B-AGENT",
+        "to": "B-STORE",
+        "label": "HTTP"
+      }
+    ]
+  },
+  "work_areas": [
+    {
+      "id": "W-1",
+      "title": "Log streaming",
+      "question": "When should the log ingest be turned on?",
+      "tracked_in": "DEV-Hub [544] and [552]"
+    }
+  ],
+  "assumptions_risks": [
+    {
+      "type": "Risk",
+      "text": "The Pi host is a single point of failure.",
+      "impact": "Dashboard and agent are down with the host."
+    }
+  ]
+}

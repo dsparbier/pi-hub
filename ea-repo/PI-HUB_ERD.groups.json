@@ -1,0 +1,95 @@
+{
+  "display": "Pi-Hub",
+  "status": "Draft for review",
+  "owner": "Not verified",
+  "author": "ea-erd-create",
+  "classification": "Internal",
+  "purpose": "Pi-Hub is a self-hosted dashboard on a Raspberry Pi. Its pi-hub-agent backend stores host and container metrics, rollups, service probe history, client API key records and an audit log. This model covers the agent's tables as declared in agent/db.py. Per-user UI settings are in the browser's localStorage and are not in this model.",
+  "placement": {
+    "stores": {
+      "SQL-Hub database pi-hub-agent.db (sql-hub.pi-hub.local:1234)": {
+        "holds": "All agent tables, when SQL_HUB_URL is set. This is the Pi's configuration since the feature-145 deploy (2026-12-15).",
+        "tables": [
+          "host_samples",
+          "container_samples",
+          "rollup_host_1h",
+          "rollup_container_1h",
+          "audit_log",
+          "agent_client_keys",
+          "meta",
+          "service_probes"
+        ]
+      },
+      "Local SQLite file (AGENT_DB_PATH)": {
+        "holds": "The same tables, used when SQL_HUB_URL is not set (development and tests).",
+        "tables": [
+          "host_samples",
+          "container_samples",
+          "rollup_host_1h",
+          "rollup_container_1h",
+          "audit_log",
+          "agent_client_keys",
+          "meta",
+          "service_probes"
+        ]
+      }
+    },
+    "note": "The same DDL (agent/db.py _SCHEMA) is applied to both stores. SCHEMA_VERSION is 2, kept in the meta table."
+  },
+  "domains": [
+    {
+      "name": "Host metrics",
+      "description": "Samples of host CPU, memory, disk, network, temperature and uptime, and their hourly rollups.",
+      "tables": [
+        "host_samples",
+        "rollup_host_1h"
+      ]
+    },
+    {
+      "name": "Container metrics",
+      "description": "Per-container samples and hourly rollups, keyed by container id.",
+      "tables": [
+        "container_samples",
+        "rollup_container_1h"
+      ]
+    },
+    {
+      "name": "Service probes",
+      "description": "Results of the server-side probes of each registered service (status, latency, HTTP status).",
+      "tables": [
+        "service_probes"
+      ]
+    },
+    {
+      "name": "Access and audit",
+      "description": "Managed client API keys (hash only) and the audit trail of agent actions.",
+      "tables": [
+        "agent_client_keys",
+        "audit_log"
+      ]
+    },
+    {
+      "name": "Agent metadata",
+      "description": "Key-value settings kept by the agent, such as the schema version.",
+      "tables": [
+        "meta"
+      ]
+    }
+  ],
+  "table_notes": {
+    "container_samples": "Primary key is (ts, cid). An index on (cid, ts) supports per-container history.",
+    "rollup_container_1h": "Primary key is (ts, cid). cid matches container_samples.cid, but no foreign key is declared.",
+    "service_probes": "No primary key is declared. Rows are appended per probe. Index on (service_id, ts).",
+    "meta": "Key-value store: k is the primary key, v the value."
+  },
+  "sensitive_notes": {
+    "agent_client_keys.key_hash": "Stores a hash of the client key, never the key. The unique constraint prevents two keys with the same hash.",
+    "agent_client_keys.last4": "The last four characters of the key, kept so an operator can recognise a key. Not a secret on its own.",
+    "audit_log.params": "Free-text parameters of the action. Check that no secret is written here before the field is used for new actions.",
+    "audit_log.client_ip": "The address of the caller, kept with each audited action."
+  },
+  "findings": [
+    "container_samples and rollup_container_1h both hold cid with no declared foreign key. Nothing in the schema stops an orphan row. Decision needed: accept this (the agent writes both) or add a declared constraint.",
+    "service_probes has no primary key and no declared retention in the schema. Retention is applied in code (PROBE_RETENTION_DAYS). Decision needed: confirm the retention setting for the Pi."
+  ]
+}

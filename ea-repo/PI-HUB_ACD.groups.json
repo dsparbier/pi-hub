@@ -1,0 +1,244 @@
+{
+  "display": "Pi-Hub",
+  "status": "Draft for review",
+  "owner": "Not verified",
+  "author": "ea-acd-create",
+  "classification": "Internal",
+  "purpose": "Shows the Pi-Hub applications, the external systems they call, and the interfaces between them, for the Pi-Hub host.",
+  "sources": [
+    {
+      "ref": "docker-compose.yml",
+      "text": "Services, ports, mounts, environment"
+    },
+    {
+      "ref": "nginx/templates/default.conf.template",
+      "text": "Ingress routes /agent/ and /svc/*"
+    },
+    {
+      "ref": "agent/probes.py, agent/probe_targets.json",
+      "text": "Service probes"
+    },
+    {
+      "ref": "agent/sql_hub_client.py",
+      "text": "SQL-Hub storage client"
+    },
+    {
+      "ref": "agent/dev_hub_stream.py",
+      "text": "Optional log ingest (off by default)"
+    }
+  ],
+  "deployment_units": [
+    {
+      "id": "DU-CONSOLE",
+      "label": "pi-hub console (nginx container)",
+      "components": [
+        "C-CONSOLE"
+      ]
+    },
+    {
+      "id": "DU-AGENT",
+      "label": "pi-hub-agent container",
+      "components": [
+        "C-AGENT"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "C-CONSOLE",
+      "label": "pi-hub console (React static bundle, nginx)",
+      "unit": "DU-CONSOLE",
+      "does": "Serves the dashboard, holds the agent and service keys, and proxies /agent/ and /svc/*.",
+      "verified": "docker-compose.yml; nginx template"
+    },
+    {
+      "id": "C-AGENT",
+      "label": "pi-hub-agent (FastAPI)",
+      "unit": "DU-AGENT",
+      "does": "Collects host and container metrics, runs service probes, keeps the audit log, and serves the agent API.",
+      "verified": "docker-compose.yml; agent/app.py"
+    }
+  ],
+  "external": [
+    {
+      "id": "X-BROWSER",
+      "label": "Browser user",
+      "kind": "actor"
+    },
+    {
+      "id": "X-DOCKER",
+      "label": "Docker engine (host socket)",
+      "kind": "system"
+    },
+    {
+      "id": "X-HOSTFS",
+      "label": "Host root filesystem (read-only mount)",
+      "kind": "system"
+    },
+    {
+      "id": "X-SQLHUB",
+      "label": "SQL-Hub (pi-hub-agent.db)",
+      "kind": "system"
+    },
+    {
+      "id": "X-PROBES",
+      "label": "Fleet services probed by the agent",
+      "kind": "system"
+    },
+    {
+      "id": "X-SERVICES",
+      "label": "Fleet service admin endpoints (via /svc/)",
+      "kind": "system"
+    },
+    {
+      "id": "X-INGEST",
+      "label": "Pi-Hub log ingest (off by default)",
+      "kind": "system"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "I-1",
+      "from": "X-BROWSER",
+      "to": "C-CONSOLE",
+      "from_label": "Browser user",
+      "to_label": "pi-hub console",
+      "protocol": "HTTP (port 31106)",
+      "auth": "Browser sends no key; nginx adds it",
+      "data": [
+        "dashboard pages"
+      ],
+      "kind": "direct",
+      "verified": "docker-compose.yml"
+    },
+    {
+      "id": "I-2",
+      "from": "C-CONSOLE",
+      "to": "C-AGENT",
+      "from_label": "pi-hub console",
+      "to_label": "pi-hub-agent",
+      "protocol": "HTTP (/agent/)",
+      "auth": "Agent key added by nginx",
+      "data": [
+        "metrics",
+        "container actions",
+        "keys",
+        "tasks"
+      ],
+      "kind": "direct",
+      "verified": "nginx template line 51"
+    },
+    {
+      "id": "I-3",
+      "from": "C-CONSOLE",
+      "to": "X-SERVICES",
+      "from_label": "pi-hub console",
+      "to_label": "Fleet service admin endpoints",
+      "protocol": "HTTP (/svc/*)",
+      "auth": "Service key added by nginx",
+      "data": [
+        "health",
+        "config"
+      ],
+      "kind": "direct",
+      "verified": "nginx template lines 75-150"
+    },
+    {
+      "id": "I-4",
+      "from": "C-AGENT",
+      "to": "X-DOCKER",
+      "from_label": "pi-hub-agent",
+      "to_label": "Docker engine",
+      "protocol": "Unix socket (read-only mount)",
+      "auth": "Socket group",
+      "data": [
+        "container list",
+        "inspect",
+        "stats",
+        "logs"
+      ],
+      "kind": "direct",
+      "verified": "docker-compose.yml volumes"
+    },
+    {
+      "id": "I-5",
+      "from": "C-AGENT",
+      "to": "X-HOSTFS",
+      "from_label": "pi-hub-agent",
+      "to_label": "Host root filesystem",
+      "protocol": "Local file read",
+      "auth": "Read-only mount",
+      "data": [
+        "disk usage",
+        "net counters",
+        "thermal"
+      ],
+      "kind": "direct",
+      "verified": "docker-compose.yml volumes"
+    },
+    {
+      "id": "I-6",
+      "from": "C-AGENT",
+      "to": "X-SQLHUB",
+      "from_label": "pi-hub-agent",
+      "to_label": "SQL-Hub",
+      "protocol": "HTTP (sql-hub port 1234)",
+      "auth": "SQL_HUB_API_KEY",
+      "data": [
+        "all agent tables"
+      ],
+      "kind": "direct",
+      "verified": "agent/sql_hub_client.py; compose environment"
+    },
+    {
+      "id": "I-7",
+      "from": "C-AGENT",
+      "to": "X-PROBES",
+      "from_label": "pi-hub-agent",
+      "to_label": "Fleet services probed",
+      "protocol": "HTTP (aiohttp)",
+      "auth": "None",
+      "data": [
+        "status code and latency"
+      ],
+      "kind": "direct",
+      "verified": "agent/probes.py"
+    },
+    {
+      "id": "I-8",
+      "from": "C-AGENT",
+      "to": "X-INGEST",
+      "from_label": "pi-hub-agent",
+      "to_label": "Log ingest",
+      "protocol": "WebSocket (ws/wss)",
+      "auth": "PI_HUB_LOG_TOKEN from .env",
+      "data": [
+        "WARNING and above"
+      ],
+      "kind": "logical",
+      "verified": "agent/dev_hub_stream.py; streaming off by default"
+    }
+  ],
+  "services": [
+    {
+      "id": "S-AGENT",
+      "label": "Agent API",
+      "components": [
+        "C-AGENT"
+      ],
+      "note": "Reached through /agent/ only; no published port."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-ACD-1",
+      "text": "The agent has no published port. Its only ingress is the console nginx.",
+      "decision": ""
+    },
+    {
+      "id": "F-ACD-2",
+      "text": "Log streaming (I-8) is not active until the ingest is live.",
+      "decision": "Owner: decide when streaming is turned on."
+    }
+  ]
+}

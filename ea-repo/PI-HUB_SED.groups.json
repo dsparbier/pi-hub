@@ -1,0 +1,862 @@
+{
+  "display": "Pi-Hub",
+  "status": "Draft for review",
+  "owner": "Not verified",
+  "author": "ea-sed-create",
+  "classification": "Internal",
+  "purpose": "Shows the development view of the pi-hub-agent backend: its modules, grouped by layer, and the module-load imports between them. Used to assess the impact of a change.",
+  "sources": [
+    {
+      "ref": "agent/*.py (ast scan of top-level and function-level imports)",
+      "text": "Dependencies and counts"
+    },
+    {
+      "ref": "agent/app.py",
+      "text": "Route wiring"
+    },
+    {
+      "ref": "agent/tests/",
+      "text": "Tests"
+    }
+  ],
+  "packages": [
+    {
+      "id": "P-app",
+      "label": "app",
+      "group": "Entry",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-audit",
+      "label": "audit",
+      "group": "Data",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-auth",
+      "label": "auth",
+      "group": "Security",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-client_keys",
+      "label": "client_keys",
+      "group": "Data",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-collector",
+      "label": "collector",
+      "group": "Services",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-config",
+      "label": "config",
+      "group": "Config",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-container_metrics",
+      "label": "container_metrics",
+      "group": "Platform",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-db",
+      "label": "db",
+      "group": "Data",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-deps",
+      "label": "deps",
+      "group": "Platform",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-dev_hub_settings",
+      "label": "dev_hub_settings",
+      "group": "Services",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-dev_hub_stream",
+      "label": "dev_hub_stream",
+      "group": "Services",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-docker_client",
+      "label": "docker_client",
+      "group": "Platform",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-downsample",
+      "label": "downsample",
+      "group": "Data",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-host_metrics",
+      "label": "host_metrics",
+      "group": "Platform",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-probes",
+      "label": "probes",
+      "group": "Services",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-rate_limit",
+      "label": "rate_limit",
+      "group": "Security",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-recreate",
+      "label": "recreate",
+      "group": "Services",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-routes_containers_ctl",
+      "label": "routes_containers_ctl",
+      "group": "Routes",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-routes_containers_ro",
+      "label": "routes_containers_ro",
+      "group": "Routes",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-routes_dev_hub_stream",
+      "label": "routes_dev_hub_stream",
+      "group": "Routes",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-routes_exec",
+      "label": "routes_exec",
+      "group": "Routes",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-routes_health",
+      "label": "routes_health",
+      "group": "Routes",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-routes_host",
+      "label": "routes_host",
+      "group": "Routes",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-routes_images",
+      "label": "routes_images",
+      "group": "Routes",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-routes_keys",
+      "label": "routes_keys",
+      "group": "Routes",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-routes_services",
+      "label": "routes_services",
+      "group": "Routes",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-routes_tasks",
+      "label": "routes_tasks",
+      "group": "Routes",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-sql_hub_client",
+      "label": "sql_hub_client",
+      "group": "Data",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-stubs",
+      "label": "stubs",
+      "group": "Services",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    },
+    {
+      "id": "P-tasks",
+      "label": "tasks",
+      "group": "Services",
+      "files": 1,
+      "role": "",
+      "tests": "",
+      "verified": "agent import scan (ast)"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "P-app",
+      "to": "P-collector",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-app",
+      "to": "P-config",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-app",
+      "to": "P-db",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-app",
+      "to": "P-docker_client",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-app",
+      "to": "P-routes_containers_ctl",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-app",
+      "to": "P-routes_containers_ro",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-app",
+      "to": "P-routes_dev_hub_stream",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-app",
+      "to": "P-routes_exec",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-app",
+      "to": "P-routes_health",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-app",
+      "to": "P-routes_host",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-app",
+      "to": "P-routes_images",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-app",
+      "to": "P-routes_keys",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-app",
+      "to": "P-routes_services",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-app",
+      "to": "P-routes_tasks",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-app",
+      "to": "P-tasks",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-audit",
+      "to": "P-db",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-auth",
+      "to": "P-audit",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-auth",
+      "to": "P-client_keys",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-auth",
+      "to": "P-config",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-auth",
+      "to": "P-rate_limit",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-client_keys",
+      "to": "P-db",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-collector",
+      "to": "P-config",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-collector",
+      "to": "P-container_metrics",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-collector",
+      "to": "P-db",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-collector",
+      "to": "P-docker_client",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-collector",
+      "to": "P-host_metrics",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-db",
+      "to": "P-sql_hub_client",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-deps",
+      "to": "P-collector",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-deps",
+      "to": "P-db",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-deps",
+      "to": "P-docker_client",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-dev_hub_stream",
+      "to": "P-config",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-dev_hub_stream",
+      "to": "P-dev_hub_settings",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-host_metrics",
+      "to": "P-config",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-probes",
+      "to": "P-config",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-recreate",
+      "to": "P-docker_client",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-recreate",
+      "to": "P-tasks",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_containers_ctl",
+      "to": "P-audit",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_containers_ctl",
+      "to": "P-auth",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_containers_ctl",
+      "to": "P-db",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_containers_ctl",
+      "to": "P-deps",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_containers_ctl",
+      "to": "P-docker_client",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_containers_ctl",
+      "to": "P-recreate",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_containers_ctl",
+      "to": "P-tasks",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_containers_ro",
+      "to": "P-auth",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_containers_ro",
+      "to": "P-container_metrics",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_containers_ro",
+      "to": "P-db",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_containers_ro",
+      "to": "P-deps",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_containers_ro",
+      "to": "P-docker_client",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_dev_hub_stream",
+      "to": "P-auth",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_dev_hub_stream",
+      "to": "P-dev_hub_settings",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_dev_hub_stream",
+      "to": "P-dev_hub_stream",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_exec",
+      "to": "P-audit",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_exec",
+      "to": "P-auth",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_exec",
+      "to": "P-config",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_exec",
+      "to": "P-deps",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_health",
+      "to": "P-collector",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_health",
+      "to": "P-db",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_health",
+      "to": "P-deps",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_health",
+      "to": "P-docker_client",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_host",
+      "to": "P-auth",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_host",
+      "to": "P-collector",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_host",
+      "to": "P-db",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_host",
+      "to": "P-deps",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_host",
+      "to": "P-downsample",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_images",
+      "to": "P-audit",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_images",
+      "to": "P-auth",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_images",
+      "to": "P-db",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_images",
+      "to": "P-deps",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_images",
+      "to": "P-docker_client",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_images",
+      "to": "P-recreate",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_images",
+      "to": "P-tasks",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_keys",
+      "to": "P-audit",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_keys",
+      "to": "P-auth",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_keys",
+      "to": "P-client_keys",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_keys",
+      "to": "P-config",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_services",
+      "to": "P-auth",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_services",
+      "to": "P-config",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_services",
+      "to": "P-db",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_services",
+      "to": "P-deps",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_services",
+      "to": "P-probes",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_tasks",
+      "to": "P-auth",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-routes_tasks",
+      "to": "P-deps",
+      "count": 1,
+      "note": ""
+    },
+    {
+      "from": "P-app",
+      "to": "P-dev_hub_settings",
+      "count": 1,
+      "kind": "lazy",
+      "note": "Import inside a function (lazy)"
+    },
+    {
+      "from": "P-app",
+      "to": "P-dev_hub_stream",
+      "count": 2,
+      "kind": "lazy",
+      "note": "Import inside a function (lazy)"
+    },
+    {
+      "from": "P-app",
+      "to": "P-probes",
+      "count": 1,
+      "kind": "lazy",
+      "note": "Import inside a function (lazy)"
+    },
+    {
+      "from": "P-routes_containers_ro",
+      "to": "P-config",
+      "count": 1,
+      "kind": "lazy",
+      "note": "Import inside a function (lazy)"
+    },
+    {
+      "from": "P-routes_containers_ro",
+      "to": "P-recreate",
+      "count": 1,
+      "kind": "lazy",
+      "note": "Import inside a function (lazy)"
+    },
+    {
+      "from": "P-routes_host",
+      "to": "P-dev_hub_stream",
+      "count": 1,
+      "kind": "lazy",
+      "note": "Import inside a function (lazy)"
+    }
+  ],
+  "cycles": [],
+  "services": [
+    {
+      "name": "pi-hub-agent",
+      "built_from": "agent/Dockerfile",
+      "runs": "FastAPI app (app.py) with the collector loop",
+      "depends_on": "SQL-Hub, Docker socket, host mount"
+    }
+  ],
+  "operations": [
+    {
+      "id": "OP-1",
+      "label": "Start",
+      "does": "app.py builds the database, collector and routers",
+      "check": "Health route",
+      "verified": "agent/app.py"
+    },
+    {
+      "id": "OP-2",
+      "label": "Collect",
+      "does": "Collector samples host and containers",
+      "check": "Retention run",
+      "verified": "agent/collector.py"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-SED-1",
+      "text": "No module-level import cycles were found. Lazy imports are listed separately.",
+      "decision": ""
+    }
+  ]
+}

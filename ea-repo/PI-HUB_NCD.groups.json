@@ -1,0 +1,189 @@
+{
+  "display": "Pi-Hub",
+  "status": "Draft for review",
+  "owner": "Not verified",
+  "author": "ea-ncd-create",
+  "classification": "Internal",
+  "purpose": "Shows the network connections of the Pi-Hub console and agent: who talks to whom, over which protocol and port, and where the traffic is allowed.",
+  "sources": [
+    {
+      "ref": "docker-compose.yml",
+      "text": "Networks, ports, extra_hosts, DNS"
+    },
+    {
+      "ref": "nginx/templates/default.conf.template",
+      "text": "Upstreams and routes"
+    },
+    {
+      "ref": "Live check of pi-hub.local, read-only",
+      "text": "Addresses, networks, published ports"
+    },
+    {
+      "ref": "agent/probes.py, agent/sql_hub_client.py, agent/dev_hub_stream.py",
+      "text": "Outbound calls from the agent"
+    }
+  ],
+  "zones": [
+    {
+      "id": "Z-LAN",
+      "label": "Home LAN (192.168.68.0/24)",
+      "range": "192.168.68.0/24",
+      "holds": "Browsers, the Pi-Hub host (192.168.68.75, eth0)",
+      "verified": "CLAUDE.md, live check"
+    },
+    {
+      "id": "Z-DOCKER",
+      "label": "Docker network pi-hub_default",
+      "range": "Docker bridge (not recorded)",
+      "holds": "pi-hub, pi-hub-agent",
+      "verified": "live check"
+    },
+    {
+      "id": "Z-HOST",
+      "label": "Pi-Hub host services",
+      "range": "Host ports",
+      "holds": "sql-hub 1234, dev-hub 38103, other hub ports",
+      "verified": "live check"
+    }
+  ],
+  "infrastructure": [
+    {
+      "id": "I-PI",
+      "label": "Pi-Hub host",
+      "role": "Runs all containers",
+      "address": "192.168.68.75",
+      "verified": "live check"
+    },
+    {
+      "id": "I-CONSOLE",
+      "label": "pi-hub console",
+      "role": "Ingress on 31106; proxies /agent/ and /svc/*",
+      "address": "0.0.0.0:31106",
+      "verified": "docker-compose.yml"
+    },
+    {
+      "id": "I-AGENT",
+      "label": "pi-hub-agent",
+      "role": "Metrics, probes, audit",
+      "address": "pi-hub_default network, 8080 (not published)",
+      "verified": "docker-compose.yml"
+    }
+  ],
+  "links": [
+    {
+      "id": "NL-1",
+      "from": "Z-LAN",
+      "to": "I-CONSOLE",
+      "from_label": "LAN browser",
+      "to_label": "pi-hub console",
+      "protocol": "HTTP 31106",
+      "name": "pi-hub.local:31106",
+      "auth": "None on the page; console nginx adds keys",
+      "capacity": "not set",
+      "status": "Live",
+      "kind": "direct"
+    },
+    {
+      "id": "NL-2",
+      "from": "I-CONSOLE",
+      "to": "I-AGENT",
+      "from_label": "pi-hub console",
+      "to_label": "pi-hub-agent",
+      "protocol": "HTTP 8080 (Docker network)",
+      "name": "/agent/",
+      "auth": "Agent key from nginx",
+      "capacity": "not set",
+      "status": "Live",
+      "kind": "direct"
+    },
+    {
+      "id": "NL-3",
+      "from": "I-AGENT",
+      "to": "Z-HOST",
+      "from_label": "pi-hub-agent",
+      "to_label": "sql-hub",
+      "protocol": "HTTP 1234",
+      "name": "sql-hub.pi-hub.local:1234",
+      "auth": "SQL_HUB_API_KEY",
+      "capacity": "not set",
+      "status": "Live",
+      "kind": "direct"
+    },
+    {
+      "id": "NL-4",
+      "from": "I-CONSOLE",
+      "to": "Z-HOST",
+      "from_label": "pi-hub console",
+      "to_label": "Fleet service admin endpoints",
+      "protocol": "HTTP (service ports)",
+      "name": "/svc/*",
+      "auth": "Service key from nginx",
+      "capacity": "not set",
+      "status": "Live",
+      "kind": "direct"
+    },
+    {
+      "id": "NL-5",
+      "from": "I-AGENT",
+      "to": "Z-HOST",
+      "from_label": "pi-hub-agent",
+      "to_label": "Fleet services probed",
+      "protocol": "HTTP",
+      "name": "probe_targets.json",
+      "auth": "None",
+      "capacity": "PROBE_CONCURRENCY=4, timeout 6 s",
+      "status": "Live",
+      "kind": "direct"
+    },
+    {
+      "id": "NL-6",
+      "from": "I-AGENT",
+      "to": "Z-HOST",
+      "from_label": "pi-hub-agent",
+      "to_label": "Log ingest",
+      "protocol": "WebSocket",
+      "name": "PI_HUB_LOG_URL",
+      "auth": "PI_HUB_LOG_TOKEN",
+      "capacity": "not set",
+      "status": "Off (streaming disabled)",
+      "kind": "logical",
+      "drawn": true
+    }
+  ],
+  "names": [
+    {
+      "name": "sql-hub.pi-hub.local",
+      "resolves": "192.168.68.75 (AdGuard rewrite pending)",
+      "how": "SSH config alias for the Pi; DNS via AdGuard",
+      "used_by": "pi-hub-agent"
+    }
+  ],
+  "exposure": [
+    {
+      "service": "pi-hub console",
+      "port": "31106",
+      "bound": "0.0.0.0",
+      "via": "Direct",
+      "note": "Only published port of Pi-Hub"
+    },
+    {
+      "service": "pi-hub-agent",
+      "port": "none",
+      "bound": "not published",
+      "via": "Console /agent/",
+      "note": ""
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-NCD-1",
+      "text": "No capacity limit is set on any connection.",
+      "decision": "Owner: accept, or set limits."
+    },
+    {
+      "id": "F-NCD-2",
+      "text": "The agent's SQL-Hub name is served by the SSH alias, not AdGuard, until the AdGuard rewrite is fixed.",
+      "decision": "Owner: confirm the AdGuard rewrite."
+    }
+  ]
+}

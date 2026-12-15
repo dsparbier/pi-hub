@@ -1,0 +1,155 @@
+{
+  "display": "Pi-Hub",
+  "status": "Draft for review",
+  "owner": "Not verified",
+  "author": "ea-sdd-create",
+  "classification": "Internal",
+  "purpose": "Shows how the Pi-Hub software is distributed: the repository, the build on the Pi, the images and the containers they run on the Pi-Hub host.",
+  "sources": [
+    {
+      "ref": "docker-compose.yml, docker-compose.pi.yml",
+      "text": "Build and runtime definitions"
+    },
+    {
+      "ref": "Live check of pi-hub.local, read-only (docker ps, inspect, git status)",
+      "text": "Containers, images, networks, ports"
+    }
+  ],
+  "locations": [
+    {
+      "id": "L-DEVBOX",
+      "label": "Development machine (git repository)",
+      "kind": "Source",
+      "holds": "Source, tests and the release tags",
+      "verified": "git remote and tags"
+    },
+    {
+      "id": "L-PI",
+      "label": "Pi-Hub host (pi-hub.local, /opt/docker/pi-hub)",
+      "kind": "Physical host",
+      "holds": "Git checkout of main, compose files, .env, the running containers",
+      "verified": "live check"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A-SRC",
+      "name": "pi-hub source (main)",
+      "form": "Git checkout",
+      "where": "L-PI /opt/docker/pi-hub",
+      "identity": "commit c320525 at the last deploy",
+      "tracked": "Yes, git",
+      "verified": "live check"
+    },
+    {
+      "id": "A-ENV",
+      "name": "Runtime secrets file (.env)",
+      "form": "File, not in git",
+      "where": "L-PI /opt/docker/pi-hub",
+      "identity": "Key names only; values not recorded",
+      "tracked": "No (ignored)",
+      "verified": "names checked on deploy"
+    },
+    {
+      "id": "A-CONSOLE",
+      "name": "pi-hub console image",
+      "form": "Container image built on the Pi",
+      "where": "L-PI (container pi-hub)",
+      "identity": "pi-hub-pi-hub",
+      "tracked": "Built from Dockerfile",
+      "verified": "live check"
+    },
+    {
+      "id": "A-AGENT",
+      "name": "pi-hub-agent image",
+      "form": "Container image built on the Pi",
+      "where": "L-PI (container pi-hub-agent)",
+      "identity": "pi-hub-pi-hub-agent",
+      "tracked": "Built from agent/Dockerfile",
+      "verified": "live check"
+    }
+  ],
+  "flows": [
+    {
+      "id": "FL-1",
+      "from": "L-DEVBOX",
+      "to": "L-PI",
+      "from_label": "Development machine",
+      "to_label": "Pi-Hub host",
+      "how": "git push, then git pull --ff-only on the Pi (deploy-pi-hub)",
+      "check": "Pi checkout clean and on main",
+      "verified": "deploy-pi-hub skill; live check"
+    },
+    {
+      "id": "FL-2",
+      "from": "A-SRC",
+      "to": "A-CONSOLE",
+      "from_label": "pi-hub source",
+      "to_label": "pi-hub console image",
+      "how": "docker compose up -d --build (Dockerfile, multi-stage)",
+      "check": "Health of container pi-hub",
+      "verified": "docker-compose.yml"
+    },
+    {
+      "id": "FL-3",
+      "from": "A-SRC",
+      "to": "A-AGENT",
+      "from_label": "pi-hub source",
+      "to_label": "pi-hub-agent image",
+      "how": "docker compose up -d --build (agent/Dockerfile)",
+      "check": "Health of container pi-hub-agent",
+      "verified": "docker-compose.yml"
+    }
+  ],
+  "runtime": [
+    {
+      "id": "H-PI",
+      "label": "Pi-Hub host",
+      "nodes": [
+        {
+          "id": "N-CONSOLE",
+          "label": "pi-hub (console)"
+        },
+        {
+          "id": "N-AGENT",
+          "label": "pi-hub-agent"
+        }
+      ]
+    }
+  ],
+  "runtime_edges": [
+    {
+      "from": "N-CONSOLE",
+      "to": "N-AGENT",
+      "label": "/agent/ (HTTP)"
+    }
+  ],
+  "exposure": [
+    {
+      "service": "pi-hub console",
+      "port": "31106",
+      "bound": "0.0.0.0",
+      "reach": "LAN browsers",
+      "auth": "Browser sends no key"
+    },
+    {
+      "service": "pi-hub-agent",
+      "port": "none published (8080 inside the network)",
+      "bound": "not published",
+      "reach": "Console nginx only",
+      "auth": "Agent keys held by nginx"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-SDD-1",
+      "text": "The Pi checkout's own git state is not recorded in this document; it changes at each deploy.",
+      "decision": ""
+    },
+    {
+      "id": "F-SDD-2",
+      "text": "The owner of .env is not recorded. Key values are not documented here by design.",
+      "decision": "Owner: confirm who holds the .env backup."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "PI-HUB",
+  "erd_name": "PI-HUB",
+  "note": "name is the document prefix for ea-artefacts-create; erd_name is the ERD prefix, in upper case. core_deliverables (optional, a list of TOGAF registry codes) replaces the fleet default: the registry entries marked core. Omit it to use the default."
+}

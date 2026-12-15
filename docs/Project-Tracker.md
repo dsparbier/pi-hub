@@ -8,6 +8,12 @@ Pi-Hub is a self-hosted front-end portal for a Raspberry Pi device (React 18 + V
 
 ## Session Log
 
+### 2026-12-15 — EA baseline for pi-hub (docs only, no version bump)
+- Added the EA baseline under `ea-repo/`, all at v0.1: the eight project-analysis documents (ERD, DEC, LDD, ACD, SED, SDD, NCD, SCD) and the 25 core TOGAF deliverables, each with its groups file where one applies. Source commit `2b6e781`.
+- Logged all 33 versions in `ea-repo/archive/ea-artefacts-log.md`. Mermaid blocks parse. Knowledge-Hub publication and central view were updated by the publish step; five catalogues reported the central view as unchanged.
+- Open items (decisions, not verified here): client-key retention, audit redaction, browser-config export, log-ingest timing, Pi hardware and OS. Listed in each document's findings.
+- No application code, version line or tag changed.
+
 ### 2026-12-15 — [155] Entire 'Phase 2' widget placeholder system is built but completely unwired: UI 1.9.1
 - Feature [155]. Q1 answered on the dashboard: option a, delete the unused placeholder. Scope v2, plan v1, build v1 and verify v1 in `_dev/feature-155/`.
 - Removed `src/components/WidgetPlaceholder.jsx` and `WidgetPlaceholder.module.css`. Nothing imported them. Removed their line from `docs/UI_MANIFEST.md`.
