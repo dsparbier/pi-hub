@@ -17,6 +17,11 @@ questions:
   - key: b
     label: Keep open for investigation
     impact: Item stays in progress until someone confirms the defect on the live service. Queue holds here.
-  status: open
-  answer: null
+  status: actioned
+  answer:
+    option: a
+    comment: 'User: resolve 157 as obsolete'
+    answered: '2026-12-15T10:00:51Z'
+    via: chat
   artefact: scope-v1.md#current-state-as-is
+  action_note: resolved as obsolete in DEV-Hub
