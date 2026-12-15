@@ -1,12 +1,19 @@
 # Pi-Hub Project Tracker
 
 ## Current Version
-UI (`package.json`): 1.9.1 (`ui-v1.9.1`, tag pending this release). Agent (`agent/__init__.py`): 0.6.0 (`api-v0.6.0`, unchanged in this release).
+UI (`package.json`): 1.9.2 (`ui-v1.9.2`, tag pending this release). Agent (`agent/__init__.py`): 0.6.0 (`api-v0.6.0`, unchanged in this release).
 
 ## Overview
 Pi-Hub is a self-hosted front-end portal for a Raspberry Pi device (React 18 + Vite 5, CSS Modules, no UI library), served via a Docker multi-stage build (Nginx). As of 1.6.0 the compose project also runs a small FastAPI sidecar, `pi-hub-agent` (`agent/`), for native host metrics + a read-only container view — see [AGENT.md](./AGENT.md). See [UI_MANIFEST.md](./UI_MANIFEST.md) for the full design spec.
 
 ## Session Log
+
+### 2026-12-15 — [103] Side-bar menu not displaying new categories categories: UI 1.9.2
+- Bug [103] Side-bar menu not displaying new categories categories. Scope (fast path after Q1, answered a), brief v1, build v1, verify v1 and package v1 in `_dev/bug-103/`.
+- The sidebar's "Jump to" group (the fleet categories) now shows on every view, not only the Fleet Console. A pick from Host Metrics or Containers opens the console and scrolls to that group. The list is built by `jumpGroups` in `src/config/sidebarGroups.js`.
+- Tests: `tests/sidebar-jump.test.mjs` (new), 4 tests. `npm test` 31/31 and `npm run build` pass. The pytest gate does not apply to this JS repo; the project's own runner was used.
+- Not automated: the rendered sidebar and the scroll after a view switch. These are checked in the live Validate stage.
+- Version line bumped: UI 1.9.1 → 1.9.2 (patch; bug fix) in `package.json`, `package-lock.json` and `src/version.js`. Agent unchanged at 0.6.0.
 
 ### 2026-12-15 — EA baseline for pi-hub (docs only, no version bump)
 - Added the EA baseline under `ea-repo/`, all at v0.1: the eight project-analysis documents (ERD, DEC, LDD, ACD, SED, SDD, NCD, SCD) and the 25 core TOGAF deliverables, each with its groups file where one applies. Source commit `2b6e781`.

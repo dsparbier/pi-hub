@@ -10,7 +10,7 @@
   },
   "mode": "cycle",
   "path": "fast",
-  "stage": "build",
+  "stage": "package",
   "status": "running",
   "waiting_on": null,
   "gates": {
@@ -41,6 +41,22 @@
       "based_on": [
         "brief-v1.md"
       ]
+    },
+    "verify": {
+      "file": "verify-v1.md",
+      "version": 1,
+      "status": "final",
+      "based_on": [
+        "build-v1.md"
+      ]
+    },
+    "package": {
+      "file": "package-v1.md",
+      "version": 1,
+      "status": "draft",
+      "based_on": [
+        "verify-v1.md"
+      ]
     }
   },
   "stages": [
@@ -65,19 +81,39 @@
       "outputs": [
         "build-v1.md"
       ]
+    },
+    {
+      "stage": "verify",
+      "run": 1,
+      "started_at": "2026-12-15T07:39:30Z",
+      "finished_at": "2026-12-15T07:39:58Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "verify-v1.md"
+      ]
+    },
+    {
+      "stage": "package",
+      "run": 1,
+      "started_at": "2026-12-15T07:40:06Z",
+      "finished_at": null,
+      "result": "running",
+      "device": "ubuntu-wsl"
     }
   ],
   "devhub": {
-    "lifecycle_stage": "developing",
+    "lifecycle_stage": "testing",
     "status": "in-progress",
     "release_id": null,
     "deployment_ids": [],
     "filed_items": [],
-    "last_synced": "2026-12-15T07:38:27Z"
+    "last_synced": "2026-12-15T07:39:30Z"
   },
   "code": {
     "branch": "main",
-    "base_commit": "451b5c7"
+    "base_commit": "451b5c7",
+    "test_report": "_dev/bug-103/test-run.txt"
   },
   "lock": {
     "device": "ubuntu-wsl",
@@ -145,7 +181,33 @@
       "stage": "build",
       "note": "pass",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:39:30Z",
+      "event": "stage-started",
+      "stage": "verify",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:39:30Z",
+      "event": "devhub-moved",
+      "stage": "verify",
+      "note": "lifecycle -> testing",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:39:58Z",
+      "event": "stage-finished",
+      "stage": "verify",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:40:06Z",
+      "event": "stage-started",
+      "stage": "package",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T07:39:10Z"
+  "updated_at": "2026-12-15T07:40:06Z"
 }

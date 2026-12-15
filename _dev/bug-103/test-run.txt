@@ -1,0 +1,43 @@
+
+> pi-hub@1.9.1 test
+> node --test tests/*.test.mjs
+
+✔ the source tree has no literal keys (50.969058ms)
+✔ a file that carries a literal key is reported by line, not by value (1.969193ms)
+✔ node_modules is not scanned (1.513151ms)
+✔ migrated backends use same-origin /svc paths and carry no apiKey (1.48075ms)
+✔ pi-hub-agent entry has no key fields and a same-origin base (0.327763ms)
+✔ rendered config has no unrendered variables (6.530596ms)
+✔ every migrated backend gets its health and config locations (0.404206ms)
+✔ agent reads use the read key; admin paths use the admin key (0.419244ms)
+✔ no raw literal from the old bundle is rendered into the config (0.253384ms)
+✔ start-up check passes with every required name set (ai-hub key may be empty) (8.234272ms)
+✔ start-up check refuses to start and names the missing variable, not its value (4.364713ms)
+✔ start-up check requires the optional ai-hub key to be defined, even when empty (3.959436ms)
+✔ real src tree has no placeholder references (12.833424ms)
+✔ flags a source file that imports WidgetPlaceholder (3.216772ms)
+✔ flags PhaseBadge in a stylesheet (2.192551ms)
+✔ flags a deleted file when it is restored (3.122706ms)
+✔ passes a clean fixture (3.0997ms)
+✔ a service with a server row gets the server result, labelled server (2.249468ms)
+✔ a 5xx server row is shown as offline with its code (0.270436ms)
+✔ agent unreachable: no server result, so the browser probe runs (0.219451ms)
+✔ agent reachable but no row for the service: browser fallback (0.155171ms)
+✔ probing switched off on the agent: no rows are used (0.14969ms)
+✔ malformed payloads are ignored, not thrown (0.148167ms)
+✔ fetchServerStatus returns the parsed payload from the console proxy path (0.737339ms)
+✔ fetchServerStatus: a network error resolves to null (failure path) (0.448519ms)
+✔ fetchServerStatus: an HTTP error resolves to null (0.503141ms)
+✔ fetchServerStatus: a request that never answers is aborted and resolves to null (20.574894ms)
+✔ jumpGroups returns one item per fleet category, in FLEET_GROUPS order (1.65223ms)
+✔ jumpGroups takes no view, so the list is the same on every view (0.258884ms)
+✔ jumpGroups with no usable input returns an empty item list and does not throw (5.124946ms)
+✔ every service group id is a FLEET_GROUPS id, so no service is left without a category (0.444722ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.830531

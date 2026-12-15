@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Shell from './fleet/Shell.jsx'
 import FleetConsole from './fleet/FleetConsole.jsx'
 import HostMetrics from './fleet/agent/HostMetrics.jsx'
@@ -8,6 +8,7 @@ import Settings from './components/Settings.jsx'
 import { useConfig } from './hooks/useConfig.js'
 import { version } from './version.js'
 import { FLEET_GROUPS } from './config/fleet.js'
+import { jumpGroups } from './config/sidebarGroups.js'
 
 // Lightweight view switching — no router. Host Metrics / Containers hold live
 // WebSockets that must unmount when hidden, so they are separate top-level views
@@ -19,6 +20,15 @@ export default function App() {
   const [logsOpen, setLogsOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [view, setView] = useState('console')
+  // A "Jump to" pick made on another view: the group to scroll to once the console is shown.
+  const [pendingScroll, setPendingScroll] = useState(null)
+
+  useEffect(() => {
+    if (view !== 'console' || !pendingScroll) return
+    const el = document.querySelector(`[data-group="${pendingScroll}"]`)
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    setPendingScroll(null)
+  }, [view, pendingScroll])
 
   const groups = [
     {
@@ -29,18 +39,19 @@ export default function App() {
         { id: 'containers', label: 'Containers', icon: 'panel-left' },
       ],
     },
-    // Scroll-anchor jumps only make sense on the console view.
-    ...(view === 'console' ? [{
-      label: 'Jump to',
-      items: FLEET_GROUPS.map(g => ({
-        id: `grp-${g.id}`, label: g.label, icon: 'chevron-left',
-      })),
-    }] : []),
+    // Shown on every view ([103] Side-bar menu not displaying new categories categories). Off the console, the pick opens the console first.
+    jumpGroups(FLEET_GROUPS),
   ]
 
   function onSelect(id) {
     if (id.startsWith('grp-')) {
-      const el = document.querySelector(`[data-group="${id.slice(4)}"]`)
+      const key = id.slice(4)
+      if (view !== 'console') {
+        setPendingScroll(key)
+        setView('console')
+        return
+      }
+      const el = document.querySelector(`[data-group="${key}"]`)
       el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       return
     }
