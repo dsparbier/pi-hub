@@ -55,9 +55,15 @@
       "stage": "plan",
       "run": 1,
       "started_at": "2026-12-15T04:18:17Z",
-      "finished_at": null,
-      "result": "running",
-      "device": "ubuntu-wsl"
+      "finished_at": "2026-12-15T04:18:46Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "plan-v1.md"
+      ],
+      "inputs": [
+        "scope-v2.md"
+      ]
     }
   ],
   "devhub": {
@@ -123,7 +129,32 @@
       "event": "stage-started",
       "stage": "plan",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:18:46Z",
+      "event": "stub-recorded",
+      "stage": "plan",
+      "note": "STUB-1 proposed: Pi-Hub log ingest: WebSocket, first-frame token, frame format ([544])",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:18:46Z",
+      "event": "stage-finished",
+      "stage": "plan",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T04:18:17Z"
+  "updated_at": "2026-12-15T04:18:46Z",
+  "stubs": [
+    {
+      "id": "STUB-1",
+      "dependency": "Pi-Hub log ingest: WebSocket, first-frame token, frame format ([544])",
+      "contract": "DEV-Hub description of [544] and DR-0056 (provider's documented interface)",
+      "reason": "[544] is not built; no endpoint exists to connect to",
+      "status": "proposed",
+      "debt_ref": null,
+      "enabling_ref": null
+    }
+  ]
 }
