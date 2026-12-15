@@ -1,0 +1,48 @@
+item: feature-145
+ref: '[145] Backg ground monitoring for real monitoring'
+questions:
+- id: Q1
+  stage: scope
+  asked: '2026-12-15T04:46:53Z'
+  question: 'What does ''real monitoring'' mean for [145] Backg ground monitoring for real monitoring: server-side
+    probes or a fuller browser check?'
+  why: The item has no description. Today a service's health is probed from the browser only when the user asks
+    (src/hooks/useHealthCheck.js), so nothing is monitored when no tab is open. Confirm this reading before the
+    scope is fixed.
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: Server-side background probes in pi-hub-agent, stored in SQL-Hub, read by the UI
+    impact: Monitoring runs with no browser open, keeps history, and needs the agent to probe the services. The
+      bigger change.
+    recommended: true
+  - key: b
+    label: Keep client-side probes and add a fuller on-demand check
+    impact: Small change in the browser. Still no monitoring when the tab is closed.
+  - key: c
+    label: Other
+    impact: Say what you mean.
+  status: open
+  answer: null
+  artefact: scope-v1.md#problem-or-goal
+- id: Q2
+  stage: scope
+  asked: '2026-12-15T04:46:53Z'
+  question: How does the agent learn which services to probe?
+  why: The service list lives in the browser (src/config/services.js). The agent cannot read it, so it needs a list
+    of its own or one pushed to it.
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: A list in the agent config, kept in step with services.js by a shared file or an env value
+    impact: The agent works with no browser open. The list has to be kept in step by hand, or by generating it from
+      services.js.
+    recommended: true
+  - key: b
+    label: The UI pushes the list to the agent whenever it loads
+    impact: Simple, but nothing is probed until someone opens the page, which defeats the point.
+  status: open
+  answer: null
+  artefact: scope-v1.md#dependencies
