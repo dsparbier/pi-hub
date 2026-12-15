@@ -1,12 +1,21 @@
 # Pi-Hub Project Tracker
 
 ## Current Version
-UI (`package.json`): 1.8.3 (`ui-v1.8.3`). Agent (`agent/__init__.py`): 0.4.0 (`api-v0.4.0`).
+UI (`package.json`): 1.8.3 (`ui-v1.8.3`). Agent (`agent/__init__.py`): 0.5.0 (`api-v0.5.0`, tag pending this release).
 
 ## Overview
 Pi-Hub is a self-hosted front-end portal for a Raspberry Pi device (React 18 + Vite 5, CSS Modules, no UI library), served via a Docker multi-stage build (Nginx). As of 1.6.0 the compose project also runs a small FastAPI sidecar, `pi-hub-agent` (`agent/`), for native host metrics + a read-only container view — see [AGENT.md](./AGENT.md). See [UI_MANIFEST.md](./UI_MANIFEST.md) for the full design spec.
 
 ## Session Log
+
+### 2026-12-15 — [552] Pi-Hub's own services stream their logs to the Pi-Hub log ingest: agent 0.5.0
+- Feature [552] Pi-Hub's own services stream their logs to the Pi-Hub log ingest. Scope v2, plan v1, build v1 and verify v1 in `_dev/feature-552/`.
+- `pi-hub-agent` now sends its WARNING-and-above records to the Pi-Hub log ingest (DR-0053), not to DEV-Hub. The token goes in the first frame, never in the URL (DR-0056). Every record carries `source: "pi-hub-agent"`.
+- The ingest and token come from `PI_HUB_LOG_URL` and `PI_HUB_LOG_TOKEN`, set by hand per host. Streaming is off by default. The token is never stored in the DB, returned by the API, or shown by the container inspect route (which now blanks secret-named env values).
+- Settings API takes `enabled` and `level` only; token and URL fields are 422. The level must be a real level name.
+- The ingest is [544] Pi-Hub log ingest: WebSocket endpoint for fleet log streams, not yet built. Until it is live, leave streaming disabled.
+- Version line: agent 0.4.0 → 0.5.0. Agent gate: 97 passed, 1 skipped (live-ingest test).
+- Known gaps: no direct test for the config env read, or for a live restart on setting change; delivery is best effort (no retry queue). Recorded in `_dev/feature-552/verify-v1.md`.
 
 ### 2026-12-14 — [928] Console holds the keys server-side (Mode A): UI 1.8.3 / agent 0.3.4
 - Bug [928] Pi-Hub console ships default agent keys in the browser bundle, scope v2 / plan v1 / build v1 / verify v1 in `_dev/bug-928/`.

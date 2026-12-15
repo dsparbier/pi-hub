@@ -72,6 +72,11 @@ services:
       - SQL_HUB_URL=${SQL_HUB_URL:-http://host.docker.internal:1234}
       - SQL_HUB_API_KEY=${SQL_HUB_API_KEY:?set in .env}
       - SQL_HUB_DB_NAME=${SQL_HUB_DB_NAME:-pi-hub-agent.db}
+      # Central log streaming to the Pi-Hub ingest (feature-552). Streaming stays off unless
+      # both are set. The token is set by hand in this host's .env and is never committed.
+      - PI_HUB_LOG_URL=${PI_HUB_LOG_URL:-}
+      - PI_HUB_LOG_TOKEN=${PI_HUB_LOG_TOKEN:-}
+      - PI_HUB_LOG_STREAMING_ENABLED=${PI_HUB_LOG_STREAMING_ENABLED:-false}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       # Host rootfs, read-only. Plain bind (no rslave) for portability — some

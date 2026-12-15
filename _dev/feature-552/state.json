@@ -10,7 +10,7 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "build",
+  "stage": "verify",
   "status": "running",
   "waiting_on": null,
   "gates": {
@@ -54,6 +54,14 @@
       "based_on": [
         "plan-v1.md"
       ]
+    },
+    "verify": {
+      "file": "verify-v1.md",
+      "version": 1,
+      "status": "final",
+      "based_on": [
+        "build-v1.md"
+      ]
     }
   },
   "stages": [
@@ -92,19 +100,31 @@
       "outputs": [
         "build-v1.md"
       ]
+    },
+    {
+      "stage": "verify",
+      "run": 1,
+      "started_at": "2026-12-15T04:29:26Z",
+      "finished_at": "2026-12-15T04:32:36Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "verify-v1.md"
+      ]
     }
   ],
   "devhub": {
-    "lifecycle_stage": "developing",
+    "lifecycle_stage": "testing",
     "status": "in-progress",
     "release_id": null,
     "deployment_ids": [],
     "filed_items": [],
-    "last_synced": "2026-12-15T04:24:55Z"
+    "last_synced": "2026-12-15T04:29:27Z"
   },
   "code": {
     "branch": "main",
-    "base_commit": "8bdc9c1"
+    "base_commit": "8bdc9c1",
+    "test_report": "agent/test-reports/pytest-0.5.0.txt"
   },
   "lock": {
     "device": "ubuntu-wsl",
@@ -226,9 +246,29 @@
       "stage": "build",
       "note": "pass",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:29:26Z",
+      "event": "stage-started",
+      "stage": "verify",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:29:27Z",
+      "event": "devhub-moved",
+      "stage": "verify",
+      "note": "lifecycle -> testing",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:32:36Z",
+      "event": "stage-finished",
+      "stage": "verify",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T04:29:19Z",
+  "updated_at": "2026-12-15T04:32:36Z",
   "stubs": [
     {
       "id": "STUB-1",

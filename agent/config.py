@@ -75,6 +75,12 @@ class Config:
     stats_stream_interval_s: float = float(os.environ.get("STATS_STREAM_INTERVAL_S", "2"))
     container_stats_concurrency: int = _int("CONTAINER_STATS_CONCURRENCY", 4)
 
+    # --- central log streaming (feature-552) ---------------------------
+    # Pi-Hub log ingest (DR-0053). The token is set per host in .env and is never stored in
+    # the DB, put in a URL, or returned by the API. Streaming stays off unless both are set.
+    pi_hub_log_url: str = os.environ.get("PI_HUB_LOG_URL", "")
+    pi_hub_log_token: str = os.environ.get("PI_HUB_LOG_TOKEN", "")
+
     @property
     def audit_max_rows(self) -> int:
         return 5000

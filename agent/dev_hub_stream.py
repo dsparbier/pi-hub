@@ -1,20 +1,16 @@
 """
-DEV-Hub Central Logs streaming for pi-hub-agent's own operational logs —
-FLEET-LOGGING-STANDARD.md §3. This is deliberately narrow, per that doc's
-§5 decision for pi-hub: the agent's *own* logging is console-only
-(`logging.basicConfig` in app.py, captured by `docker logs`) and stays that
-way — pi-hub-agent is a low-volume sidecar; a dedicated file/rotation/
-retention/viewer stack (§2 + §4's 3-sub-item UX) would be more machinery
-than the log volume justifies, and pi-hub's own React frontend already ships
-a more valuable, broader capability for the *fleet's* logs
-(LogViewer.jsx/LogStream.jsx, streaming host + every container's logs — a
-superset of "one app's own file," not a competing mechanism). What IS worth
-the small extra cost: mirroring the agent's own WARNING+ lines into DEV-Hub's
-Central Logs, same as every other app, so an agent-side problem is visible
-in one place instead of requiring `docker logs pi-hub-agent` specifically.
+Central log streaming for pi-hub-agent's own WARNING-and-above records (feature-552).
 
-Uses aiohttp (already a pinned dependency here, via sql_hub_client.py) rather
-than httpx, to avoid adding a second HTTP client library for one small module.
+The records go to the Pi-Hub log ingest (DR-0053), not DEV-Hub. The ingest takes the log-source
+token in the FIRST frame only (DR-0056); the token is never put in the URL. Every record carries
+`source: "pi-hub-agent"` so Pi-Hub triage ([550] Pi-Hub triage: file candidate log errors as DEV-Hub bugs) can leave Pi-Hub's own records out.
+
+Configuration (see config.py): PI_HUB_LOG_URL (ws:// or wss://) and PI_HUB_LOG_TOKEN. Streaming
+runs only when enabled AND both are set. A rejected token stops the stream; it is not retried
+with the same token.
+
+Records are mirrored from logging at the configured level, as before. The agent's own console
+logging (`docker logs`) is unchanged.
 """
 import asyncio
 import json
@@ -22,24 +18,25 @@ import logging
 import queue
 from datetime import datetime, timezone
 
-import aiohttp
 import websockets
 from websockets.exceptions import ConnectionClosed, InvalidStatus
 
 from . import dev_hub_settings
+from .config import cfg
 
 logger = logging.getLogger("agent.dev_hub_stream")
 
 _SOURCE_NAME = "pi-hub-agent"
 _QUEUE_MAXSIZE = 500  # this agent logs far less than the FastAPI apps
 _RECONNECT_SECONDS = 5
+_QUEUE_WAIT_S = 0.5  # bounded queue wait; stop() waits this long so an orphaned worker cannot take a record
+_REJECTED_CLOSE_CODES = (1008, 4401)
 
 _queue: "queue.Queue[dict]" = queue.Queue(maxsize=_QUEUE_MAXSIZE)
 _task: "asyncio.Task | None" = None
 _handler: "DevHubStreamHandler | None" = None
 _connected = False
 _last_error: "str | None" = None
-_token: str = ""
 
 
 class DevHubStreamHandler(logging.Handler):
@@ -50,6 +47,7 @@ class DevHubStreamHandler(logging.Handler):
                 "message": record.getMessage()[:10_000],
                 "logger": record.name,
                 "timestamp": datetime.fromtimestamp(record.created, tz=timezone.utc).isoformat(),
+                "source": _SOURCE_NAME,
             }
         except Exception:
             return
@@ -63,106 +61,93 @@ class DevHubStreamHandler(logging.Handler):
                 pass
 
 
-async def _dev_hub_url() -> str:
-    return (await dev_hub_settings.get_all())["dev_hub_url"].rstrip("/")
+def ingest_url() -> str:
+    return (cfg.pi_hub_log_url or "").strip().rstrip("/")
 
 
-async def _dev_hub_api_key() -> str:
-    return (await dev_hub_settings.get_all())["dev_hub_api_key"] or ""
+def missing_reason() -> "str | None":
+    """Why streaming cannot run, or None when it is configured."""
+    if not ingest_url():
+        return "PI_HUB_LOG_URL not set"
+    if not cfg.pi_hub_log_token:
+        return "PI_HUB_LOG_TOKEN not set"
+    return None
 
 
-async def _headers() -> dict:
-    return {"X-API-Key": await _dev_hub_api_key(), "Content-Type": "application/json"}
-
-
-def _ws_url(http_url: str) -> str:
-    return http_url.replace("https://", "wss://", 1).replace("http://", "ws://", 1).rstrip("/")
-
-
-async def _get_or_create_token() -> str:
-    global _token
-    if _token:
-        return _token
-
-    base_url = await _dev_hub_url()
-    headers = await _headers()
-    async with aiohttp.ClientSession() as session:
-        async with session.get(f"{base_url}/api/log-sources", headers=headers, timeout=10) as resp:
-            resp.raise_for_status()
-            sources = await resp.json()
-        existing = next((s for s in sources if s.get("name") == _SOURCE_NAME), None)
-
-        if existing:
-            async with session.post(
-                f"{base_url}/api/log-sources/{existing['id']}/rotate-token", headers=headers, timeout=10
-            ) as resp:
-                resp.raise_for_status()
-                data = await resp.json()
-        else:
-            async with session.post(
-                f"{base_url}/api/log-sources",
-                headers=headers,
-                json={"name": _SOURCE_NAME, "description": "pi-hub-agent centralized log stream"},
-                timeout=10,
-            ) as resp:
-                resp.raise_for_status()
-                data = await resp.json()
-        _token = data["token"]
-
-    return _token
-
-
-def _invalidate_token() -> None:
-    global _token
-    _token = ""
+async def _next_entry() -> dict:
+    """Wait for the next queued record. The wait is bounded, so a cancelled stream's worker
+    thread exits within half a second instead of blocking forever."""
+    while True:
+        try:
+            return await asyncio.to_thread(_queue.get, True, _QUEUE_WAIT_S)
+        except queue.Empty:
+            continue
 
 
 async def _stream_loop() -> None:
     global _connected, _last_error
+    url = ingest_url()
+    token = cfg.pi_hub_log_token
     while True:
         try:
-            token = await _get_or_create_token()
-            current_url = await _dev_hub_url()
-            url = f"{_ws_url(current_url)}/ws/logs?token={token}"
             async with websockets.connect(url, open_timeout=10, ping_interval=20) as ws:
+                # The token goes in the first frame, and nothing else is sent before it (DR-0056).
+                await ws.send(json.dumps({"token": token}))
                 _connected = True
                 _last_error = None
-                logger.info("[DEV-HUB-STREAM] connected to %s", current_url)
+                logger.info("[PI-HUB-LOG] connected to the Pi-Hub log ingest")
+                getter = closer = None
                 try:
                     while True:
-                        entry = await asyncio.to_thread(_queue.get)
-                        await ws.send(json.dumps(entry))
+                        # Wait for either the next record or the ingest closing the socket. A
+                        # rejected token is seen at once, not on the next record.
+                        getter = asyncio.ensure_future(_next_entry())
+                        closer = asyncio.ensure_future(ws.wait_closed())
+                        done, _ = await asyncio.wait({getter, closer}, return_when=asyncio.FIRST_COMPLETED)
+                        if closer in done:
+                            break
+                        closer.cancel()
+                        await ws.send(json.dumps(getter.result()))
                 finally:
+                    # asyncio.wait does not cancel what it waits on, so cancel both here, or a
+                    # leftover getter would take the next record.
+                    for t in (getter, closer):
+                        if t is not None and not t.done():
+                            t.cancel()
                     _connected = False
+            code = ws.close_code
+            if code in _REJECTED_CLOSE_CODES:
+                _last_error = f"token rejected by the Pi-Hub ingest (close {code}); streaming stopped"
+                logger.warning("[PI-HUB-LOG] %s", _last_error)
+                return  # do not retry with the same token
+            _last_error = f"connection closed (code {code})"
+            logger.info("[PI-HUB-LOG] connection closed (code=%s), reconnecting", code)
+            await asyncio.sleep(_RECONNECT_SECONDS)
         except asyncio.CancelledError:
             _connected = False
             raise
         except ConnectionClosed as e:
             _connected = False
-            if e.code == 1008:
-                logger.warning("[DEV-HUB-STREAM] token rejected — re-provisioning on next attempt")
-                _last_error = "token rejected — re-provisioning"
-                _invalidate_token()
-            else:
-                logger.info("[DEV-HUB-STREAM] connection closed (code=%s), reconnecting", e.code)
-                _last_error = f"connection closed (code {e.code})"
+            if e.code in _REJECTED_CLOSE_CODES:
+                _last_error = f"token rejected by the Pi-Hub ingest (close {e.code}); streaming stopped"
+                logger.warning("[PI-HUB-LOG] %s", _last_error)
+                return
+            _last_error = f"connection closed (code {e.code})"
+            logger.info("[PI-HUB-LOG] connection closed (code=%s), reconnecting", e.code)
             await asyncio.sleep(_RECONNECT_SECONDS)
         except InvalidStatus as e:
             _connected = False
             status_code = e.response.status_code
             if status_code in (401, 403):
-                logger.warning(
-                    "[DEV-HUB-STREAM] token rejected (HTTP %s) — re-provisioning on next attempt", status_code
-                )
-                _last_error = f"token rejected (HTTP {status_code}) — re-provisioning"
-                _invalidate_token()
-            else:
-                logger.warning("[DEV-HUB-STREAM] handshake rejected (HTTP %s), retrying in %ss", status_code, _RECONNECT_SECONDS)
-                _last_error = f"HTTP {status_code} from DEV-Hub"
+                _last_error = f"token rejected (HTTP {status_code}); streaming stopped"
+                logger.warning("[PI-HUB-LOG] %s", _last_error)
+                return  # do not retry with the same token
+            _last_error = f"HTTP {status_code} from the Pi-Hub ingest"
+            logger.warning("[PI-HUB-LOG] handshake rejected (HTTP %s), retrying in %ss", status_code, _RECONNECT_SECONDS)
             await asyncio.sleep(_RECONNECT_SECONDS)
         except Exception as e:
             _connected = False
-            logger.warning("[DEV-HUB-STREAM] connect failed, retrying in %ss: %s", _RECONNECT_SECONDS, e)
+            logger.warning("[PI-HUB-LOG] connect failed, retrying in %ss: %s", _RECONNECT_SECONDS, e)
             _last_error = f"{type(e).__name__}: {e}"[:200]
             await asyncio.sleep(_RECONNECT_SECONDS)
 
@@ -173,18 +158,28 @@ def is_running() -> bool:
 
 async def status() -> dict:
     live = await dev_hub_settings.get_all()
+    reason = None
+    if live["enabled"]:
+        reason = missing_reason() or _last_error
     return {
         "connected": _connected,
         "last_error": _last_error,
         "enabled": bool(live["enabled"]),
         "level": live["level"] or "WARNING",
-        "dev_hub_url": live["dev_hub_url"],
+        "ingest_url": ingest_url(),
+        "token_set": bool(cfg.pi_hub_log_token),  # the token itself is never returned
+        "reason": reason,
     }
 
 
 async def start() -> None:
-    global _task, _handler
+    global _task, _handler, _last_error
     if is_running():
+        return
+    why = missing_reason()
+    if why:
+        _last_error = why
+        logger.info("[PI-HUB-LOG] not started: %s", why)
         return
     root = logging.getLogger()
     if _handler is None:
@@ -194,7 +189,7 @@ async def start() -> None:
     if _handler not in root.handlers:
         root.addHandler(_handler)
     _task = asyncio.create_task(_stream_loop())
-    logger.info("[DEV-HUB-STREAM] started (level=%s)", level_name)
+    logger.info("[PI-HUB-LOG] started (level=%s)", level_name)
 
 
 async def stop() -> None:
@@ -211,16 +206,18 @@ async def stop() -> None:
             await _task
         except asyncio.CancelledError:
             pass
+        # The cancelled worker thread exits within _QUEUE_WAIT_S. Wait for it, so the next stream
+        # does not lose its first record to a thread that is still waiting on the queue.
+        await asyncio.sleep(_QUEUE_WAIT_S + 0.1)
     _task = None
     _connected = False
     _last_error = None
 
 
 async def apply_live_settings() -> None:
-    """Re-sync running state with the current dev_hub_settings — call after any
-    PUT to /dev-hub-stream/settings. Always stops first so a running stream
-    picks up a changed URL/key/level immediately instead of waiting for its
-    next natural reconnect."""
+    """Re-sync running state with the current settings. Call after any PUT to
+    /dev-hub-stream/settings. Always stops first, so a running stream picks up a changed level
+    immediately."""
     enabled = bool((await dev_hub_settings.get_all())["enabled"])
     await stop()
     if enabled:

@@ -68,6 +68,26 @@ async def list_containers(
     return {"containers": out, "count": len(out)}
 
 
+_SECRET_ENV_MARKERS = ("KEY", "TOKEN", "SECRET", "PASSWORD", "PASS")
+
+
+def redact_container_env(data: dict) -> dict:
+    """Blank the value of any environment variable whose name looks like a secret, so a read-key
+    holder cannot read it from an inspect response (feature-552: PI_HUB_LOG_TOKEN is never returned
+    by the API). The name stays, so the variable is still visible as set."""
+    cfg_block = data.get("Config")
+    if not isinstance(cfg_block, dict) or not isinstance(cfg_block.get("Env"), list):
+        return data
+    env = []
+    for item in cfg_block["Env"]:
+        if isinstance(item, str) and "=" in item:
+            name, _, _value = item.partition("=")
+            if any(m in name.upper() for m in _SECRET_ENV_MARKERS):
+                item = f"{name}=***redacted***"
+        env.append(item)
+    return {**data, "Config": {**cfg_block, "Env": env}}
+
+
 @router.get("/containers/{cid}", dependencies=[Depends(require_read)])
 async def inspect_container(cid: str, docker: DockerClient = Depends(get_docker)):
     try:
@@ -80,6 +100,7 @@ async def inspect_container(cid: str, docker: DockerClient = Depends(get_docker)
     from .recreate import analyse
 
     info = analyse(data)
+    data = redact_container_env(data)
     return {
         **data,
         "compose_managed": bool(info["compose_project"]),

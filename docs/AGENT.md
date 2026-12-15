@@ -52,6 +52,26 @@ the audit log as a value.
 - **WebSocket:** a managed key works as the `X-API-Key` header or in the first frame, the
   same as an environment key. A rate-limited socket closes with 4429; any other refusal, 4401.
 
+## Central log streaming (api 0.5.0, feature-552)
+
+pi-hub-agent mirrors its own WARNING-and-above log records to the Pi-Hub log ingest. The ingest is the fleet's central log receiver (DR-0053), built as [544] Pi-Hub log ingest: WebSocket endpoint for fleet log streams. DEV-Hub is no longer the receiver.
+
+- **Target and token.** `PI_HUB_LOG_URL` is the ingest's `ws://` or `wss://` URL. `PI_HUB_LOG_TOKEN` is the log-source token. Both come from the environment, set by hand in each host's `.env`. Neither is stored in the database, returned by the API, or written to a log.
+- **First frame only.** The agent sends `{"token": "..."}` as the first frame, and sends nothing before it. The token is never in the URL (DR-0056).
+- **Source tag.** Every record carries `"source": "pi-hub-agent"`, so Pi-Hub triage ([550] Pi-Hub triage: file candidate log errors as DEV-Hub bugs) can leave Pi-Hub's own records out and never file bugs about itself.
+- **Off by default.** Streaming runs only when enabled (`PI_HUB_LOG_STREAMING_ENABLED`, or `PUT /dev-hub-stream/settings` with `enabled`) and both variables are set. `GET /dev-hub-stream/status` reports the reason when it cannot run (for example `PI_HUB_LOG_TOKEN not set`) and `token_set`, never the token.
+- **Rejected token.** A close with code 1008 or 4401, or a 401 or 403 at handshake, stops the stream and sets `last_error`. The agent does not retry with the same token. Fix the `.env` and restart the agent.
+- **Settings API.** `PUT /dev-hub-stream/settings` takes `enabled` and `level` only. Any other field, including a token or URL, is refused with 422.
+- **Status of the ingest.** The ingest is [544] Pi-Hub log ingest: WebSocket endpoint for fleet log streams. Until it is live, enabling streaming sends records to nothing useful. Keep it disabled on hosts where [544] is not yet deployed.
+
+Records are sent as JSON objects with `level`, `message` (truncated to 10 000 characters), `logger`, `timestamp` and `source`. The agent's own console logging (`docker logs`) is unchanged.
+
+Delivery is best effort. A record in flight when the connection drops can be lost. The agent keeps no retry queue.
+
+**Secrets in inspect output.** `GET /containers/{id}` blanks the value of any environment variable whose name contains KEY, TOKEN, SECRET or PASS (for example `PI_HUB_LOG_TOKEN`). The name stays visible.
+
+Tests: `agent/tests/test_dev_hub_stream.py` uses a fake ingest. The live-ingest test is marked `integration` and runs only when `PI_HUB_LOG_URL` and `PI_HUB_LOG_TOKEN` are set.
+
 ## The two bind mounts (the one deviation from "HTTP-over-published-port only")
 
 The fleet rule is *no cross-project Docker networks* and *cross-service calls over
