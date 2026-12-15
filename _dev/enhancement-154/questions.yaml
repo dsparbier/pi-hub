@@ -1,0 +1,63 @@
+item: enhancement-154
+ref: '[154] No automated tests, lint config, or CI'
+questions:
+- id: Q1
+  stage: scope
+  asked: '2026-12-15T10:40:48Z'
+  question: '[154] Tests: is the ''no automated tests'' finding closed, since the repo has nine test files run by
+    npm test?'
+  why: package.json:9 runs node --test tests/*.test.mjs, and tests/ holds nine files (for example error-boundary.test.mjs,
+    no-dead-dashboard.test.mjs, sidebar-jump.test.mjs). The item's claim of zero tests is out of date. The gap left
+    is coverage of the drag-and-drop, persistence and health-polling logic that the item names.
+  blocks:
+  - close
+  options:
+  - key: a
+    label: Close the tests part as done (the suite exists); track any missing coverage as its own item
+    impact: No change now. Coverage gaps are filed separately.
+    recommended: true
+  - key: b
+    label: Keep the tests part open and add tests for drag-and-drop, persistence and health polling
+    impact: New test files for those areas. Needs a plan.
+  status: open
+  answer: null
+  artefact: scope-v1.md#problem-or-goal
+- id: Q2
+  stage: scope
+  asked: '2026-12-15T10:40:48Z'
+  question: '[154] Lint: add an ESLint config to the pi-hub repo?'
+  why: There is no ESLint or Prettier config in the repo (checked at the root). The item asks for lint config. Adding
+    one means new dev dependencies (eslint, the React plugin) and a config file, which is a dependency change and
+    needs a plan.
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: Add ESLint with the React hooks rules, run from npm run lint
+    impact: New dev dependencies and a config. The build and tests are unchanged.
+    recommended: true
+  - key: b
+    label: No linter for now; keep the existing check:keys script as the only static check
+    impact: No change. Regression classes such as the duplicate-ID bug are not caught by lint.
+  status: open
+  answer: null
+  artefact: scope-v1.md#in-scope
+- id: Q3
+  stage: scope
+  asked: '2026-12-15T10:40:48Z'
+  question: '[154] CI: add a GitHub Actions workflow that runs npm test and npm run build on each push?'
+  why: There is no .github directory in the repo, so no CI runs on push. The fleet release gate runs at commit time
+    on the developer machine, not on GitHub. A workflow would run the same two commands on every push to main.
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: 'Add a GitHub Actions workflow: npm ci, npm test, npm run build'
+    impact: One workflow file. Runs on GitHub, not on the Pi. Needs Actions enabled on the repo.
+    recommended: true
+  - key: b
+    label: No CI for now; the commit-time gate is the release check
+    impact: No change.
+  status: open
+  answer: null
+  artefact: scope-v1.md#in-scope
