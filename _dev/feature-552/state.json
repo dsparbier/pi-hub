@@ -1,0 +1,91 @@
+{
+  "$schema": "https://fleet.local/schemas/dev-cycle/state.schema.json",
+  "schema_version": "1.0",
+  "item": {
+    "kind": "feature",
+    "id": 552,
+    "ref": "[552] Pi-Hub's own services stream their logs to the Pi-Hub log ingest",
+    "project": "pi-hub",
+    "devhub_project_id": 24
+  },
+  "mode": "cycle",
+  "path": "full",
+  "stage": "scope",
+  "status": "waiting-on-user",
+  "waiting_on": {
+    "type": "answers",
+    "question_ids": [
+      "Q1",
+      "Q2",
+      "Q3"
+    ],
+    "gate": null,
+    "reason": "scope questions",
+    "since": "2026-12-15T04:08:54Z"
+  },
+  "gates": {
+    "plan_approval": {
+      "status": "not-reached"
+    },
+    "deploy_approval": {
+      "status": "not-reached"
+    }
+  },
+  "artefacts": {
+    "scope": {
+      "file": "scope-v1.md",
+      "version": 1,
+      "status": "draft",
+      "based_on": []
+    }
+  },
+  "stages": [
+    {
+      "stage": "scope",
+      "run": 1,
+      "started_at": "2026-12-15T04:07:55Z",
+      "finished_at": "2026-12-15T04:08:54Z",
+      "result": "paused",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "devhub": {
+    "lifecycle_stage": "intake",
+    "status": "running",
+    "release_id": null,
+    "deployment_ids": [],
+    "filed_items": [],
+    "last_synced": "2026-12-15T04:07:51Z"
+  },
+  "code": {
+    "branch": "main"
+  },
+  "lock": {
+    "device": "ubuntu-wsl",
+    "agent": "claude-code",
+    "since": "2026-12-15T04:07:51Z",
+    "expires": "2026-12-15T08:07:51Z"
+  },
+  "history": [
+    {
+      "at": "2026-12-15T04:07:51Z",
+      "event": "initialised",
+      "note": "full path, cycle",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:07:55Z",
+      "event": "stage-started",
+      "stage": "scope",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T04:08:54Z",
+      "event": "paused",
+      "stage": "scope",
+      "note": "scope questions",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "updated_at": "2026-12-15T04:08:54Z"
+}

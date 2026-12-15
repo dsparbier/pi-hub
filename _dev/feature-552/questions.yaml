@@ -1,0 +1,65 @@
+item: feature-552
+ref: '[552] Pi-Hub''s own services stream their logs to the Pi-Hub log ingest'
+questions:
+- id: Q1
+  stage: scope
+  asked: '2026-12-15T04:08:49Z'
+  question: Build the agent side now, or wait until the Pi-Hub log ingest [544] is live?
+  why: '[544] is planned. Its store and endpoint are not built, so the agent cannot deliver records end to end yet.
+    [550] (triage exclusion) and [546] (log store) are also planned.'
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: Build now, streaming off until [544] is live
+    impact: Client, settings and tests land first, against a fake ingest. The real end-to-end test is skipped until
+      [544] ships. Nothing is sent before that, because streaming is off by default.
+    recommended: true
+  - key: b
+    label: Hold [552] until [544] ships
+    impact: No code change now. The DEV-Hub receiver stays the agent target in the meantime, which DR-0053 retires.
+  - key: c
+    label: Other
+    impact: Say what you want.
+  status: open
+  answer: null
+  artefact: scope-v1.md#dependencies
+- id: Q2
+  stage: scope
+  asked: '2026-12-15T04:08:50Z'
+  question: Should the browser console stream its logs in this item?
+  why: The console is a browser app. A browser cannot hold the ingest token (Mode A, bug-928), so it would need
+    a relay through pi-hub-agent or nginx. That is new design and a new route.
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: Agent only in this item; console logs in a follow-up item
+    impact: Smaller scope. The console keeps its in-app LoggerContext only. The follow-up is filed in DEV-Hub when
+      you agree.
+    recommended: true
+  - key: b
+    label: Include the console via a relay through pi-hub-agent
+    impact: Adds a relay route, a browser-to-agent log path and tests. Larger and it touches the Mode A design.
+  status: open
+  answer: null
+  artefact: scope-v1.md#in-scope
+- id: Q3
+  stage: scope
+  asked: '2026-12-15T04:08:50Z'
+  question: Where does pi-hub-agent get its Pi-Hub ingest token?
+  why: The first frame needs a log-source token. Today the agent gets one from DEV-Hub's /api/log-sources, and that
+    receiver is being retired. The token must not be in a URL or in the DB.
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: Environment variable in the pi-hub .env (PI_HUB_LOG_TOKEN), set by hand on each host
+    impact: Same pattern as the other keys in .env. Simple. Rotation is a manual .env edit and a restart.
+    recommended: true
+  - key: b
+    label: Agent asks the Pi-Hub ingest for a token at start, using an admin key
+    impact: Self-provisioning, but it needs an admin credential and a token endpoint that [544] does not yet describe.
+  status: open
+  answer: null
+  artefact: scope-v1.md#dependencies
