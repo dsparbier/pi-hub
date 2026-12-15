@@ -1,0 +1,90 @@
+{
+  "$schema": "https://fleet.local/schemas/dev-cycle/state.schema.json",
+  "schema_version": "1.0",
+  "item": {
+    "kind": "enhancement",
+    "id": 424,
+    "ref": "[424] Decide pi-hub logging menu model: exception or page conversion",
+    "project": "pi-hub",
+    "devhub_project_id": 24
+  },
+  "mode": "cycle",
+  "path": "full",
+  "stage": "scope",
+  "status": "waiting-on-user",
+  "waiting_on": {
+    "type": "answers",
+    "question_ids": [
+      "Q1",
+      "Q2"
+    ],
+    "gate": null,
+    "reason": "scope questions",
+    "since": "2026-12-15T10:33:24Z"
+  },
+  "gates": {
+    "plan_approval": {
+      "status": "not-reached"
+    },
+    "deploy_approval": {
+      "status": "not-reached"
+    }
+  },
+  "artefacts": {
+    "scope": {
+      "file": "scope-v1.md",
+      "version": 1,
+      "status": "awaiting-approval",
+      "based_on": []
+    }
+  },
+  "stages": [
+    {
+      "stage": "scope",
+      "run": 1,
+      "started_at": "2026-12-15T10:32:48Z",
+      "finished_at": "2026-12-15T10:33:24Z",
+      "result": "paused",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "devhub": {
+    "lifecycle_stage": "proposed",
+    "status": "in-progress",
+    "release_id": null,
+    "deployment_ids": [],
+    "filed_items": [],
+    "last_synced": "2026-12-15T10:32:48Z"
+  },
+  "code": {
+    "branch": "main"
+  },
+  "lock": {
+    "device": "ubuntu-wsl",
+    "agent": "claude-code",
+    "since": "2026-12-15T10:32:47Z",
+    "expires": "2026-12-15T14:32:47Z"
+  },
+  "history": [
+    {
+      "at": "2026-12-15T10:32:47Z",
+      "event": "initialised",
+      "note": "full path, cycle",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:32:48Z",
+      "event": "stage-started",
+      "stage": "scope",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:33:24Z",
+      "event": "paused",
+      "stage": "scope",
+      "note": "scope questions",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "updated_at": "2026-12-15T10:33:24Z"
+}

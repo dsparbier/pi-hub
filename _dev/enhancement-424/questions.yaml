@@ -1,0 +1,46 @@
+item: enhancement-424
+ref: '[424] Decide pi-hub logging menu model: exception or page conversion'
+questions:
+- id: Q1
+  stage: scope
+  asked: '2026-12-15T10:33:16Z'
+  question: '[424] Logs: close the item on the already-recorded decision D13 (keep the modal as a documented exception)?'
+  why: 'The fleet decision D13 (FLEET-UI-DECISIONS.md, 2026-10-18) chose option (a): keep the Logs modal and record
+    pi-hub as a documented exception. FLEET-LOGGING-STANDARD §5 records the same. The live console still opens the
+    modal from the footer Logs item (src/App.jsx:78, :87). Converting to a page (option b) would need the planned
+    log features [547] and [548] first.'
+  blocks:
+  - close
+  options:
+  - key: a
+    label: 'Confirm D13 (a): keep the modal, close [424] as resolved'
+    impact: No code change. Item closes as resolved, citing D13. A docs note is added (Q2).
+    recommended: true
+  - key: b
+    label: Convert Logs to a page (option b) now
+    impact: Large change. Needs [547] and [548] first, which are planned, not built. The item stays open until then.
+  - key: c
+    label: Keep [424] open for a later decision
+    impact: Item stays proposed. D13 stays as it is.
+  status: open
+  answer: null
+  artefact: scope-v1.md#problem-or-goal
+- id: Q2
+  stage: scope
+  asked: '2026-12-15T10:33:16Z'
+  question: Record the modal exception in docs/UI_MANIFEST.md?
+  why: UI_MANIFEST.md section 6.9 describes the LogViewer drawer but does not say that Logs is a documented exception
+    to the fleet three-sub-item layout. A note there keeps the manifest true for the next reader.
+  blocks:
+  - close
+  options:
+  - key: a
+    label: 'Yes: add a short exception note to section 6.9'
+    impact: One docs change in this repo. Needs the documented-commit rules (docs version control).
+    recommended: true
+  - key: b
+    label: 'No: leave the manifest as it is'
+    impact: No change. The exception lives only in the fleet decisions file.
+  status: open
+  answer: null
+  artefact: scope-v1.md#out-of-scope
