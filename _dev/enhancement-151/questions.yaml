@@ -1,0 +1,28 @@
+item: enhancement-151
+ref: '[151] No confirmation before destructive delete actions (services/groups)'
+questions:
+- id: Q1
+  stage: scope
+  asked: '2026-12-15T10:35:52Z'
+  question: '[151] Destructive delete actions: close as obsolete (the delete buttons are in dead code), or remove
+    the dead components?'
+  why: 'The item''s delete buttons are in src/components/ManageServices.jsx (onDelete, line 115) and src/components/EditLayout.jsx
+    (onDeleteGroup, line 138). Neither file is imported by the live app: src/App.jsx renders src/fleet/Shell.jsx
+    and FleetConsole, and only Sidebar.jsx, ManageServices.jsx and EditLayout.jsx reference each other. So the live
+    console has no service or group delete action, and the confirmation the item asks for would change no live behaviour.'
+  blocks:
+  - close
+  options:
+  - key: a
+    label: 'Close [151] as obsolete: the delete actions are not live'
+    impact: No code change. Item closes as obsolete, with the evidence in the close record.
+    recommended: true
+  - key: b
+    label: Close [151] and file a cleanup item to remove the dead components (ManageServices, EditLayout, Sidebar)
+    impact: No code change now. A cleanup item is filed in DEV-Hub for a later build.
+  - key: c
+    label: Keep [151] open until a live service or group delete exists
+    impact: Item stays proposed. Re-scope when the live console gains a delete action.
+  status: open
+  answer: null
+  artefact: scope-v1.md#problem-or-goal

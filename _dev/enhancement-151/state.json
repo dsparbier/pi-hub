@@ -1,0 +1,89 @@
+{
+  "$schema": "https://fleet.local/schemas/dev-cycle/state.schema.json",
+  "schema_version": "1.0",
+  "item": {
+    "kind": "enhancement",
+    "id": 151,
+    "ref": "[151] No confirmation before destructive delete actions (services/groups)",
+    "project": "pi-hub",
+    "devhub_project_id": 24
+  },
+  "mode": "cycle",
+  "path": "full",
+  "stage": "scope",
+  "status": "waiting-on-user",
+  "waiting_on": {
+    "type": "answers",
+    "question_ids": [
+      "Q1"
+    ],
+    "gate": null,
+    "reason": "scope question",
+    "since": "2026-12-15T10:35:58Z"
+  },
+  "gates": {
+    "plan_approval": {
+      "status": "not-reached"
+    },
+    "deploy_approval": {
+      "status": "not-reached"
+    }
+  },
+  "artefacts": {
+    "scope": {
+      "file": "scope-v1.md",
+      "version": 1,
+      "status": "awaiting-approval",
+      "based_on": []
+    }
+  },
+  "stages": [
+    {
+      "stage": "scope",
+      "run": 1,
+      "started_at": "2026-12-15T10:35:40Z",
+      "finished_at": "2026-12-15T10:35:58Z",
+      "result": "paused",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "devhub": {
+    "lifecycle_stage": "proposed",
+    "status": "in-progress",
+    "release_id": null,
+    "deployment_ids": [],
+    "filed_items": [],
+    "last_synced": "2026-12-15T10:35:40Z"
+  },
+  "code": {
+    "branch": "main"
+  },
+  "lock": {
+    "device": "ubuntu-wsl",
+    "agent": "claude-code",
+    "since": "2026-12-15T10:35:40Z",
+    "expires": "2026-12-15T14:35:40Z"
+  },
+  "history": [
+    {
+      "at": "2026-12-15T10:35:40Z",
+      "event": "initialised",
+      "note": "full path, cycle",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:35:40Z",
+      "event": "stage-started",
+      "stage": "scope",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:35:58Z",
+      "event": "paused",
+      "stage": "scope",
+      "note": "scope question",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "updated_at": "2026-12-15T10:35:58Z"
+}
