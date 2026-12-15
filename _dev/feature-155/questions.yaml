@@ -61,3 +61,28 @@ questions:
   artefact: verify-v1.md#stub-check
   action_note: dev-cycle stub check now counts only this item's markers (devcycle.py split_owned_markers); tests
     in ~/.claude/skills/dev-cycle/tests/test_stub_scope.py
+- id: Q3
+  stage: deploy
+  asked: '2026-12-15T07:05:25Z'
+  question: The Pi .env is missing SQL_HUB_URL and SQL_HUB_DB_NAME. Deploy anyway, or set them first?
+  why: 'deploy-pi-hub stopped at the secrets check: the names are in .env.example but not set in /opt/docker/pi-hub/.env
+    on the Pi. The agent falls back to a local SQLite file when SQL_HUB_URL is unset, so feature-145''s probe history
+    would not reach SQL-Hub. Also, a deploy of main pulls 34 commits, not just feature-155 (Pi at 48950de; main
+    at 980f1fa), including agent 0.4.0 to 0.6.0 and UI 1.9.x.'
+  blocks:
+  - deploy
+  options:
+  - key: a
+    label: Set the two keys on the Pi, then deploy
+    impact: Probe history goes to SQL-Hub as planned. Needs the SQL-Hub values from the central secrets file; the
+      Pi .env is changed, so this needs your go-ahead for the values.
+    recommended: true
+  - key: b
+    label: Deploy as is
+    impact: The two keys are treated as optional. Probe history stays in a local SQLite file on the Pi.
+  - key: c
+    label: Hold the deploy
+    impact: Nothing changes on the Pi. feature-155 stays ready-to-deploy.
+  status: open
+  answer: null
+  artefact: deploy-v1.md

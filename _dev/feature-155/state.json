@@ -10,9 +10,17 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "document",
-  "status": "ready-to-deploy",
-  "waiting_on": null,
+  "stage": "deploy",
+  "status": "waiting-on-user",
+  "waiting_on": {
+    "type": "answers",
+    "question_ids": [
+      "Q3"
+    ],
+    "gate": null,
+    "reason": "deploy secrets check and 34 pending commits",
+    "since": "2026-12-15T07:05:25Z"
+  },
   "gates": {
     "plan_approval": {
       "status": "approved",
@@ -79,6 +87,14 @@
       "file": "document-v1.md",
       "version": 1,
       "status": "final",
+      "based_on": [
+        "package-v1.md"
+      ]
+    },
+    "deploy": {
+      "file": "deploy-v1.md",
+      "version": 1,
+      "status": "draft",
       "based_on": [
         "package-v1.md"
       ]
@@ -153,6 +169,14 @@
       "outputs": [
         "document-v1.md"
       ]
+    },
+    {
+      "stage": "deploy",
+      "run": 1,
+      "started_at": "2026-12-15T07:05:25Z",
+      "finished_at": "2026-12-15T07:05:25Z",
+      "result": "paused",
+      "device": "ubuntu-wsl"
     }
   ],
   "devhub": {
@@ -174,12 +198,7 @@
       "ui-v1.9.1"
     ]
   },
-  "lock": {
-    "device": "ubuntu-wsl",
-    "agent": "claude-code",
-    "since": "2026-12-15T07:04:31Z",
-    "expires": "2026-12-15T11:04:31Z"
-  },
+  "lock": null,
   "history": [
     {
       "at": "2026-12-15T06:22:36Z",
@@ -346,7 +365,20 @@
       "event": "gate-decided",
       "note": "deploy_approval: approved (deploy feature-155 requested by the user)",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:05:25Z",
+      "event": "stage-started",
+      "stage": "deploy",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:05:25Z",
+      "event": "paused",
+      "stage": "deploy",
+      "note": "deploy secrets check and 34 pending commits",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T07:04:31Z"
+  "updated_at": "2026-12-15T07:05:25Z"
 }
