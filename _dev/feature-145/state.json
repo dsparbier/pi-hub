@@ -11,7 +11,7 @@
   "mode": "cycle",
   "path": "full",
   "stage": "document",
-  "status": "running",
+  "status": "ready-to-deploy",
   "waiting_on": null,
   "gates": {
     "plan_approval": {
@@ -164,9 +164,12 @@
       "stage": "document",
       "run": 1,
       "started_at": "2026-12-15T11:28:25Z",
-      "finished_at": null,
-      "result": "running",
-      "device": "ubuntu-wsl"
+      "finished_at": "2026-12-15T11:29:03Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "document-v1.md"
+      ]
     }
   ],
   "devhub": {
@@ -383,7 +386,21 @@
       "stage": "document",
       "note": "document-v1.md -> document-v2.md",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T11:29:03Z",
+      "event": "stage-finished",
+      "stage": "document",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T11:29:03Z",
+      "event": "status-set",
+      "stage": "document",
+      "note": "ready-to-deploy",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T11:29:01Z"
+  "updated_at": "2026-12-15T11:29:03Z"
 }
