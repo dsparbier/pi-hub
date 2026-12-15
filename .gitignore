@@ -27,3 +27,11 @@ __pycache__/
 .testmondata*
 # Per-project secrets copy: fleet secrets live only in ~/projects/.claude/.secrets
 .claude/.secrets
+
+# VS Code files that the editor rewrites while you work (never commit).
+# Workspace files change when folders are added or the layout is saved; .vscode/settings.json stays tracked (fleet standard).
+*.code-workspace
+.history/
+.vscode/ipch/
+.vscode/*.log
+.ipynb_checkpoints/
