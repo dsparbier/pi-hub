@@ -10,19 +10,9 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "scope",
-  "status": "waiting-on-user",
-  "waiting_on": {
-    "type": "answers",
-    "question_ids": [
-      "Q1",
-      "Q2",
-      "Q3"
-    ],
-    "gate": null,
-    "reason": "scope questions",
-    "since": "2026-12-15T10:28:25Z"
-  },
+  "stage": "close",
+  "status": "closed",
+  "waiting_on": null,
   "gates": {
     "plan_approval": {
       "status": "not-reached"
@@ -33,9 +23,15 @@
   },
   "artefacts": {
     "scope": {
-      "file": "scope-v1.md",
+      "file": "scope-v2.md",
+      "version": 2,
+      "status": "final",
+      "based_on": []
+    },
+    "close": {
+      "file": "close-v1.md",
       "version": 1,
-      "status": "awaiting-approval",
+      "status": "draft",
       "based_on": []
     }
   },
@@ -47,6 +43,17 @@
       "finished_at": "2026-12-15T10:28:25Z",
       "result": "paused",
       "device": "ubuntu-wsl"
+    },
+    {
+      "stage": "close",
+      "run": 1,
+      "started_at": "2026-12-15T10:31:51Z",
+      "finished_at": "2026-12-15T10:31:51Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "close-v1.md"
+      ]
     }
   ],
   "devhub": {
@@ -60,12 +67,7 @@
   "code": {
     "branch": "main"
   },
-  "lock": {
-    "device": "ubuntu-wsl",
-    "agent": "claude-code",
-    "since": "2026-12-15T10:27:38Z",
-    "expires": "2026-12-15T14:27:38Z"
-  },
+  "lock": null,
   "history": [
     {
       "at": "2026-12-15T10:27:38Z",
@@ -85,7 +87,27 @@
       "stage": "scope",
       "note": "scope questions",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:31:30Z",
+      "event": "artefact-versioned",
+      "stage": "scope",
+      "note": "scope-v1.md -> scope-v2.md",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:31:51Z",
+      "event": "stage-started",
+      "stage": "close",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:31:51Z",
+      "event": "stage-finished",
+      "stage": "close",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T10:28:25Z"
+  "updated_at": "2026-12-15T10:31:51Z"
 }

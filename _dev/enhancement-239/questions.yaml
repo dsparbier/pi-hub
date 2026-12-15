@@ -18,9 +18,14 @@ questions:
   - key: b
     label: Keep open until the follow-up questions are answered
     impact: Item stays in progress until the exposure decisions are made.
-  status: open
-  answer: null
+  status: actioned
+  answer:
+    option: a
+    comment: Resolve as fixed; file the follow-ups as their own items.
+    answered: '2026-12-15T10:31:24Z'
+    via: chat
   artefact: scope-v1.md#problem-or-goal
+  action_note: 'scope v2: closed as resolved; follow-up [743] filed in n8n'
 - id: Q2
   stage: scope
   asked: '2026-12-15T10:28:08Z'
@@ -37,9 +42,14 @@ questions:
   - key: b
     label: 'No: leave n8n with its own login'
     impact: No change. Public surface stays as it is now.
-  status: open
-  answer: null
+  status: actioned
+  answer:
+    option: a
+    comment: Put Cloudflare Access in front of n8n. The tunnel serves n8n only.
+    answered: '2026-12-15T10:31:24Z'
+    via: chat
   artefact: scope-v1.md#risks
+  action_note: 'scope v2: [743] Put Cloudflare Access in front of n8n (public via tunnel) filed in n8n'
 - id: Q3
   stage: scope
   asked: '2026-12-15T10:28:08Z'
@@ -56,6 +66,11 @@ questions:
   - key: b
     label: 'Yes: name the services to publish, one follow-up item each'
     impact: Each service gets its own DEV-Hub item and an ingress route on the Pi.
-  status: open
-  answer: null
+  status: actioned
+  answer:
+    option: a
+    comment: No other service is published. Keep every other service LAN-only. The tunnel is for n8n only.
+    answered: '2026-12-15T10:31:24Z'
+    via: chat
   artefact: scope-v1.md#out-of-scope
+  action_note: 'scope v2: no other service published; LAN-only'
