@@ -170,12 +170,7 @@
       "api-v0.5.0"
     ]
   },
-  "lock": {
-    "device": "ubuntu-wsl",
-    "agent": "claude-code",
-    "since": "2026-12-15T04:24:47Z",
-    "expires": "2026-12-15T08:24:47Z"
-  },
+  "lock": null,
   "history": [
     {
       "at": "2026-12-15T04:07:51Z",
@@ -345,7 +340,7 @@
       "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T04:35:03Z",
+  "updated_at": "2026-12-15T04:35:19Z",
   "stubs": [
     {
       "id": "STUB-1",
