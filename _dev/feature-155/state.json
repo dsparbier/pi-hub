@@ -11,7 +11,7 @@
   "mode": "cycle",
   "path": "full",
   "stage": "document",
-  "status": "running",
+  "status": "ready-to-deploy",
   "waiting_on": null,
   "gates": {
     "plan_approval": {
@@ -170,12 +170,7 @@
       "ui-v1.9.1"
     ]
   },
-  "lock": {
-    "device": "ubuntu-wsl",
-    "agent": "claude-code",
-    "since": "2026-12-15T06:41:56Z",
-    "expires": "2026-12-15T10:41:56Z"
-  },
+  "lock": null,
   "history": [
     {
       "at": "2026-12-15T06:22:36Z",
@@ -322,7 +317,14 @@
       "stage": "document",
       "note": "pass",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T06:45:48Z",
+      "event": "status-set",
+      "stage": "document",
+      "note": "ready-to-deploy",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T06:45:26Z"
+  "updated_at": "2026-12-15T06:45:49Z"
 }
