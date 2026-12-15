@@ -52,6 +52,12 @@ questions:
   - key: c
     label: Hold Verify until the check is fixed another way
     impact: File a DEV-Hub bug for the stub check and leave feature-155 in Verify until it is fixed.
-  status: open
-  answer: null
+  status: actioned
+  answer:
+    option: a
+    comment: 'Q2 a: fix the stub check'
+    answered: '2026-12-15T06:41:56Z'
+    via: chat
   artefact: verify-v1.md#stub-check
+  action_note: dev-cycle stub check now counts only this item's markers (devcycle.py split_owned_markers); tests
+    in ~/.claude/skills/dev-cycle/tests/test_stub_scope.py

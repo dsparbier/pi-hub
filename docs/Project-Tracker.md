@@ -1,12 +1,19 @@
 # Pi-Hub Project Tracker
 
 ## Current Version
-UI (`package.json`): 1.9.0 (`ui-v1.9.0`, tag pending this release). Agent (`agent/__init__.py`): 0.6.0 (`api-v0.6.0`, tag pending this release).
+UI (`package.json`): 1.9.1 (`ui-v1.9.1`, tag pending this release). Agent (`agent/__init__.py`): 0.6.0 (`api-v0.6.0`, unchanged in this release).
 
 ## Overview
 Pi-Hub is a self-hosted front-end portal for a Raspberry Pi device (React 18 + Vite 5, CSS Modules, no UI library), served via a Docker multi-stage build (Nginx). As of 1.6.0 the compose project also runs a small FastAPI sidecar, `pi-hub-agent` (`agent/`), for native host metrics + a read-only container view — see [AGENT.md](./AGENT.md). See [UI_MANIFEST.md](./UI_MANIFEST.md) for the full design spec.
 
 ## Session Log
+
+### 2026-12-15 — [155] Entire 'Phase 2' widget placeholder system is built but completely unwired: UI 1.9.1
+- Feature [155]. Q1 answered on the dashboard: option a, delete the unused placeholder. Scope v2, plan v1, build v1 and verify v1 in `_dev/feature-155/`.
+- Removed `src/components/WidgetPlaceholder.jsx` and `WidgetPlaceholder.module.css`. Nothing imported them. Removed their line from `docs/UI_MANIFEST.md`.
+- Added `tests/no-dead-placeholder.test.mjs`: a static scan that fails if `WidgetPlaceholder` or `PhaseBadge` reappear under `src/`, or if the deleted files come back. `npm test` 27/27 and `npm run build` pass.
+- Version line bumped: UI 1.9.0 → 1.9.1 (patch; no user-visible change) in `package.json`, `package-lock.json` and `src/version.js`. Agent unchanged at 0.6.0.
+- Dev-cycle tooling (outside this repo, `~/.claude/skills/dev-cycle`): the stub check now counts only the markers that belong to the item being verified (`split_owned_markers`). It had failed on [552]'s `STUB-1` marker. Regression tests in `~/.claude/skills/dev-cycle/tests/test_stub_scope.py`.
 
 ### 2026-12-15 — [145] Backg ground monitoring for real monitoring: agent 0.6.0, UI 1.9.0
 - Feature [145] Backg ground monitoring for real monitoring. Scope v2, plan v1 and build v1 in `_dev/feature-145/`.

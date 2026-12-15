@@ -40,13 +40,11 @@ device: ubuntu-wsl
 | 5 | `WidgetPanel.jsx`, `WidgetEditor.jsx`, `useWidgetConfig.js` unchanged | `git diff HEAD --stat` lists none of them |
 
 ## Stub check
-- Command: `$DC stubs _dev/feature-155 --phase verify`
-- Result: **fail**. The item has no stubs of its own, and the check reports one problem:
-  `STUB-1: marker at agent/tests/test_dev_hub_stream.py:29 has no stub in state.json`
-- The marker belongs to feature-552 ([552] Pi-Hub's own services stream their logs to the Pi-Hub log ingest). Its `_dev/feature-552/state.json` records STUB-1 as built, and `$DC stubs _dev/feature-552` passes.
-- The cause is in the stub check, not in this change. `scan_markers()` scans the whole repository and `stub_report()` compares every marker with the state of the item being verified. It does not match a marker to the item that owns it.
-- I did not add STUB-1 to this item's state, because that would claim a stub this item does not own.
-- Problems: STUB-1 marker (see above). No problem in the changed files.
+- First run: **fail**. `STUB-1: marker at agent/tests/test_dev_hub_stream.py:29 has no stub in state.json`. The marker belongs to [552] (feature-552 records STUB-1 as built).
+- Cause: the dev-cycle stub check scanned the whole repository and compared every marker with the item's own state.
+- Fix (Q2, option a, approved by the user): `split_owned_markers()` in `~/.claude/skills/dev-cycle/scripts/devcycle.py` counts only the markers that belong to this item (their id is one of the item's stubs, or their file is changed by this item). Other markers are listed under `other_item_markers` and are not checked. Regression tests: `~/.claude/skills/dev-cycle/tests/test_stub_scope.py` (5 tests, pass).
+- Second run: **pass**. `$DC stubs _dev/feature-155 --phase verify` exits 0. Stubs checked: none (this item has no stubs). Other-item markers ignored: `STUB-1 at agent/tests/test_dev_hub_stream.py:29`.
+- `$DC stubs _dev/feature-552` still passes after the fix.
 
 ## Code review
 - Reviewed by hand, not with `/code-review`. The change is a deletion, one doc line and one test file (about 90 lines).
@@ -54,5 +52,5 @@ device: ubuntu-wsl
 - Findings: none.
 
 ## Outcome
-- Held at Verify. The test gate and the JS checks pass. The stub check fails on another item's marker, so the cycle cannot pass Verify until that is decided. See the question on the dashboard.
+- Pass. The test gate, the JS checks, the acceptance criteria and the stub check all pass. The stub check was fixed in dev-cycle tooling under Q2 (option a).
 - DEV-Hub: test result `pass` recorded (`pytest-gate`, env `dev`, report `agent/test-reports/pytest-0.6.0.txt`), and `tests/no-dead-placeholder.test.mjs` linked to the item.

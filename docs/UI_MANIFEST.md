@@ -531,8 +531,7 @@ src/
 │   ├── HealthPanel.jsx / .module.css
 │   ├── ManageServices.jsx / .module.css
 │   ├── EditLayout.jsx / .module.css
-│   ├── LogViewer.jsx / .module.css
-│   └── WidgetPlaceholder.jsx / .module.css  # Phase 2 placeholder
+│   └── LogViewer.jsx / .module.css
 └── styles/
     ├── index.css            # Global reset, CSS variables, typography
     └── themes.css           # Dark / light theme variable overrides

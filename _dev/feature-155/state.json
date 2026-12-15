@@ -10,17 +10,9 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "verify",
-  "status": "waiting-on-user",
-  "waiting_on": {
-    "type": "answers",
-    "question_ids": [
-      "Q2"
-    ],
-    "gate": null,
-    "reason": "stub check counts another item's marker",
-    "since": "2026-12-15T06:37:45Z"
-  },
+  "stage": "package",
+  "status": "running",
+  "waiting_on": null,
   "gates": {
     "plan_approval": {
       "status": "approved",
@@ -66,9 +58,17 @@
     "verify": {
       "file": "verify-v1.md",
       "version": 1,
-      "status": "awaiting-approval",
+      "status": "final",
       "based_on": [
         "build-v1.md"
+      ]
+    },
+    "package": {
+      "file": "package-v1.md",
+      "version": 1,
+      "status": "draft",
+      "based_on": [
+        "verify-v1.md"
       ]
     }
   },
@@ -113,8 +113,19 @@
       "stage": "verify",
       "run": 1,
       "started_at": "2026-12-15T06:37:06Z",
-      "finished_at": "2026-12-15T06:37:45Z",
-      "result": "paused",
+      "finished_at": "2026-12-15T06:42:17Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "verify-v1.md"
+      ]
+    },
+    {
+      "stage": "package",
+      "run": 1,
+      "started_at": "2026-12-15T06:42:25Z",
+      "finished_at": null,
+      "result": "running",
       "device": "ubuntu-wsl"
     }
   ],
@@ -128,9 +139,15 @@
   },
   "code": {
     "branch": "main",
-    "base_commit": "5f2f89a"
+    "base_commit": "5f2f89a",
+    "test_report": "agent/test-reports/pytest-0.6.0.txt"
   },
-  "lock": null,
+  "lock": {
+    "device": "ubuntu-wsl",
+    "agent": "claude-code",
+    "since": "2026-12-15T06:41:56Z",
+    "expires": "2026-12-15T10:41:56Z"
+  },
   "history": [
     {
       "at": "2026-12-15T06:22:36Z",
@@ -237,7 +254,20 @@
       "stage": "verify",
       "note": "stub check counts another item's marker",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T06:42:17Z",
+      "event": "stage-finished",
+      "stage": "verify",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T06:42:25Z",
+      "event": "stage-started",
+      "stage": "package",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T06:37:52Z"
+  "updated_at": "2026-12-15T06:42:25Z"
 }
