@@ -211,12 +211,14 @@
     }
   ],
   "devhub": {
-    "lifecycle_stage": "developing",
+    "lifecycle_stage": "deployed",
     "status": "done",
     "release_id": 8,
-    "deployment_ids": [],
+    "deployment_ids": [
+      8
+    ],
     "filed_items": [],
-    "last_synced": "2026-12-15T03:17:39Z"
+    "last_synced": "2026-12-15T03:32:14Z"
   },
   "code": {
     "branch": "main"
@@ -398,7 +400,14 @@
       "stage": "close",
       "note": "pass",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T03:32:14Z",
+      "event": "devhub-moved",
+      "stage": "close",
+      "note": "lifecycle -> deployed",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T03:17:39Z"
+  "updated_at": "2026-12-15T03:32:14Z"
 }
