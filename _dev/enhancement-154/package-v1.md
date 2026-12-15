@@ -31,13 +31,13 @@ tests: npm test passed 49, failed 0 (4 new in tests/ci-and-lint-gate.test.mjs); 
 
 Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
 ```
-- SHA: (recorded after commit)
+- SHA: d6982a1
 - Tag(s): ui-v1.9.6
-- Pushed: no (pending push of main and the tag)
+- Pushed: yes (`origin/main` d974fdb..d6982a1; tag `ui-v1.9.6` new on origin)
 
 ## DEV-Hub release
-- Release: (id, name, version), recorded after the release is created or reused
-- Item added: no (pending)
+- Release: 13, "1.9.6", version 1.9.6 (project 24, pi-hub)
+- Item added: yes ([154] No automated tests, lint config, or CI)
 
 ## Rollback point
 - ui-v1.9.5 (previous UI tag). Rollback is a revert of the 1.9.6 commit, or a deploy of ui-v1.9.5.

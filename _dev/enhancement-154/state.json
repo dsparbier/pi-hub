@@ -10,8 +10,8 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "package",
-  "status": "running",
+  "stage": "document",
+  "status": "ready-to-deploy",
   "waiting_on": null,
   "gates": {
     "plan_approval": {
@@ -68,6 +68,14 @@
       "based_on": [
         "verify-v2.md"
       ]
+    },
+    "document": {
+      "file": "document-v1.md",
+      "version": 1,
+      "status": "draft",
+      "based_on": [
+        "package-v1.md"
+      ]
     }
   },
   "stages": [
@@ -122,29 +130,44 @@
       "stage": "package",
       "run": 1,
       "started_at": "2026-12-15T10:51:45Z",
-      "finished_at": null,
-      "result": "running",
-      "device": "ubuntu-wsl"
+      "finished_at": "2026-12-15T10:53:13Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "package-v1.md"
+      ]
+    },
+    {
+      "stage": "document",
+      "run": 1,
+      "started_at": "2026-12-15T10:53:25Z",
+      "finished_at": "2026-12-15T10:54:11Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "document-v1.md"
+      ]
     }
   ],
   "devhub": {
     "lifecycle_stage": "testing",
     "status": "in-progress",
-    "release_id": null,
+    "release_id": 13,
     "deployment_ids": [],
     "filed_items": [],
-    "last_synced": "2026-12-15T10:46:59Z"
+    "last_synced": "2026-12-15T10:53:13Z"
   },
   "code": {
     "branch": "main",
-    "base_commit": "dded452"
+    "base_commit": "dded452",
+    "commit": "d6982a1",
+    "version": "1.9.6",
+    "rollback_to": "ui-v1.9.5",
+    "tags": [
+      "ui-v1.9.6"
+    ]
   },
-  "lock": {
-    "device": "ubuntu-wsl",
-    "agent": "claude-code",
-    "since": "2026-12-15T10:51:40Z",
-    "expires": "2026-12-15T14:51:40Z"
-  },
+  "lock": null,
   "history": [
     {
       "at": "2026-12-15T10:40:39Z",
@@ -292,7 +315,34 @@
       "event": "stage-started",
       "stage": "package",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:53:13Z",
+      "event": "stage-finished",
+      "stage": "package",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:53:25Z",
+      "event": "stage-started",
+      "stage": "document",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:54:11Z",
+      "event": "stage-finished",
+      "stage": "document",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T10:54:14Z",
+      "event": "status-set",
+      "stage": "document",
+      "note": "ready-to-deploy",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T10:51:45Z"
+  "updated_at": "2026-12-15T10:54:14Z"
 }

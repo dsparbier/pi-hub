@@ -135,9 +135,14 @@ image and serves it on host port 31106.
 
 ## Testing
 
-No test framework is configured — `package.json` has no `test` script and no
-Jest/Vitest/Testing-Library dependency. There is currently no automated test suite for this
-repo.
+- **Tests:** `npm test` runs `node --test tests/*.test.mjs` (Node's built-in test runner; no
+  Jest/Vitest). The suite covers the app's logic and guards (error boundary, health settings,
+  dead-code guard, CI and lint wiring). Tests must not call live services.
+- **Lint:** `npm run lint` runs ESLint 9 with the flat config in `eslint.config.js`
+  (`src`, `tests`, `scripts`). `src/fleet-ui/` is vendored and excluded.
+- **CI:** `.github/workflows/ci.yml` runs `npm ci`, `npm run lint`, `npm test` and
+  `npm run build` on push and pull request to `main`. Read-only permissions, no secrets.
+- Run all three locally before a release. A release is not done if any of them fails.
 
 ## Known quirks
 
