@@ -89,7 +89,7 @@ src/
   version.js               — app version string shown in the sidebar
   components/              — Navbar, Sidebar, Dashboard, ServiceCard, ServiceConsole,
                              ManageServices, EditLayout, LogViewer, Settings, WidgetPanel,
-                             WidgetEditor, WidgetPlaceholder, HealthPanel (+ .module.css each)
+                             WidgetEditor, HealthPanel (+ .module.css each)
   config/
     services.js             — central service registry: id/label/icon/description/category/
                                group/status/url/links/healthChecks per fleet service

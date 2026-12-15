@@ -10,7 +10,7 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "package",
+  "stage": "document",
   "status": "running",
   "waiting_on": null,
   "gates": {
@@ -66,9 +66,17 @@
     "package": {
       "file": "package-v1.md",
       "version": 1,
-      "status": "draft",
+      "status": "final",
       "based_on": [
         "verify-v1.md"
+      ]
+    },
+    "document": {
+      "file": "document-v1.md",
+      "version": 1,
+      "status": "final",
+      "based_on": [
+        "package-v1.md"
       ]
     }
   },
@@ -124,23 +132,43 @@
       "stage": "package",
       "run": 1,
       "started_at": "2026-12-15T06:42:25Z",
-      "finished_at": null,
-      "result": "running",
-      "device": "ubuntu-wsl"
+      "finished_at": "2026-12-15T06:45:03Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "package-v1.md"
+      ]
+    },
+    {
+      "stage": "document",
+      "run": 1,
+      "started_at": "2026-12-15T06:45:14Z",
+      "finished_at": "2026-12-15T06:45:26Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "document-v1.md"
+      ]
     }
   ],
   "devhub": {
-    "lifecycle_stage": "developing",
+    "lifecycle_stage": "testing",
     "status": "in-progress",
-    "release_id": null,
+    "release_id": 10,
     "deployment_ids": [],
     "filed_items": [],
-    "last_synced": "2026-12-15T06:35:36Z"
+    "last_synced": "2026-12-15T06:45:10Z"
   },
   "code": {
     "branch": "main",
     "base_commit": "5f2f89a",
-    "test_report": "agent/test-reports/pytest-0.6.0.txt"
+    "test_report": "agent/test-reports/pytest-0.6.0.txt",
+    "commit": "a0d0cb7",
+    "version": "1.9.1",
+    "rollback_to": "ui-v1.9.0",
+    "tags": [
+      "ui-v1.9.1"
+    ]
   },
   "lock": {
     "device": "ubuntu-wsl",
@@ -267,7 +295,34 @@
       "event": "stage-started",
       "stage": "package",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T06:45:03Z",
+      "event": "stage-finished",
+      "stage": "package",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T06:45:10Z",
+      "event": "devhub-moved",
+      "stage": "package",
+      "note": "lifecycle -> testing",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T06:45:14Z",
+      "event": "stage-started",
+      "stage": "document",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T06:45:26Z",
+      "event": "stage-finished",
+      "stage": "document",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T06:42:25Z"
+  "updated_at": "2026-12-15T06:45:26Z"
 }
