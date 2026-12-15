@@ -10,8 +10,8 @@
   },
   "mode": "cycle",
   "path": "full",
-  "stage": "document",
-  "status": "ready-to-deploy",
+  "stage": "deploy",
+  "status": "running",
   "waiting_on": null,
   "gates": {
     "plan_approval": {
@@ -27,7 +27,11 @@
       ]
     },
     "deploy_approval": {
-      "status": "not-reached"
+      "status": "approved",
+      "decided_at": "2026-12-15T11:30:51Z",
+      "via": "command-flag",
+      "comment": null,
+      "artefacts": []
     }
   },
   "artefacts": {
@@ -74,6 +78,14 @@
     "document": {
       "file": "document-v2.md",
       "version": 2,
+      "status": "draft",
+      "based_on": [
+        "package-v1.md"
+      ]
+    },
+    "deploy": {
+      "file": "deploy-v1.md",
+      "version": 1,
       "status": "draft",
       "based_on": [
         "package-v1.md"
@@ -170,6 +182,14 @@
       "outputs": [
         "document-v1.md"
       ]
+    },
+    {
+      "stage": "deploy",
+      "run": 1,
+      "started_at": "2026-12-15T11:30:51Z",
+      "finished_at": null,
+      "result": "running",
+      "device": "ubuntu-wsl"
     }
   ],
   "devhub": {
@@ -194,7 +214,12 @@
       "api-v0.6.1"
     ]
   },
-  "lock": null,
+  "lock": {
+    "device": "ubuntu-wsl",
+    "agent": "claude-code",
+    "since": "2026-12-15T11:30:51Z",
+    "expires": "2026-12-15T15:30:51Z"
+  },
   "history": [
     {
       "at": "2026-12-15T04:46:25Z",
@@ -395,7 +420,19 @@
       "stage": "document",
       "note": "ready-to-deploy",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T11:30:51Z",
+      "event": "gate-decided",
+      "note": "deploy_approval: approved",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T11:30:51Z",
+      "event": "stage-started",
+      "stage": "deploy",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T11:29:11Z"
+  "updated_at": "2026-12-15T11:30:51Z"
 }
