@@ -1,0 +1,28 @@
+item: feature-155
+ref: '[155] Entire ''Phase 2'' widget placeholder system is built but completely unwired'
+questions:
+- id: Q1
+  stage: scope
+  asked: '2026-12-15T06:23:01Z'
+  question: What should happen to the unwired Phase 2 placeholder widgets?
+  why: WidgetPlaceholder.jsx (with its CSS) has no importer in the app. Its only mention is docs/UI_MANIFEST.md:535.
+    WidgetPanel.jsx implements a different, smaller widget set. Plan and acceptance criteria depend on the answer.
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: Delete the placeholder files
+    impact: Remove src/components/WidgetPlaceholder.jsx and its .module.css, and the UI_MANIFEST entry. No user-visible
+      change. History stays in git (added in c74842d).
+    recommended: true
+  - key: b
+    label: Wire it in as real Phase 2 widgets
+    impact: Connect the five widget types to WidgetPanel and the widget editor, with real data. Needs a data design
+      and a new scope; much larger than this item.
+  - key: c
+    label: Keep the files, mark them parked
+    impact: Leave the code as it is and note in UI_MANIFEST that it is parked. The dead code stays in the tree and
+      the item stays open.
+  status: open
+  answer: null
+  artefact: scope-v1.md#questions
