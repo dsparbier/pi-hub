@@ -1,0 +1,61 @@
+item: enhancement-239
+ref: '[239] Pi-Hub is behind ISP CGNAT - public access now via Cloudflare Tunnel, not port-forward'
+questions:
+- id: Q1
+  stage: scope
+  asked: '2026-12-15T10:28:08Z'
+  question: How should [239] be closed, given the tunnel is already live on the Pi?
+  why: 'The fix is live: https://n8n.sparbier.co.za/healthz returns 200 from this session, and the tunnel config
+    is in /opt/docker/n8n on the Pi, which is outside this repo. Nothing in pi-hub needs a code change. Only the
+    decision to close it is open.'
+  blocks:
+  - close
+  options:
+  - key: a
+    label: Resolve as fixed; file the follow-ups as their own items
+    impact: Item closes now as resolved. Exposure follow-ups are tracked separately.
+    recommended: true
+  - key: b
+    label: Keep open until the follow-up questions are answered
+    impact: Item stays in progress until the exposure decisions are made.
+  status: open
+  answer: null
+  artefact: scope-v1.md#problem-or-goal
+- id: Q2
+  stage: scope
+  asked: '2026-12-15T10:28:08Z'
+  question: Should n8n sit behind Cloudflare Access now that it is public?
+  why: The item says n8n is now reachable from the internet with only its own login. Access adds an identity check
+    before any request reaches n8n.
+  blocks:
+  - close
+  options:
+  - key: a
+    label: 'Yes: put Cloudflare Access in front of n8n'
+    impact: Adds an identity gate at the edge. Needs an Access policy in the Cloudflare account, outside this repo.
+    recommended: true
+  - key: b
+    label: 'No: leave n8n with its own login'
+    impact: No change. Public surface stays as it is now.
+  status: open
+  answer: null
+  artefact: scope-v1.md#risks
+- id: Q3
+  stage: scope
+  asked: '2026-12-15T10:28:08Z'
+  question: Should any other pi-hub service be published through the tunnel?
+  why: The item notes that nginx-proxy-manager no longer receives public traffic and that any other service needing
+    public access must go through a tunnel. This is a choice of exposure, not a code change.
+  blocks:
+  - close
+  options:
+  - key: a
+    label: 'No: keep every other service LAN-only'
+    impact: No change. Only n8n is public.
+    recommended: true
+  - key: b
+    label: 'Yes: name the services to publish, one follow-up item each'
+    impact: Each service gets its own DEV-Hub item and an ingress route on the Pi.
+  status: open
+  answer: null
+  artefact: scope-v1.md#out-of-scope
