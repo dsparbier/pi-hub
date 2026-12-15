@@ -10,8 +10,8 @@
   },
   "mode": "cycle-deploy",
   "path": "full",
-  "stage": "document",
-  "status": "running",
+  "stage": "close",
+  "status": "closed",
   "waiting_on": null,
   "gates": {
     "plan_approval": {
@@ -71,6 +71,30 @@
       "status": "final",
       "based_on": [
         "package-v1.md"
+      ]
+    },
+    "deploy": {
+      "file": "deploy-v1.md",
+      "version": 1,
+      "status": "final",
+      "based_on": [
+        "package-v1.md"
+      ]
+    },
+    "validate": {
+      "file": "validate-v1.md",
+      "version": 1,
+      "status": "final",
+      "based_on": [
+        "deploy-v1.md"
+      ]
+    },
+    "close": {
+      "file": "close-v1.md",
+      "version": 1,
+      "status": "final",
+      "based_on": [
+        "validate-v1.md"
       ]
     }
   },
@@ -151,25 +175,53 @@
       "outputs": [
         "document-v1.md"
       ]
+    },
+    {
+      "stage": "deploy",
+      "run": 1,
+      "started_at": "2026-12-15T03:17:05Z",
+      "finished_at": "2026-12-15T03:17:06Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "deploy-v1.md"
+      ]
+    },
+    {
+      "stage": "validate",
+      "run": 1,
+      "started_at": "2026-12-15T03:17:06Z",
+      "finished_at": "2026-12-15T03:17:06Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "validate-v1.md"
+      ]
+    },
+    {
+      "stage": "close",
+      "run": 1,
+      "started_at": "2026-12-15T03:17:38Z",
+      "finished_at": "2026-12-15T03:17:39Z",
+      "result": "pass",
+      "device": "ubuntu-wsl",
+      "outputs": [
+        "close-v1.md"
+      ]
     }
   ],
   "devhub": {
     "lifecycle_stage": "developing",
-    "status": "in-progress",
+    "status": "done",
     "release_id": 8,
     "deployment_ids": [],
     "filed_items": [],
-    "last_synced": "2026-12-15T03:11:37Z"
+    "last_synced": "2026-12-15T03:17:39Z"
   },
   "code": {
     "branch": "main"
   },
-  "lock": {
-    "device": "ubuntu-wsl",
-    "agent": "claude-code",
-    "since": "2026-12-15T03:10:25Z",
-    "expires": "2026-12-15T07:10:25Z"
-  },
+  "lock": null,
   "history": [
     {
       "at": "2026-12-14T18:04:58Z",
@@ -307,7 +359,46 @@
       "event": "gate-decided",
       "note": "deploy_approval: approved (--deploy given by the user)",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T03:17:05Z",
+      "event": "stage-started",
+      "stage": "deploy",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T03:17:06Z",
+      "event": "stage-finished",
+      "stage": "deploy",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T03:17:06Z",
+      "event": "stage-started",
+      "stage": "validate",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T03:17:06Z",
+      "event": "stage-finished",
+      "stage": "validate",
+      "note": "pass",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T03:17:38Z",
+      "event": "stage-started",
+      "stage": "close",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T03:17:39Z",
+      "event": "stage-finished",
+      "stage": "close",
+      "note": "pass",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T03:12:17Z"
+  "updated_at": "2026-12-15T03:17:39Z"
 }
