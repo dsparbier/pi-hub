@@ -25,6 +25,11 @@ questions:
   - key: c
     label: 'Close [153] as won not fix: browser checks cannot read cross-origin status'
     impact: No change. The limit is recorded in the close record.
-  status: open
-  answer: null
+  status: actioned
+  answer:
+    option: b
+    comment: Keep [153] open; fix it through [145] server-side probes.
+    answered: '2026-12-15T10:39:10Z'
+    via: chat
   artefact: scope-v1.md#problem-or-goal
+  action_note: 'scope v2: waits on [145] server-side probes'
