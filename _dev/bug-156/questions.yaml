@@ -1,0 +1,23 @@
+item: bug-156
+ref: '[156] Sidebar group collapse state is written to localStorage but never read back'
+questions:
+- id: Q1
+  stage: scope
+  asked: '2026-12-15T09:17:30Z'
+  question: How should [156] Sidebar group collapse state is written to localStorage but never read back be closed?
+  why: 'The code the bug describes is gone: no ph-collapsed-groups key is written, and the live shell (src/fleet/Shell.jsx)
+    has no group collapse state. Nothing to build.'
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: Resolve as obsolete (recommended)
+    impact: Closed as resolved in DEV-Hub with the evidence in scope-v1.md. No code change. Build queue moves on.
+    recommended: true
+  - key: b
+    label: Keep open for investigation
+    impact: Item stays in progress. Someone must confirm the defect on the live service before it can be closed.
+      Queue holds here.
+  status: open
+  answer: null
+  artefact: scope-v1.md#current-state-as-is
