@@ -27,7 +27,11 @@
       ]
     },
     "deploy_approval": {
-      "status": "not-reached"
+      "status": "approved",
+      "decided_at": "2026-12-15T07:04:31Z",
+      "via": "command-flag",
+      "comment": "deploy feature-155 requested by the user",
+      "artefacts": []
     }
   },
   "artefacts": {
@@ -170,7 +174,12 @@
       "ui-v1.9.1"
     ]
   },
-  "lock": null,
+  "lock": {
+    "device": "ubuntu-wsl",
+    "agent": "claude-code",
+    "since": "2026-12-15T07:04:31Z",
+    "expires": "2026-12-15T11:04:31Z"
+  },
   "history": [
     {
       "at": "2026-12-15T06:22:36Z",
@@ -331,7 +340,13 @@
       "stage": "document",
       "note": "lifecycle -> testing",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:04:31Z",
+      "event": "gate-decided",
+      "note": "deploy_approval: approved (deploy feature-155 requested by the user)",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T06:45:56Z"
+  "updated_at": "2026-12-15T07:04:31Z"
 }
