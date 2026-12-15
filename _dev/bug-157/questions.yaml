@@ -1,0 +1,22 @@
+item: bug-157
+ref: '[157] Adding a service/group with a duplicate label collides IDs'
+questions:
+- id: Q1
+  stage: scope
+  asked: '2026-12-15T09:49:59Z'
+  question: How should [157] Adding a service/group with a duplicate label collides IDs be closed?
+  why: The add-service and add-group handlers it names are not in the live app. The only editor (ManageServices.jsx)
+    is reachable only from the dead Sidebar.jsx. Nothing to build.
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: Resolve as obsolete (recommended)
+    impact: Closed as resolved in DEV-Hub with the evidence in scope-v1.md. No code change. Build queue moves on.
+    recommended: true
+  - key: b
+    label: Keep open for investigation
+    impact: Item stays in progress until someone confirms the defect on the live service. Queue holds here.
+  status: open
+  answer: null
+  artefact: scope-v1.md#current-state-as-is

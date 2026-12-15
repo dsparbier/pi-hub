@@ -1,0 +1,98 @@
+{
+  "$schema": "https://fleet.local/schemas/dev-cycle/state.schema.json",
+  "schema_version": "1.0",
+  "item": {
+    "kind": "bug",
+    "id": 157,
+    "ref": "[157] Adding a service/group with a duplicate label collides IDs",
+    "project": "pi-hub",
+    "devhub_project_id": 24
+  },
+  "mode": "cycle",
+  "path": "full",
+  "stage": "scope",
+  "status": "waiting-on-user",
+  "waiting_on": {
+    "type": "answers",
+    "question_ids": [
+      "Q1"
+    ],
+    "gate": null,
+    "reason": "scope questions",
+    "since": "2026-12-15T09:49:59Z"
+  },
+  "gates": {
+    "plan_approval": {
+      "status": "not-reached"
+    },
+    "deploy_approval": {
+      "status": "not-reached"
+    }
+  },
+  "artefacts": {
+    "scope": {
+      "file": "scope-v1.md",
+      "version": 1,
+      "status": "draft",
+      "based_on": []
+    }
+  },
+  "stages": [
+    {
+      "stage": "scope",
+      "run": 1,
+      "started_at": "2026-12-15T09:49:35Z",
+      "finished_at": null,
+      "result": "running",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "stage": "scope",
+      "run": 2,
+      "started_at": "2026-12-15T09:49:59Z",
+      "finished_at": "2026-12-15T09:49:59Z",
+      "result": "paused",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "devhub": {
+    "lifecycle_stage": "in-progress",
+    "status": "in-progress",
+    "release_id": null,
+    "deployment_ids": [],
+    "filed_items": [],
+    "last_synced": "2026-12-15T09:49:35Z"
+  },
+  "code": {
+    "branch": "main"
+  },
+  "lock": null,
+  "history": [
+    {
+      "at": "2026-12-15T09:49:35Z",
+      "event": "initialised",
+      "note": "full path, cycle",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T09:49:35Z",
+      "event": "stage-started",
+      "stage": "scope",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T09:49:59Z",
+      "event": "stage-started",
+      "stage": "scope",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T09:49:59Z",
+      "event": "paused",
+      "stage": "scope",
+      "note": "scope questions",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "updated_at": "2026-12-15T09:49:59Z"
+}
