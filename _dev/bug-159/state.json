@@ -1,0 +1,85 @@
+{
+  "$schema": "https://fleet.local/schemas/dev-cycle/state.schema.json",
+  "schema_version": "1.0",
+  "item": {
+    "kind": "bug",
+    "id": 159,
+    "ref": "[159] Health refresh interval/timeout/local-domain settings are stored but never applied",
+    "project": "pi-hub",
+    "devhub_project_id": 24
+  },
+  "mode": "cycle",
+  "path": "full",
+  "stage": "scope",
+  "status": "waiting-on-user",
+  "waiting_on": {
+    "type": "answers",
+    "question_ids": [
+      "Q1",
+      "Q2"
+    ],
+    "gate": null,
+    "reason": "scope questions: [159] settings",
+    "since": "2026-12-15T07:49:19Z"
+  },
+  "gates": {
+    "plan_approval": {
+      "status": "not-reached"
+    },
+    "deploy_approval": {
+      "status": "not-reached"
+    }
+  },
+  "artefacts": {
+    "scope": {
+      "file": "scope-v1.md",
+      "version": 1,
+      "status": "draft",
+      "based_on": []
+    }
+  },
+  "stages": [
+    {
+      "stage": "scope",
+      "run": 1,
+      "started_at": "2026-12-15T07:49:19Z",
+      "finished_at": "2026-12-15T07:49:19Z",
+      "result": "paused",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "devhub": {
+    "lifecycle_stage": "intake",
+    "status": "in-progress",
+    "release_id": null,
+    "deployment_ids": [],
+    "filed_items": [],
+    "last_synced": "2026-12-15T07:49:19Z"
+  },
+  "code": {
+    "branch": "main"
+  },
+  "lock": null,
+  "history": [
+    {
+      "at": "2026-12-15T07:49:18Z",
+      "event": "initialised",
+      "note": "full path, cycle",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:49:19Z",
+      "event": "stage-started",
+      "stage": "scope",
+      "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T07:49:19Z",
+      "event": "paused",
+      "stage": "scope",
+      "note": "scope questions: [159] settings",
+      "device": "ubuntu-wsl"
+    }
+  ],
+  "updated_at": "2026-12-15T07:49:19Z"
+}

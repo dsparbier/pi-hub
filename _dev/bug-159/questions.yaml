@@ -1,0 +1,52 @@
+item: bug-159
+ref: '[159] Health refresh interval/timeout/local-domain settings are stored but never applied'
+questions:
+- id: Q1
+  stage: scope
+  asked: '2026-12-15T07:49:19Z'
+  question: '[159] The Health Monitoring refresh interval and timeout are stored in Settings but the console ignores
+    them. Apply them, or remove the controls?'
+  why: FleetConsole.jsx:18 polls every 20000 ms and useFleetHealth.js:6 hard-codes a 6000 ms timeout. Settings saves
+    healthRefreshMs (default 30000) and healthTimeoutMs (default 5000) in src/hooks/useConfig.js, and nothing reads
+    them. Dashboard.jsx and HealthPanel.jsx, which also hard-code 6000 ms, are not rendered by the live app.
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: Apply the stored values to the console
+    impact: FleetConsole passes healthRefreshMs to useFleetHealth and useFleetHealth takes the timeout from config.
+      Default interval becomes 30 s (from 20 s). Recommended.
+    recommended: true
+  - key: b
+    label: Remove the two controls from Settings
+    impact: Settings loses the refresh and timeout sliders. Console stays at its fixed 20 s / 6 s.
+  - key: c
+    label: Keep as is
+    impact: Nothing changes. Item stays in-progress.
+  status: open
+  answer: null
+  artefact: scope-v1.md#problem-or-goal
+- id: Q2
+  stage: scope
+  asked: '2026-12-15T07:49:19Z'
+  question: '[159] The Local Domain setting says it is the base domain for service URLs, but nothing reads it. Remove
+    it, or make service URLs use it?'
+  why: Settings.jsx:63 stores config.localDomain (default pi-hub.local in useConfig.js:22). Service URLs are fixed
+    in src/config/fleet.js (HOST = 'http://pi-hub.local'), so the value has no effect.
+  blocks:
+  - plan
+  options:
+  - key: a
+    label: Remove the Local Domain field
+    impact: Settings loses the field. No service URL changes. Recommended, since nothing depends on it.
+    recommended: true
+  - key: b
+    label: Make service URLs use the setting
+    impact: fleet.js builds each URL from the configured domain. Larger change to the service registry, and it needs
+      its own test.
+  - key: c
+    label: Keep as is
+    impact: Field stays and keeps doing nothing.
+  status: open
+  answer: null
+  artefact: scope-v1.md#problem-or-goal
