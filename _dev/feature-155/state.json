@@ -157,7 +157,7 @@
     "release_id": 10,
     "deployment_ids": [],
     "filed_items": [],
-    "last_synced": "2026-12-15T06:45:10Z"
+    "last_synced": "2026-12-15T06:45:56Z"
   },
   "code": {
     "branch": "main",
@@ -324,7 +324,14 @@
       "stage": "document",
       "note": "ready-to-deploy",
       "device": "ubuntu-wsl"
+    },
+    {
+      "at": "2026-12-15T06:45:56Z",
+      "event": "devhub-moved",
+      "stage": "document",
+      "note": "lifecycle -> testing",
+      "device": "ubuntu-wsl"
     }
   ],
-  "updated_at": "2026-12-15T06:45:49Z"
+  "updated_at": "2026-12-15T06:45:56Z"
 }
