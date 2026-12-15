@@ -25,10 +25,11 @@ server {
     }
 
     # pi-hub-agent ADMIN paths: container control, image pull/prune, exec, the
-    # admin-tier task socket and the DEV-Hub stream settings. These get the admin key.
+    # admin-tier task socket, managed client keys (feature-510) and the DEV-Hub stream
+    # settings. These get the admin key.
     # The list mirrors the agent's require_admin routes and its admin WebSocket
     # routes; agent/tests/test_nginx_admin_allowlist.py keeps the two in step.
-    location ~ ^/agent/(api/containers/[^/]+/(start|stop|restart|kill|remove|recreate|exec)$|api/containers/prune$|api/images/(pull|prune)$|api/tasks/[^/]+$|dev-hub-stream/settings$) {
+    location ~ ^/agent/(api/containers/[^/]+/(start|stop|restart|kill|remove|recreate|exec)$|api/containers/prune$|api/images/(pull|prune)$|api/tasks/[^/]+$|api/keys$|api/keys/[^/]+(/revoke|/rotate)?$|dev-hub-stream/settings$) {
         set $agent_upstream pi-hub-agent:8080;
         rewrite ^/agent/(.*)$ /$1 break;
         proxy_pass http://$agent_upstream;

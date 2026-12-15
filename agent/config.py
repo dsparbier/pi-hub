@@ -81,3 +81,9 @@ class Config:
 
 
 cfg = Config()
+
+
+# Managed client keys (feature-510). Limits per key; the environment keys are never limited.
+DEFAULT_RATE_PER_MIN = 120
+MAX_RATE_PER_MIN = 6000
+MAX_OVERLAP_MINUTES = 1440

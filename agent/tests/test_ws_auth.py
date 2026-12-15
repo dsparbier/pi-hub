@@ -1,8 +1,10 @@
 """WebSocket first-frame auth. Uses Starlette's sync TestClient (httpx has no WS).
 
 The ``logs/stream`` route only touches the Docker client, so the in-memory DB here is
-left unconnected on purpose — these tests are about the auth handshake, not the stream.
+connected so the managed-key lookup works; these tests are about the auth handshake, not the stream.
 """
+import asyncio
+
 import pytest
 from fastapi import FastAPI
 from starlette.testclient import TestClient
@@ -19,6 +21,7 @@ from tests.conftest import READ_KEY, FakeDocker
 def ws_client():
     a = FastAPI()
     a.state.db = Database(":memory:")
+    asyncio.run(a.state.db.connect())  # managed-key lookups read the key table
     a.state.docker = FakeDocker()
     a.state.collector = Collector(a.state.db, a.state.docker)
     a.include_router(containers_router)

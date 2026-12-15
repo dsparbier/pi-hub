@@ -28,6 +28,7 @@ from .routes_exec import router as exec_router
 from .routes_health import router as health_router
 from .routes_host import router as host_router
 from .routes_images import router as images_router
+from .routes_keys import router as keys_router
 from .routes_tasks import router as tasks_router
 from .tasks import TaskManager
 
@@ -94,6 +95,7 @@ app = FastAPI(
 
 # Plan 1
 app.include_router(health_router)
+app.include_router(keys_router)
 app.include_router(host_router)
 app.include_router(containers_router)
 # Plan 2
